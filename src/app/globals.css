@@ -212,6 +212,17 @@
   column-gap: var(--col-gap);
 }
 
+/* The menu card (D): category · dish · photo, like a printed menu.
+   Phones: dish · thumbnail (the category moves above the dish name). */
+@utility grid-d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem;
+  column-gap: var(--col-gap);
+  @media (min-width: 48rem) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 7fr) minmax(0, 3fr);
+  }
+}
+
 @utility px-gutter {
   padding-inline: var(--gutter);
 }

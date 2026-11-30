@@ -43,6 +43,9 @@ Items marked **PLACEHOLDER** or `needsVerification: true` must be confirmed or r
 | Element | Where |
 | --- | --- |
 | The 7.5° line (angle of the logo's rule) | `components/brand/BrandLine.tsx` |
+| Grid B, arch module: 5 columns from 64rem, 2 below (`grid-b`) | `globals.css`, used by every section |
+| Grid C, 7.5° staircase: photos rise along the brand line | `components/sections/Gallery.tsx` |
+| Grid D, menu card: category · dish · photo (`grid-d`) | `components/sections/MenuIndex.tsx`, and the Menu page later |
 | Arch window (from the interior's arched panels) | `components/sections/Hero.tsx` |
 | Daylight tones: morning → noon → afternoon → evening → night | `components/motion/ToneSection.tsx` + `[data-tone]` in `globals.css` |
 | Logo (trace of the supplied artwork, two masked layers) | `public/brand/`, `components/brand/Logo.tsx` |

@@ -7,60 +7,66 @@ import { BrandLine } from "@/components/brand/BrandLine";
 import { ToneSection } from "@/components/motion/ToneSection";
 import type { Dictionary } from "@/content/dictionaries/en";
 
-type Box = { w: number; h: number };
-
-/** The arch window's resting rectangle inside the stage, in px. */
-function archRect({ w, h }: Box) {
-  if (w >= 768) {
-    const width = Math.min(w * 0.33, 560);
-    const height = Math.min(h * 0.74, width * 1.6);
-    return { left: w * 0.6, top: Math.max(h * 0.16, (h - height) / 2 + h * 0.05), width, height };
-  }
-  const width = w * 0.7;
-  const height = Math.min(h * 0.56, width * 1.5);
-  return { left: w - width - w * 0.06, top: h - height - h * 0.05, width, height };
-}
+type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string };
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string };
-
 /**
  * Hero: a photograph seen through an arch (the interior's arched panels).
- * Scrolling opens the arch to a full-bleed image. The section is simply tall
- * with a sticky stage: native scrolling, no hijacking.
+ * On the 5-column grid the arch fills columns 4-5; on 2 columns it spans both.
+ * Its position is measured from a hidden copy of the grid, so it always sits
+ * on the real columns. Scrolling opens it to a full-bleed image (sticky stage,
+ * native scrolling, no hijacking).
  */
 export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const boxW = useMotionValue(1440);
-  const boxH = useMotionValue(900);
+  // Resting arch rectangle and stage size, in px.
+  const W = useMotionValue(1440);
+  const H = useMotionValue(900);
+  const L = useMotionValue(864);
+  const T = useMotionValue(144);
+  const AW = useMotionValue(528);
+  const AH = useMotionValue(660);
 
   useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => {
-      boxW.set(entry.contentRect.width);
-      boxH.set(entry.contentRect.height);
-    });
-    ro.observe(el);
+    const stage = stageRef.current;
+    const grid = gridRef.current;
+    if (!stage || !grid) return;
+    const measure = () => {
+      const s = stage.getBoundingClientRect();
+      const cells = Array.from(grid.children) as HTMLElement[];
+      const firstRow = cells.filter((c) => c.offsetTop === cells[0].offsetTop);
+      const cols = firstRow.length;
+      const from = cols >= 5 ? firstRow[3] : firstRow[0];
+      const to = firstRow[cols - 1];
+      const left = from.getBoundingClientRect().left - s.left;
+      const width = to.getBoundingClientRect().right - s.left - left;
+      const wide = cols >= 5;
+      const height = wide ? Math.min(s.height * 0.74, width * 1.5) : Math.min(s.height * 0.5, width * 1.2);
+      const top = wide ? Math.max(s.height * 0.16, (s.height - height) / 2 + s.height * 0.05) : s.height - height - s.height * 0.05;
+      W.set(s.width);
+      H.set(s.height);
+      L.set(left);
+      T.set(top);
+      AW.set(width);
+      AH.set(height);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(stage);
     return () => ro.disconnect();
-  }, [boxW, boxH]);
+  }, [W, H, L, T, AW, AH]);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   const progress = useTransform(scrollYProgress, [0, 0.8], [0, 1], { clamp: true });
 
-  const clipPath = useTransform<number, string>([progress, boxW, boxH], ([p, w, h]) => {
-    const b: Box = { w, h };
-    const a = archRect(b);
+  const clipPath = useTransform<number, string>([progress, W, H, L, T, AW, AH], ([p, w, h, left, top, aw, ah]) => {
     const k = 1 - (reduce ? 0 : easeInOut(p));
-    const r = (a.width / 2) * k;
-    const top = a.top * k;
-    const left = a.left * k;
-    const right = (b.w - a.left - a.width) * k;
-    const bottom = (b.h - a.top - a.height) * k;
-    return `inset(${top}px ${right}px ${bottom}px ${left}px round ${r}px ${r}px 0px 0px)`;
+    const r = (aw / 2) * k;
+    return `inset(${top * k}px ${(w - left - aw) * k}px ${(h - top - ah) * k}px ${left * k}px round ${r}px ${r}px 0px 0px)`;
   });
   const imageScale = useTransform(progress, [0, 1], reduce ? [1, 1] : [1.14, 1]);
   const headlineY = useTransform(progress, [0, 0.45], reduce ? [0, 0] : [0, -70]);
@@ -70,6 +76,13 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
     <ToneSection tone="morning" aria-labelledby="hero-title" className="relative">
       <div ref={sectionRef} className="relative h-[210svh] motion-reduce:h-svh">
         <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
+          {/* Hidden copy of the module grid, measured to place the arch. */}
+          <div ref={gridRef} aria-hidden className="grid-b px-gutter pointer-events-none invisible absolute inset-x-0 top-0">
+            {Array.from({ length: 5 }, (_, i) => (
+              <span key={i} className="h-px" />
+            ))}
+          </div>
+
           {/* Photograph seen through the arch */}
           <motion.div className="absolute inset-0 will-change-[clip-path]" style={{ clipPath }}>
             <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
@@ -86,17 +99,18 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
             </motion.div>
           </motion.div>
 
+          {/* Headline on columns 1-3 */}
           <motion.div
-            className="px-gutter pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+8svh)] md:right-auto md:top-auto md:bottom-[14svh] md:whitespace-nowrap"
+            className="px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+8svh)] lg:top-auto lg:bottom-[14svh]"
             style={{ y: headlineY, opacity: headlineOpacity }}
           >
-            <h1 id="hero-title" className="text-display">
+            <h1 id="hero-title" className="text-display col-span-2 lg:col-span-3">
               <span className="block">{t.line1}</span>
-              <span className="block pl-[0.6em]">{t.line2}</span>
+              <span className="block">{t.line2}</span>
             </h1>
           </motion.div>
 
-          <motion.div style={{ opacity: headlineOpacity }} className="absolute left-0 top-[58%] w-[64vw] md:top-[44%]">
+          <motion.div style={{ opacity: headlineOpacity }} className="absolute left-0 top-[52%] w-[64vw] lg:top-[40%]">
             <BrandLine delay={0.4} />
           </motion.div>
         </div>

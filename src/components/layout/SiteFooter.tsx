@@ -20,14 +20,14 @@ export function SiteFooter({ locale, t }: Props) {
 
   return (
     <ToneSection as="footer" tone="night" className="px-gutter relative pb-8 pt-20 md:pt-28">
-      <div className="grid gap-14 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
+      <div className="grid-b gap-y-14">
+        <div className="col-span-2 lg:col-span-1">
           <Link href={localizedPath(locale)} aria-label={t.nav.homeLabel} className="inline-block">
             <Logo className="h-20 md:h-24" />
           </Link>
         </div>
 
-        <div className="md:col-span-4">
+        <div className="col-span-2">
           <h2 className="text-sm text-muted">{t.footer.addresses}</h2>
           <ul className="mt-6 space-y-5">
             {branches.map((b) => (
@@ -49,7 +49,7 @@ export function SiteFooter({ locale, t }: Props) {
           </ul>
         </div>
 
-        <div className="md:col-span-2">
+        <div>
           <h2 className="text-sm text-muted">{t.footer.explore}</h2>
           <ul className="mt-6 space-y-1">
             {links.map((l) => (
@@ -62,7 +62,7 @@ export function SiteFooter({ locale, t }: Props) {
           </ul>
         </div>
 
-        <div className="md:col-span-2">
+        <div>
           <h2 className="text-sm text-muted">{t.footer.follow}</h2>
           <ul className="mt-6 space-y-1">
             <li>

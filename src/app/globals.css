@@ -89,16 +89,28 @@
   --text-lead: clamp(1.125rem, 1.6vw, 1.5rem);
   --gutter: 1rem;
   --header-h: 4.25rem;
+  /* The arch module grid (B): 2 columns on phones and tablets, 5 from 64rem.
+     One column is one arch from the interior's panels. */
+  --cols: 2;
+  --col-gap: 1rem;
 }
 @media (min-width: 48rem) {
   :root {
     --gutter: 2rem;
     --header-h: 5rem;
+    --col-gap: 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --cols: 5;
+    --col-gap: 2.5rem;
   }
 }
 @media (min-width: 80rem) {
   :root {
     --gutter: 3rem;
+    --col-gap: 3rem;
   }
 }
 
@@ -170,7 +182,7 @@
   font-weight: 500;
 }
 @utility text-statement {
-  font-size: calc(clamp(2.5rem, 6.2vw, 7rem) * var(--display-scale));
+  font-size: calc(clamp(2.25rem, 5.4vw, 6.25rem) * var(--display-scale));
   line-height: 0.98;
   letter-spacing: var(--display-tracking);
   font-weight: 500;
@@ -191,6 +203,13 @@
   font-size: var(--text-lead);
   line-height: 1.45;
   letter-spacing: -0.01em;
+}
+
+/* The shared module grid. Use lg:col-span-* (1-5) inside it. */
+@utility grid-b {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--col-gap);
 }
 
 @utility px-gutter {

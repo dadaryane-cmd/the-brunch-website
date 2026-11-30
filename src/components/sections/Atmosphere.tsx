@@ -13,7 +13,7 @@ type Props = {
   small: { src: StaticImageData; alt: string; position?: string };
 };
 
-/** The rooms. Two portraits at different depths drift apart slightly on scroll. */
+/** The rooms: two arches on whole columns, drifting apart slightly on scroll. */
 export function Atmosphere({ title, body, large, small }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -23,24 +23,24 @@ export function Atmosphere({ title, body, large, small }: Props) {
 
   return (
     <ToneSection tone="afternoon" aria-labelledby="atmosphere-title" className="px-gutter relative overflow-hidden py-28 md:py-44">
-      <div ref={ref} className="grid gap-y-16 md:grid-cols-12 md:gap-x-8">
-        <div className="md:col-span-12">
+      <div ref={ref} className="grid-b gap-y-16">
+        <div className="col-span-2 lg:col-span-5">
           <LineReveal as="h2" id="atmosphere-title" lines={[title]} className="text-h1" />
         </div>
 
-        <motion.figure style={{ y: yLarge }} className="relative md:col-span-6 md:col-start-1">
-          <div className="relative aspect-[4/5] overflow-hidden">
-            <Image src={large.src} alt={large.alt} fill placeholder="blur" sizes="(min-width: 48rem) 50vw, 100vw" className="object-cover" style={{ objectPosition: large.position }} />
+        <motion.figure style={{ y: yLarge }} className="relative col-span-2 lg:col-span-2">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
+            <Image src={large.src} alt={large.alt} fill placeholder="blur" sizes="(min-width: 64rem) 40vw, 100vw" className="object-cover" style={{ objectPosition: large.position }} />
           </div>
         </motion.figure>
 
-        <div className="flex flex-col justify-between gap-16 md:col-span-4 md:col-start-9">
+        <div className="col-span-2 flex flex-col justify-between gap-16 lg:col-span-2 lg:col-start-4">
           <Reveal>
             <p className="text-lead">{body}</p>
           </Reveal>
-          <motion.figure style={{ y: ySmall }} className="relative ml-[18%] md:ml-0">
-            <div className="relative aspect-[3/4] overflow-hidden">
-              <Image src={small.src} alt={small.alt} fill placeholder="blur" sizes="(min-width: 48rem) 34vw, 80vw" className="object-cover" style={{ objectPosition: small.position }} />
+          <motion.figure style={{ y: ySmall }} className="relative ml-auto w-1/2 lg:w-[calc(50%-var(--col-gap)/2)]">
+            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
+              <Image src={small.src} alt={small.alt} fill placeholder="blur" sizes="(min-width: 64rem) 20vw, 50vw" className="object-cover" style={{ objectPosition: small.position }} />
             </div>
           </motion.figure>
         </div>

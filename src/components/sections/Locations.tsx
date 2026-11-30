@@ -11,16 +11,18 @@ import type { Dictionary } from "@/content/dictionaries/en";
 export function Locations({ t, locale }: { t: Dictionary["locations"]; locale: Locale }) {
   return (
     <ToneSection tone="evening" aria-labelledby="locations-title" className="px-gutter relative py-28 md:py-44">
-      <LineReveal as="h2" id="locations-title" lines={[t.title]} className="text-h2 max-w-[14ch]" />
+      <div className="grid-b">
+        <LineReveal as="h2" id="locations-title" lines={[t.title]} className="text-h2 col-span-2 lg:col-span-3" />
+      </div>
 
       <div className="relative mt-20 md:mt-28">
-        <BrandLine className="absolute -left-[var(--gutter)] -top-10 w-[70vw]" />
+        <BrandLine className="absolute -left-[var(--gutter)] top-0 w-[38vw]" />
         <ol className="border-b border-line">
           {branches.map((b) => (
             <li key={b.id} className="border-t border-line">
-              <Reveal y={20} className="grid gap-6 py-10 md:grid-cols-12 md:items-end md:gap-8 md:py-14">
-                <h3 className="text-h1 md:col-span-8">{pick(b.name, locale)}</h3>
-                <div className="space-y-3 md:col-span-4">
+              <Reveal y={20} className="grid-b gap-y-6 py-10 md:py-14 lg:items-end">
+                <h3 className="text-h1 col-span-2 lg:col-span-3">{pick(b.name, locale)}</h3>
+                <div className="col-span-2 space-y-3">
                   <p className="text-[0.9375rem] text-muted">{pick(b.address, locale)}</p>
                   <a href={`tel:${b.phone.tel}`} className="flex min-h-11 w-fit items-center text-[0.9375rem] tabular-nums hover:underline hover:underline-offset-[6px]">
                     {b.phone.display}

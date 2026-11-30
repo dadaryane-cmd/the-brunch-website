@@ -3,8 +3,8 @@ import { LineReveal } from "@/components/motion/Reveal";
 import { BrandLine } from "@/components/brand/BrandLine";
 import type { Dictionary } from "@/content/dictionaries/en";
 
-/** Desktop indents for each statement line: a stepped, asymmetric rag. */
-const INDENTS = ["md:pl-0", "md:pl-[16.666%]", "md:pl-[8.333%]", "md:pl-[33.333%]"];
+/** Each line starts on a column of the module grid: 1, 2, 1, 3… */
+const STARTS = ["col-span-2 lg:col-span-5", "col-span-2 lg:col-start-2 lg:col-span-4", "col-span-2 lg:col-span-5", "col-span-2 lg:col-start-3 lg:col-span-3"];
 
 export function Statement({ t }: { t: Dictionary["statement"] }) {
   return (
@@ -16,8 +16,8 @@ export function Statement({ t }: { t: Dictionary["statement"] }) {
         <LineReveal
           as="div"
           lines={t.lines}
-          className="text-statement"
-          lineClassNames={t.lines.map((_, i) => INDENTS[i % INDENTS.length])}
+          className="text-statement grid-b"
+          lineClassNames={t.lines.map((_, i) => STARTS[i % STARTS.length])}
         />
       </div>
       <BrandLine className="mt-16 w-[56vw] -translate-x-[var(--gutter)] md:mt-32" tone="line" />

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Where the scroll-driven effects run. Must match RICH_MOTION_QUERY in src/lib/rich-motion.ts. */
+@custom-variant rich (@media (min-width: 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference));
+
 /* ───────────────────────── Brand palette ─────────────────────────
    green / clay: sampled from the logo (clay to be confirmed against the original vector).
    rust: interior chairs (Tamanyan). plaster / concrete: microcement walls. */

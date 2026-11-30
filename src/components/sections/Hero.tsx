@@ -2,7 +2,8 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useMotionValue, useScroll, useTransform } from "motion/react";
+import { useRichMotion } from "@/lib/rich-motion";
 import { BrandLine } from "@/components/brand/BrandLine";
 import { ToneSection } from "@/components/motion/ToneSection";
 import type { Dictionary } from "@/content/dictionaries/en";
@@ -21,7 +22,7 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t 
 /**
  * "See the menu" (primary) and "Find the nearest one" (text link), both in-page jumps for now.
  * `onPhoto`: light button and link for the frosted panel over the photo;
- * otherwise a dark button for the plain background (reduced motion).
+ * otherwise a dark button for the plain background (the still hero).
  */
 function HeroActions({ t, onPhoto = false }: { t: Dictionary["hero"]; onPhoto?: boolean }) {
   return (
@@ -45,7 +46,11 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const headRef = useRef<HTMLDivElement>(null);
+  // Large screens with a mouse open the arch on scroll; phones, tablets and
+  // reduced motion get a still hero (cheap to paint, nothing to glitch).
+  const rich = useRichMotion();
+  const reduce = !rich;
   // Resting arch rectangle and stage size, in px.
   const W = useMotionValue(1440);
   const H = useMotionValue(900);
@@ -57,7 +62,8 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   useEffect(() => {
     const stage = stageRef.current;
     const grid = gridRef.current;
-    if (!stage || !grid) return;
+    const head = headRef.current;
+    if (!stage || !grid || !head) return;
     const measure = () => {
       const s = stage.getBoundingClientRect();
       const cells = Array.from(grid.children) as HTMLElement[];
@@ -68,8 +74,18 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
       const left = from.getBoundingClientRect().left - s.left;
       const width = to.getBoundingClientRect().right - s.left - left;
       const wide = cols >= 5;
-      const height = wide ? Math.min(s.height * 0.74, width * 1.5) : Math.min(s.height * 0.5, width * 1.2);
-      const top = wide ? Math.max(s.height * 0.16, (s.height - height) / 2 + s.height * 0.05) : s.height - height - s.height * 0.05;
+      let height: number;
+      let top: number;
+      if (wide) {
+        height = Math.min(s.height * 0.74, width * 1.5);
+        top = Math.max(s.height * 0.16, (s.height - height) / 2 + s.height * 0.05);
+      } else {
+        // Two columns: the arch starts below the headline and actions, never over them.
+        const below = head.getBoundingClientRect().bottom - s.top + 28;
+        const bottomGap = s.height * 0.04;
+        height = Math.max(120, Math.min(s.height - below - bottomGap, width * 1.25));
+        top = s.height - bottomGap - height;
+      }
       W.set(s.width);
       H.set(s.height);
       L.set(left);
@@ -80,6 +96,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
+    ro.observe(head);
     return () => ro.disconnect();
   }, [W, H, L, T, AW, AH]);
 
@@ -101,7 +118,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
 
   return (
     <ToneSection tone="morning" aria-labelledby="hero-title" className="relative">
-      <div ref={sectionRef} className="relative h-[210svh] motion-reduce:h-svh">
+      <div ref={sectionRef} className="relative h-svh rich:h-[210svh]">
         <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
           {/* Hidden copy of the module grid, measured to place the arch. */}
           <div ref={gridRef} aria-hidden className="grid-b px-gutter pointer-events-none invisible absolute inset-x-0 top-0">
@@ -128,6 +145,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
 
           {/* Headline on columns 1-3 */}
           <motion.div
+            ref={headRef}
             className="px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+8svh)] lg:top-auto lg:bottom-[14svh]"
             style={{ y: headlineY, opacity: headlineOpacity }}
           >
@@ -136,7 +154,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
               <span className="block">{t.line2}</span>
             </h1>
             {/* Reduced motion: the photo never opens, so the actions sit under the headline. */}
-            <div className="pointer-events-auto col-span-2 mt-8 hidden lg:col-span-3 motion-reduce:block">
+            <div className="pointer-events-auto col-span-2 mt-8 lg:col-span-3 rich:hidden">
               <HeroActions t={t} />
             </div>
           </motion.div>
@@ -144,7 +162,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
           {/* Action panel over the full-bleed photo */}
           <motion.div
             style={{ opacity: panelOpacity, y: panelY, pointerEvents: panelEvents }}
-            className="absolute bottom-[var(--gutter)] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 motion-reduce:hidden"
+            className="absolute bottom-[var(--gutter)] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 hidden rich:block"
           >
             <p className="text-lead">{t.places}</p>
             <div className="mt-6">

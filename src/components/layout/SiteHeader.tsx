@@ -83,7 +83,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
         transition={{ duration: 0.5, ease: EASE }}
       >
         <div className="px-gutter flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Link href={localizedPath(locale)} aria-label={t.home} className="-my-2 block py-2">
+          <Link href={localizedPath(locale)} aria-label={t.homeLabel} className="-my-2 block py-2">
             <Logo className="h-11 md:h-12" />
           </Link>
 
@@ -144,7 +144,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
             transition={{ duration: 0.7, ease: EASE }}
           >
             <div className="px-gutter flex h-[var(--header-h)] items-center justify-between">
-              <Link href={localizedPath(locale)} aria-label={t.home} onClick={close} className="block">
+              <Link href={localizedPath(locale)} aria-label={t.homeLabel} onClick={close} className="block">
                 <Logo className="h-11" />
               </Link>
               <button
@@ -163,7 +163,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
 
             <nav aria-label="Primary" className="px-gutter flex flex-1 flex-col justify-center">
               <ul className="space-y-1">
-                {[{ href: "/", label: t.home.split(",")[0] }, ...links].map((link, i) => (
+                {[{ href: "/", label: t.home }, ...links].map((link, i) => (
                   <motion.li
                     key={link.href}
                     initial={{ opacity: 0, y: 24 }}
@@ -175,9 +175,8 @@ export function SiteHeader({ locale, t, instagram }: Props) {
                       href={localizedPath(locale, link.href)}
                       onClick={close}
                       aria-current={route === link.href ? "page" : undefined}
-                      className="flex items-baseline gap-4 py-1 text-h2 aria-[current=page]:text-clay"
+                      className="block py-1 text-h2 aria-[current=page]:text-clay"
                     >
-                      <span className="font-numeral text-base text-plaster/50">{String(i).padStart(2, "0")}</span>
                       {link.label}
                     </Link>
                   </motion.li>

@@ -5,10 +5,8 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
-import { SectionLabel } from "./SectionLabel";
 
 type Props = {
-  label: string;
   title: string;
   body: string;
   large: { src: StaticImageData; alt: string };
@@ -16,7 +14,7 @@ type Props = {
 };
 
 /** The rooms. Two portraits at different depths drift apart slightly on scroll. */
-export function Atmosphere({ label, title, body, large, small }: Props) {
+export function Atmosphere({ title, body, large, small }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -27,8 +25,7 @@ export function Atmosphere({ label, title, body, large, small }: Props) {
     <ToneSection tone="afternoon" aria-labelledby="atmosphere-title" className="px-gutter relative overflow-hidden py-28 md:py-44">
       <div ref={ref} className="grid gap-y-16 md:grid-cols-12 md:gap-x-8">
         <div className="md:col-span-12">
-          <SectionLabel index="04" label={label} />
-          <LineReveal as="h2" lines={[title]} className="text-h1 mt-8 max-w-[16ch]" />
+          <LineReveal as="h2" id="atmosphere-title" lines={[title]} className="text-h1" />
         </div>
 
         <motion.figure style={{ y: yLarge }} className="relative md:col-span-6 md:col-start-1">

@@ -7,7 +7,7 @@ import strawberryTart from "@/assets/photos/strawberry-tart.webp";
 
 /*
  * PLACEHOLDER PHOTOGRAPHY: the four photos below are the example images supplied
- * during Phase 1 (Instagram-story exports, ~1080px). Replace them with original
+ * during Phase 1 (Instagram story exports, about 1080px wide). Replace them with original
  * high-resolution files before launch; keep the keys so components don't change.
  */
 export const photos = {
@@ -28,7 +28,7 @@ export type Branch = {
   id: string;
   name: Localized;
   address: Localized;
-  /** Daily hours as "HH:MM". `null` when not yet confirmed — the UI then links to Instagram. */
+  /** Daily hours as "HH:MM". `null` when not yet confirmed — then the UI links to Instagram. */
   hours: { opens: string; closes: string } | null;
   mapsQuery: string;
   photo: PhotoKey;
@@ -85,8 +85,8 @@ export function directionsUrl(branch: Branch): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapsQuery)}`;
 }
 
-/** Homepage gallery — captions describe only what is visible in each photo. */
-export const gallery: { photo: PhotoKey; title: Localized; note: Localized }[] = [
+/** Homepage gallery. Captions describe only what is visible in each photo. */
+export const gallery: { photo: PhotoKey; title: Localized }[] = [
   {
     photo: "saladRose",
     title: {
@@ -94,22 +94,18 @@ export const gallery: { photo: PhotoKey; title: Localized; note: Localized }[] =
       hy: "Կանաչի, թխված լոլիկ, խորոված հաց",
       ru: "Зелень, запечённый томат, хлеб на гриле",
     },
-    note: { en: "Kitchen", hy: "Խոհանոց", ru: "Кухня" },
   },
   {
     photo: "interiorWindow",
     title: { en: "The window table", hy: "Պատուհանի մոտ սեղանը", ru: "Стол у окна" },
-    note: { en: "Cascade", hy: "Կասկադ", ru: "Каскад" },
   },
   {
     photo: "strawberryTart",
     title: { en: "Strawberry tart, pistachio", hy: "Ելակով տարտ, պիստակ", ru: "Тарт с клубникой и фисташкой" },
-    note: { en: "Sweets", hy: "Քաղցրավենիք", ru: "Десерты" },
   },
   {
     photo: "interiorArches",
-    title: { en: "Arches of light", hy: "Լույսի կամարներ", ru: "Арки света" },
-    note: { en: "Interior", hy: "Ինտերիեր", ru: "Интерьер" },
+    title: { en: "Lit arched panels", hy: "Լուսավորված կամարաձև պանելներ", ru: "Арочные панели с подсветкой" },
   },
 ];
 
@@ -142,8 +138,8 @@ export const menuPreview: { category: Localized; name: Localized; description: L
   },
   {
     category: { en: "Wine", hy: "Գինի", ru: "Вино" },
-    name: { en: "Rosé by the glass", hy: "Վարդագույն գինի՝ բաժակով", ru: "Розе по бокалам" },
-    description: { en: "with lunch — or instead of it", hy: "ճաշի հետ կամ ճաշի փոխարեն", ru: "к обеду — или вместо него" },
+    name: { en: "Rosé wine", hy: "Վարդագույն գինի", ru: "Розовое вино" },
+    description: { en: "by the glass", hy: "բաժակով", ru: "по бокалам" },
     photo: "saladRose",
   },
 ];

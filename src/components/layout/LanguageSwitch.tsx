@@ -24,7 +24,7 @@ export function LanguageSwitch({ locale, label, className = "", size = "sm" }: P
                 lang={localeLabels[l].htmlLang}
                 aria-current={active ? "true" : undefined}
                 aria-label={localeLabels[l].name}
-                className={`relative inline-flex min-h-11 items-center font-semibold tracking-[0.08em] transition-opacity duration-300 ${
+                className={`relative inline-flex min-h-11 items-center font-medium transition-opacity duration-300 ${
                   active ? "opacity-100" : "opacity-45 hover:opacity-100"
                 }`}
               >

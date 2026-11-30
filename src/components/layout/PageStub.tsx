@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { BrandLine } from "@/components/brand/BrandLine";
 import { localizedPath, type Locale } from "@/i18n/config";
@@ -14,8 +13,7 @@ export function PageStub({ title, locale, t }: { title: string; locale: Locale; 
       <div className="mt-16 max-w-xl">
         <p className="text-h3">{t.title}</p>
         <p className="text-lead mt-4 text-muted">{t.body}</p>
-        <Link href={localizedPath(locale)} className="group mt-10 inline-flex min-h-11 items-center gap-3 border-b border-current pb-1 font-medium">
-          <ArrowLeft aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-x-1" />
+        <Link href={localizedPath(locale)} className="mt-8 inline-flex min-h-11 items-center underline decoration-1 underline-offset-[6px] hover:decoration-2">
           {t.back}
         </Link>
       </div>

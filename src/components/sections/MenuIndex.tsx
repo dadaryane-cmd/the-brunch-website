@@ -4,20 +4,18 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Reveal } from "@/components/motion/Reveal";
-import { SectionLabel } from "./SectionLabel";
 
 type Item = { category: string; name: string; description: string; src: StaticImageData };
-type Props = { label: string; title: string; cta: string; href: string; items: Item[] };
+type Props = { title: string; cta: string; href: string; items: Item[] };
 
 /**
  * Menu preview as a typographic index. On hover devices a photograph follows
  * the pointer, tilted at the brand angle; keyboard focus places it beside the
  * focused row. Touch screens show a small inline photo on each row instead.
  */
-export function MenuIndex({ label, title, cta, href, items }: Props) {
+export function MenuIndex({ title, cta, href, items }: Props) {
   const listRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState<number | null>(null);
   const x = useMotionValue(0);
@@ -46,18 +44,16 @@ export function MenuIndex({ label, title, cta, href, items }: Props) {
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-            <SectionLabel index="03" label={label} />
             <Reveal>
-              <h2 id="menu-title" className="text-h2 mt-6 max-w-[12ch]">
+              <h2 id="menu-title" className="text-h1">
                 {title}
               </h2>
             </Reveal>
             <Link
               href={href}
-              className="group mt-10 inline-flex min-h-11 items-center gap-3 border-b border-current pb-1 font-medium"
+              className="mt-8 inline-flex min-h-11 items-center underline decoration-1 underline-offset-[6px] hover:decoration-2"
             >
               {cta}
-              <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
@@ -80,7 +76,7 @@ export function MenuIndex({ label, title, cta, href, items }: Props) {
                     active !== null && active !== i ? "md:opacity-35" : ""
                   }`}
                 >
-                  <span className="text-label order-2 col-span-2 text-muted md:order-none md:col-span-1">{item.category}</span>
+                  <span className="order-2 col-span-2 text-sm text-muted md:order-none md:col-span-1">{item.category}</span>
                   <span className="min-w-0">
                     <span className="text-h3 block">{item.name}</span>
                     <span className="mt-2 block text-[0.9375rem] text-muted">{item.description}</span>

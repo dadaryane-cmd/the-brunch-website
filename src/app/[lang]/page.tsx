@@ -18,14 +18,8 @@ export default async function HomePage() {
     <>
       <Hero t={t.hero} photo={photos.saladRose} alt={pick(gallery[0].title, locale)} />
       <Statement t={t.statement} />
-      <Gallery
-        label={t.gallery.label}
-        title={t.gallery.title}
-        hint={t.gallery.hint}
-        items={gallery.map((g) => ({ src: photos[g.photo], title: pick(g.title, locale), note: pick(g.note, locale) }))}
-      />
+      <Gallery title={t.gallery.title} items={gallery.map((g) => ({ src: photos[g.photo], title: pick(g.title, locale) }))} />
       <MenuIndex
-        label={t.menu.label}
         title={t.menu.title}
         cta={t.menu.cta}
         href={localizedPath(locale, "/menu")}
@@ -37,7 +31,6 @@ export default async function HomePage() {
         }))}
       />
       <Atmosphere
-        label={t.atmosphere.label}
         title={t.atmosphere.title}
         body={t.atmosphere.body}
         large={{ src: photos.interiorArches, alt: pick(gallery[3].title, locale) }}

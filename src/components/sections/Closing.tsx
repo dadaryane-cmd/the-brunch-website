@@ -11,7 +11,7 @@ export function Closing({ t }: { t: Dictionary["closing"] }) {
       <div aria-hidden>
         <LineReveal
           as="div"
-          lines={[t.line1, <span key="em" className="em-accent">{t.line2}</span>]}
+          lines={[t.line1, t.line2]}
           className="text-display"
           lineClassNames={["", "pl-[12vw]"]}
         />

@@ -17,7 +17,6 @@
      (Latin + Cyrillic + Armenian, e.g. Fedra Sans from Typotheque) is supplied:
      swap the first family name here and in [lang]/layout.tsx imports. */
   --font-sans: "Manrope Variable", "Noto Sans Armenian Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 
   --ease-brunch: cubic-bezier(0.22, 1, 0.36, 1);
   --breakpoint-xs: 30rem;
@@ -41,7 +40,7 @@
   --bg: var(--color-plaster);
   --fg: var(--color-ink);
   --muted: #5b5f59;
-  --accent: var(--color-clay); /* large type & graphic line only */
+  --accent: var(--color-clay); /* the brand line and large type only */
   --accent-strong: var(--color-rust); /* small accent text (AA) */
   --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
 }
@@ -105,7 +104,7 @@
 
 /* Armenian letterforms are wider and need looser tracking at display sizes. */
 :root:lang(hy) {
-  --display-scale: 0.72;
+  --display-scale: 0.66;
   --display-tracking: -0.02em;
   --heading-tracking: -0.01em;
 }
@@ -192,36 +191,6 @@
   font-size: var(--text-lead);
   line-height: 1.45;
   letter-spacing: -0.01em;
-}
-/* Small uppercase labels. Armenian has no case distinction worth forcing, so keep tracking modest. */
-@utility text-label {
-  font-size: 0.75rem;
-  line-height: 1.2;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-/* Serif numerals: Instrument Serif is used only for figures and Latin brand words. */
-@utility font-numeral {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: 0;
-  font-variant-numeric: lining-nums;
-}
-/* Editorial emphasis: serif italic in English, clay sans in Armenian/Russian (Instrument Serif has no Armenian or Cyrillic). */
-@utility em-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--accent);
-}
-:root:lang(hy) .em-accent,
-:root:lang(ru) .em-accent {
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: inherit;
 }
 
 @utility px-gutter {

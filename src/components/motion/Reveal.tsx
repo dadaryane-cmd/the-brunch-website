@@ -28,16 +28,18 @@ type LineRevealProps = {
   lineClassNames?: string[];
   as?: "p" | "h2" | "h1" | "div";
   stagger?: number;
+  id?: string;
 };
 
 /**
  * Masked line-by-line reveal for display type. Each line slides up from
  * behind its own overflow mask.
  */
-export function LineReveal({ lines, className = "", lineClassNames = [], as = "p", stagger = 0.09 }: LineRevealProps) {
+export function LineReveal({ lines, className = "", lineClassNames = [], as = "p", stagger = 0.09, id }: LineRevealProps) {
   const Tag = motion[as];
   return (
     <Tag
+      id={id}
       className={className}
       initial="hidden"
       whileInView="shown"

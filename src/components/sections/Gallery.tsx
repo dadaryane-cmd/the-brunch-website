@@ -4,10 +4,9 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ToneSection } from "@/components/motion/ToneSection";
-import { SectionLabel } from "./SectionLabel";
 
-type Item = { src: StaticImageData; title: string; note: string };
-type Props = { label: string; title: string; hint: string; items: Item[] };
+type Item = { src: StaticImageData; title: string };
+type Props = { title: string; items: Item[] };
 
 /** Heights cycle to give the strip an editorial, uneven skyline. */
 const FRAMES = [
@@ -22,7 +21,7 @@ const FRAMES = [
  * the page scrolls down (sticky stage, native scroll). On touch screens and
  * with reduced motion it is a plain horizontal scroller with snap points.
  */
-export function Gallery({ label, title, hint, items }: Props) {
+export function Gallery({ title, items }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -59,15 +58,11 @@ export function Gallery({ label, title, hint, items }: Props) {
   return (
     <ToneSection tone="noon" aria-labelledby="gallery-title" className="relative">
       <div ref={sectionRef} style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}>
-        <div className={pinned ? "sticky top-0 flex h-svh flex-col overflow-hidden" : "py-24"}>
-          <div className="px-gutter flex items-end justify-between gap-6 pt-[calc(var(--header-h)+2rem)]">
-            <div>
-              <SectionLabel index="02" label={label} />
-              <h2 id="gallery-title" className="text-h2 mt-6">
-                {title}
-              </h2>
-            </div>
-            <p className="text-label hidden text-muted sm:block">{hint} →</p>
+        <div className={pinned ? "sticky top-0 flex h-svh flex-col overflow-hidden" : "pb-20 pt-4"}>
+          <div className={`px-gutter ${pinned ? "pt-[calc(var(--header-h)+2rem)]" : ""}`}>
+            <h2 id="gallery-title" className="text-h2">
+              {title}
+            </h2>
           </div>
 
           <motion.div
@@ -108,13 +103,7 @@ export function Gallery({ label, title, hint, items }: Props) {
                     />
                   </motion.div>
                 </motion.div>
-                <figcaption className="mt-4 flex items-baseline gap-4">
-                  <span className="font-numeral text-xl text-accent-strong">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className="block text-[0.9375rem] font-medium leading-snug">{item.title}</span>
-                    <span className="text-label mt-1 block text-muted">{item.note}</span>
-                  </span>
-                </figcaption>
+                <figcaption className="mt-3 max-w-[28ch] text-[0.9375rem] leading-snug text-muted">{item.title}</figcaption>
               </figure>
             ))}
           </motion.div>

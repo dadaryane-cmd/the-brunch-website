@@ -28,7 +28,7 @@ type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string };
 /**
  * Hero: a photograph seen through an arch (the interior's arched panels).
  * Scrolling opens the arch to a full-bleed image. The section is simply tall
- * with a sticky stage — native scrolling, no hijacking.
+ * with a sticky stage: native scrolling, no hijacking.
  */
 export function Hero({ t, photo, alt }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ export function Hero({ t, photo, alt }: Props) {
   }, [boxW, boxH]);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const progress = useTransform(scrollYProgress, [0, 0.72], [0, 1], { clamp: true });
+  const progress = useTransform(scrollYProgress, [0, 0.8], [0, 1], { clamp: true });
 
   const clipPath = useTransform<number, string>([progress, boxW, boxH], ([p, w, h]) => {
     const b: Box = { w, h };
@@ -65,12 +65,10 @@ export function Hero({ t, photo, alt }: Props) {
   const imageScale = useTransform(progress, [0, 1], reduce ? [1, 1] : [1.14, 1]);
   const headlineY = useTransform(progress, [0, 0.45], reduce ? [0, 0] : [0, -70]);
   const headlineOpacity = useTransform(progress, [0.04, 0.4], reduce ? [1, 1] : [1, 0]);
-  const captionOpacity = useTransform(progress, [0.62, 0.92], [0, 1]);
-  const captionY = useTransform(progress, [0.62, 0.92], reduce ? [0, 0] : [24, 0]);
 
   return (
     <ToneSection tone="morning" aria-labelledby="hero-title" className="relative">
-      <div ref={sectionRef} className="relative h-[230svh] motion-reduce:h-svh">
+      <div ref={sectionRef} className="relative h-[210svh] motion-reduce:h-svh">
         <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
           {/* Photograph seen through the arch */}
           <motion.div className="absolute inset-0 will-change-[clip-path]" style={{ clipPath }}>
@@ -87,42 +85,19 @@ export function Hero({ t, photo, alt }: Props) {
             </motion.div>
           </motion.div>
 
-          {/* Headline */}
           <motion.div
-            className="px-gutter pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+6svh)] md:top-auto md:bottom-[14svh] md:w-[60%]"
+            className="px-gutter pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+8svh)] md:right-auto md:top-auto md:bottom-[14svh] md:whitespace-nowrap"
             style={{ y: headlineY, opacity: headlineOpacity }}
           >
-            <p className="text-label mb-6 text-accent-strong md:mb-10">{t.kicker}</p>
             <h1 id="hero-title" className="text-display">
               <span className="block">{t.line1}</span>
-              <span className="block pl-[0.6em]">
-                {t.line2 ? `${t.line2} ` : null}
-                <span className="em-accent">{t.line2Em}</span>
-              </span>
+              <span className="block pl-[0.6em]">{t.line2}</span>
             </h1>
           </motion.div>
 
           <motion.div style={{ opacity: headlineOpacity }} className="absolute left-0 top-[58%] w-[64vw] md:top-[44%]">
             <BrandLine delay={0.4} />
           </motion.div>
-
-          {/* Scroll cue */}
-          <motion.div
-            style={{ opacity: headlineOpacity }}
-            className="px-gutter absolute bottom-6 left-0 hidden items-center gap-3 text-label text-muted md:flex motion-reduce:hidden"
-            aria-hidden
-          >
-            <span className="block h-px w-10 bg-current" />
-            {t.scroll}
-          </motion.div>
-
-          {/* Caption that arrives once the image is full-bleed */}
-          <motion.p
-            style={{ opacity: captionOpacity, y: captionY }}
-            className="absolute bottom-[var(--gutter)] left-[var(--gutter)] max-w-[22rem] bg-plaster px-5 py-4 text-[0.9375rem] leading-snug text-ink motion-reduce:hidden"
-          >
-            {t.caption}
-          </motion.p>
         </div>
       </div>
     </ToneSection>

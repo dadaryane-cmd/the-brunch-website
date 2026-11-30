@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Logo } from "@/components/brand/Logo";
 import { LanguageSwitch } from "./LanguageSwitch";
@@ -23,13 +22,13 @@ export function SiteFooter({ locale, t }: Props) {
     <ToneSection as="footer" tone="night" className="px-gutter relative pb-8 pt-20 md:pt-28">
       <div className="grid gap-14 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-4">
-          <Link href={localizedPath(locale)} aria-label={t.nav.home} className="inline-block">
+          <Link href={localizedPath(locale)} aria-label={t.nav.homeLabel} className="inline-block">
             <Logo className="h-20 md:h-24" />
           </Link>
         </div>
 
         <div className="md:col-span-4">
-          <h2 className="text-label text-muted">{t.footer.addresses}</h2>
+          <h2 className="text-sm text-muted">{t.footer.addresses}</h2>
           <ul className="mt-6 space-y-5">
             {branches.map((b) => (
               <li key={b.id}>
@@ -37,16 +36,10 @@ export function SiteFooter({ locale, t }: Props) {
                   href={directionsUrl(b)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-start gap-2"
+                  className="group block"
                 >
-                  <span>
-                    <span className="block text-lg font-medium">{pick(b.name, locale)}</span>
-                    <span className="block text-sm text-muted">{pick(b.address, locale)}</span>
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="mt-1 size-4 shrink-0 text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
+                  <span className="block text-lg font-medium group-hover:underline group-hover:underline-offset-4">{pick(b.name, locale)}</span>
+                  <span className="block text-sm text-muted">{pick(b.address, locale)}</span>
                 </a>
               </li>
             ))}
@@ -54,7 +47,7 @@ export function SiteFooter({ locale, t }: Props) {
         </div>
 
         <div className="md:col-span-2">
-          <h2 className="text-label text-muted">{t.footer.explore}</h2>
+          <h2 className="text-sm text-muted">{t.footer.explore}</h2>
           <ul className="mt-6 space-y-1">
             {links.map((l) => (
               <li key={l.href}>
@@ -67,7 +60,7 @@ export function SiteFooter({ locale, t }: Props) {
         </div>
 
         <div className="md:col-span-2">
-          <h2 className="text-label text-muted">{t.footer.follow}</h2>
+          <h2 className="text-sm text-muted">{t.footer.follow}</h2>
           <ul className="mt-6 space-y-1">
             <li>
               <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-lg hover:text-accent-strong">
@@ -85,7 +78,7 @@ export function SiteFooter({ locale, t }: Props) {
 
       <div className="mt-20 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>
-          © <span className="font-numeral text-base">{year}</span> The Brunch Cafe &amp; Kitchen. {t.footer.rights}
+          © {year} The Brunch Cafe &amp; Kitchen. {t.footer.rights}
         </p>
         <LanguageSwitch locale={locale} label={t.nav.language} />
       </div>

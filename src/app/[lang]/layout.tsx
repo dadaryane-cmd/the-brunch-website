@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/noto-sans-armenian";
-import "@fontsource/instrument-serif/400.css";
-import "@fontsource/instrument-serif/400-italic.css";
 import "../globals.css";
 import { locales, localeLabels } from "@/i18n/config";
 import { getDictionary } from "@/content";
@@ -20,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: t.meta.title, template: `%s — The Brunch` },
+    title: { default: t.meta.title, template: `%s | The Brunch` },
     description: t.meta.description,
     alternates: alternatesFor(locale, "/"),
     openGraph: {

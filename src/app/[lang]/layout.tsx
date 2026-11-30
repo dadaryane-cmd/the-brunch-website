@@ -9,7 +9,6 @@ import { siteUrl, alternatesFor } from "@/lib/seo";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { ToneBands } from "@/components/motion/ToneBands";
 
 // Only the three languages exist; anything else is a 404 (required for static export).
 export const dynamicParams = false;
@@ -50,7 +49,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <SiteHeader locale={locale} t={t.nav} instagram={social.instagram} />
           <main id="main">{children}</main>
           <SiteFooter locale={locale} t={t} />
-          <ToneBands />
         </MotionProvider>
       </body>
     </html>

@@ -10,10 +10,9 @@ type ToneSectionProps = HTMLAttributes<HTMLElement> & {
 };
 
 /**
- * A block in one of the daylight tones. Its own background and text colours
- * come from CSS ([data-section-tone]); see <ToneBands> for the soft hand-offs
- * between tones. While the block is under the header, it also sets
- * <html data-tone> so the header takes the same colours.
+ * A block that sets the page's daylight tone (<html data-tone>) while it
+ * crosses the middle of the viewport. Colour changes are CSS transitions on
+ * <body>, so there's no scroll listener and nothing to hijack.
  */
 export function ToneSection({ tone, as: Tag = "section", children, ...rest }: ToneSectionProps) {
   const ref = useRef<HTMLElement>(null);
@@ -27,8 +26,8 @@ export function ToneSection({ tone, as: Tag = "section", children, ...rest }: To
           if (entry.isIntersecting) document.documentElement.dataset.tone = tone;
         }
       },
-      // A thin band at the top of the viewport, where the header sits.
-      { rootMargin: "0px 0px -97% 0px", threshold: 0 },
+      // A thin band across the vertical centre of the viewport.
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
     );
     observer.observe(el);
     return () => observer.disconnect();

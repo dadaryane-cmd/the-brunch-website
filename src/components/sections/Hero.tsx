@@ -116,12 +116,20 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   const raw = useTransform<number, number>([scrollY, start, range], ([y, s, r]) => clamp01((y - s) / r));
   const open = useTransform(raw, (v) => (reduce ? 0 : easeInOut(clamp01(v / OPEN_END))));
 
-  const clipPath = useTransform<number, string>([open, W, H, L, T, AW, AH], ([o, w, h, left, top, aw, ah]) => {
-    const k = 1 - o;
-    const r = Math.round((aw / 2) * k);
-    const px = (v: number) => `${Math.round(v * k)}px`;
-    return `inset(${px(top)} ${px(w - left - aw)} ${px(h - top - ah)} ${px(left)} round ${r}px ${r}px 0px 0px)`;
-  });
+  // The arch is a hole in a frame of four background-coloured bands plus two
+  // rounded corner caps, laid over a still, full-bleed photo. Opening it only
+  // moves the bands outward and shrinks the caps: transforms the GPU composites,
+  // so the photo is never repainted (clip-path forced a full repaint per frame,
+  // which iOS Safari managed only ~10 times a second).
+  const k = useTransform(open, (o) => 1 - o);
+  const holeLeft = useTransform<number, number>([k, L], ([kk, l]) => l * kk);
+  const holeTop = useTransform<number, number>([k, T], ([kk, t]) => t * kk);
+  const holeRight = useTransform<number, number>([k, W, L, AW], ([kk, w, l, aw]) => w - (w - l - aw) * kk);
+  const holeBottom = useTransform<number, number>([k, H, T, AH], ([kk, h, t, ah]) => h - (h - t - ah) * kk);
+  const bandTopY = useTransform<number, number>([holeTop, H], ([t, h]) => t - h);
+  const bandLeftX = useTransform<number, number>([holeLeft, W], ([l, w]) => l - w);
+  const radius = useTransform(AW, (aw) => aw / 2);
+  const capRightX = useTransform<number, number>([holeRight, radius, k], ([r, rad, kk]) => r - rad * kk);
   // The gentle zoom runs on wide screens only; on phones it doubled the repaint work.
   const imageScale = useTransform<number, number>([open, wide], ([o, isWide]) => (reduce || !isWide ? 1 : 1.14 - 0.14 * o));
   const headlineY = useTransform(open, [0, 0.45], reduce ? [0, 0] : [0, -70]);
@@ -144,21 +152,52 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
           </div>
           <div ref={svhRef} aria-hidden className="pointer-events-none invisible absolute left-0 top-0 h-svh w-px" />
 
-          {/* Photograph seen through the arch */}
-          <motion.div className="absolute inset-0" style={{ clipPath }}>
-            <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
-              <Image
-                src={photo}
-                alt={alt}
-                fill
-                preload
-                placeholder="blur"
-                sizes="100vw"
-                className="object-cover"
-                style={{ objectPosition: position }}
-              />
-            </motion.div>
+          {/* Still, full-bleed photograph */}
+          <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
+            <Image
+              src={photo}
+              alt={alt}
+              fill
+              preload
+              placeholder="blur"
+              sizes="100vw"
+              className="object-cover"
+              style={{ objectPosition: position }}
+            />
           </motion.div>
+
+          {/* The arch frame: bands and corner caps in the page colour, moved by transforms only */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ y: bandTopY }} />
+            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ y: holeBottom }} />
+            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ x: bandLeftX }} />
+            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ x: holeRight }} />
+            <motion.div
+              className="absolute left-0 top-0 origin-top-left will-change-transform"
+              style={{
+                x: holeLeft,
+                y: holeTop,
+                scale: k,
+                width: radius,
+                height: radius,
+                background: "radial-gradient(circle at 100% 100%, transparent calc(70.71% - 1px), var(--bg) 70.71%)",
+                // Overlap the bands above and to the left so no hairline seam shows.
+                boxShadow: "-2px -2px 0 0 var(--bg)",
+              }}
+            />
+            <motion.div
+              className="absolute left-0 top-0 origin-top-left will-change-transform"
+              style={{
+                x: capRightX,
+                y: holeTop,
+                scale: k,
+                width: radius,
+                height: radius,
+                background: "radial-gradient(circle at 0% 100%, transparent calc(70.71% - 1px), var(--bg) 70.71%)",
+                boxShadow: "2px -2px 0 0 var(--bg)",
+              }}
+            />
+          </div>
 
           {/* Headline on columns 1-3 */}
           <motion.div

@@ -98,7 +98,7 @@ export function Gallery({ title, items }: Props) {
                       alt={item.title}
                       fill
                       placeholder="blur"
-                      sizes="(min-width: 64rem) 40vw, 80vw"
+                      sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 78vw"
                       className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-brunch)] hover:scale-[1.04]"
                     />
                   </motion.div>

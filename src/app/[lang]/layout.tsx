@@ -37,6 +37,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   themeColor: "#16443a",
   colorScheme: "light",
+  // Let the page run under Safari's status bar and bottom bar (edge to edge);
+  // fixed elements keep clear of them with env(safe-area-inset-*).
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {

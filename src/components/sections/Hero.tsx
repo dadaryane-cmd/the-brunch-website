@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type StaticImageData } from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { BrandLine } from "@/components/brand/BrandLine";
 import { ToneSection } from "@/components/motion/ToneSection";
@@ -54,12 +54,29 @@ function HeroActions({ t, onPhoto = false }: { t: Dictionary["hero"]; onPhoto?: 
  * scaled while it opens, clip values are whole pixels, and the frosted panel
  * only appears once the shape has stopped changing.
  */
+/** CSS scroll-driven animations available (and motion allowed): the browser runs the arch. */
+const SDA_QUERY = "(prefers-reduced-motion: no-preference)";
+function useScrollDriven(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(SDA_QUERY);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => CSS.supports("animation-timeline: view()") && window.matchMedia(SDA_QUERY).matches,
+    () => false,
+  );
+}
+
 export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const svhRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  // Where supported, CSS scroll-driven animations run the arch (globals.css,
+  // "Hero: scroll-driven arch"); otherwise Motion drives it from scrollY.
+  const sda = useScrollDriven();
   // Stage size, resting arch rectangle (px), scroll range and layout mode.
   const W = useMotionValue(1440);
   const H = useMotionValue(900);
@@ -98,6 +115,12 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
       AH.set(Math.round(height));
       wide.set(isWide ? 1 : 0);
       start.set(section.getBoundingClientRect().top + window.scrollY);
+      // For the CSS version: the same measurements as custom properties.
+      stage.style.setProperty("--arch-l", `${Math.round(left)}px`);
+      stage.style.setProperty("--arch-t", `${Math.round(top)}px`);
+      stage.style.setProperty("--arch-w", `${Math.round(width)}px`);
+      stage.style.setProperty("--arch-h", `${Math.round(height)}px`);
+      stage.style.setProperty("--stage-w", `${Math.round(s.width)}px`);
       range.set(Math.max(1, section.offsetHeight - stage.offsetHeight));
     };
     measure();
@@ -142,7 +165,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
 
   return (
     <ToneSection tone="morning" aria-labelledby="hero-title" className="relative">
-      <div ref={sectionRef} className="relative h-[210lvh] motion-reduce:h-svh">
+      <div ref={sectionRef} className={`relative h-[210lvh] motion-reduce:h-svh ${sda ? "hero-sda" : ""}`}>
         <div ref={stageRef} className="sticky top-0 h-lvh overflow-hidden motion-reduce:h-svh">
           {/* Measuring probes: the module grid (arch columns) and the always-visible height. */}
           <div ref={gridRef} aria-hidden className="grid-b px-gutter pointer-events-none invisible absolute inset-x-0 top-0">
@@ -153,7 +176,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
           <div ref={svhRef} aria-hidden className="pointer-events-none invisible absolute left-0 top-0 h-svh w-px" />
 
           {/* Still, full-bleed photograph */}
-          <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
+          <motion.div className="hero-photo absolute inset-0" style={sda ? undefined : { scale: imageScale }}>
             <Image
               src={photo}
               alt={alt}
@@ -168,16 +191,14 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
 
           {/* The arch frame: bands and corner caps in the page colour, moved by transforms only */}
           <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ y: bandTopY }} />
-            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ y: holeBottom }} />
-            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ x: bandLeftX }} />
-            <motion.div className="absolute inset-0 bg-bg will-change-transform" style={{ x: holeRight }} />
+            <motion.div className="hero-band-top absolute inset-0 bg-bg will-change-transform" style={sda ? undefined : { y: bandTopY }} />
+            <motion.div className="hero-band-bottom absolute inset-0 bg-bg will-change-transform" style={sda ? undefined : { y: holeBottom }} />
+            <motion.div className="hero-band-left absolute inset-0 bg-bg will-change-transform" style={sda ? undefined : { x: bandLeftX }} />
+            <motion.div className="hero-band-right absolute inset-0 bg-bg will-change-transform" style={sda ? undefined : { x: holeRight }} />
             <motion.div
-              className="absolute left-0 top-0 origin-top-left will-change-transform"
+              className="hero-cap-left absolute left-0 top-0 origin-top-left will-change-transform"
               style={{
-                x: holeLeft,
-                y: holeTop,
-                scale: k,
+                ...(sda ? {} : { x: holeLeft, y: holeTop, scale: k }),
                 width: radius,
                 height: radius,
                 background: "radial-gradient(circle at 100% 100%, transparent calc(70.71% - 1px), var(--bg) 70.71%)",
@@ -186,11 +207,9 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
               }}
             />
             <motion.div
-              className="absolute left-0 top-0 origin-top-left will-change-transform"
+              className="hero-cap-right absolute left-0 top-0 origin-top-left will-change-transform"
               style={{
-                x: capRightX,
-                y: holeTop,
-                scale: k,
+                ...(sda ? {} : { x: capRightX, y: holeTop, scale: k }),
                 width: radius,
                 height: radius,
                 background: "radial-gradient(circle at 0% 100%, transparent calc(70.71% - 1px), var(--bg) 70.71%)",
@@ -201,8 +220,8 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
 
           {/* Headline on columns 1-3 */}
           <motion.div
-            className="px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+8svh)] lg:top-auto lg:bottom-[calc(100lvh-86svh)]"
-            style={{ y: headlineY, opacity: headlineOpacity }}
+            className="hero-headline px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+8svh)] lg:top-auto lg:bottom-[calc(100lvh-86svh)]"
+            style={sda ? undefined : { y: headlineY, opacity: headlineOpacity }}
           >
             <h1 id="hero-title" className="text-display col-span-2 lg:col-span-3">
               <span className="block">{t.line1}</span>
@@ -216,8 +235,10 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
 
           {/* Action panel over the full-bleed photo, kept inside the always-visible area */}
           <motion.div
-            style={{ opacity: panelOpacity, y: panelY, pointerEvents: panelEvents }}
-            className="absolute bottom-[calc(100lvh-100svh+var(--gutter))] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-md backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 lg:backdrop-blur-xl motion-reduce:hidden"
+            // CSS version: visibility (animated) blocks clicks until the panel appears;
+            // reset pointer-events explicitly, as Motion leaves its last value on the element.
+            style={sda ? { pointerEvents: "auto" } : { opacity: panelOpacity, y: panelY, pointerEvents: panelEvents }}
+            className="hero-panel absolute bottom-[calc(100lvh-100svh+var(--gutter)+env(safe-area-inset-bottom,0px))] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-md backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 lg:backdrop-blur-xl motion-reduce:hidden"
           >
             <p className="text-lead">{t.places}</p>
             <div className="mt-6">
@@ -225,7 +246,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
             </div>
           </motion.div>
 
-          <motion.div style={{ opacity: headlineOpacity }} className="absolute left-0 top-[52svh] w-[64vw] lg:top-[40svh]">
+          <motion.div style={sda ? undefined : { opacity: headlineOpacity }} className="hero-line absolute left-0 top-[52svh] w-[64vw] lg:top-[40svh]">
             <BrandLine delay={0.4} />
           </motion.div>
         </div>

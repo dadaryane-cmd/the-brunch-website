@@ -19,7 +19,7 @@ export function SiteFooter({ locale, t }: Props) {
   ];
 
   return (
-    <ToneSection as="footer" tone="night" className="px-gutter relative pb-8 pt-20 md:pt-28">
+    <ToneSection as="footer" tone="night" className="px-gutter relative pb-[calc(2rem+env(safe-area-inset-bottom))] pt-20 md:pt-28">
       <div className="grid-b gap-y-14">
         <div className="col-span-2 lg:col-span-1">
           <Link href={localizedPath(locale)} aria-label={t.nav.homeLabel} className="inline-block">

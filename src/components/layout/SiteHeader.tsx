@@ -76,7 +76,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
       </a>
 
       <motion.header
-        className={`fixed inset-x-0 top-0 z-50 bg-bg text-fg transition-[background-color,color,box-shadow] duration-[1100ms] ${
+        className={`fixed inset-x-0 top-0 z-50 bg-bg pt-[env(safe-area-inset-top)] text-fg transition-[background-color,color,box-shadow] duration-[1100ms] ${
           scrolled ? "shadow-[0_1px_0_var(--line)]" : ""
         }`}
         animate={{ y: hidden && !open ? "-100%" : "0%" }}
@@ -137,7 +137,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={t.open}
-            className="fixed inset-0 z-[70] flex flex-col bg-green-night text-plaster"
+            className="fixed inset-0 z-[70] flex flex-col bg-green-night pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-plaster"
             initial={{ clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)" }}
             animate={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
             exit={{ clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)" }}

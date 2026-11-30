@@ -130,7 +130,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: var(--header-h);
+    scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
     scroll-behavior: smooth;
   }
   body {
@@ -246,4 +246,67 @@
 }
 .logo-mask > .logo-letters {
   background: currentColor;
+}
+
+/* ───────────────────────── Hero: scroll-driven arch ─────────────────────────
+   Where the browser supports CSS scroll-driven animations (Safari 26+,
+   Chrome 115+), the arch opens entirely in the browser's animation engine,
+   frame by frame with the scroll, with no JavaScript per frame. JavaScript only
+   measures the arch once (and on resize) into --arch-* variables on the stage.
+   Other browsers fall back to the Motion version in Hero.tsx.
+   Ranges: the hero wrapper's "contain" range runs from its top reaching the
+   top of the screen to its bottom reaching the bottom (= the sticky travel). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-sda {
+      view-timeline-name: --hero;
+      view-timeline-axis: block;
+      /* Ignore the page's scroll-padding (header height), or progress starts early. */
+      view-timeline-inset: 0px;
+    }
+    .hero-sda :is(.hero-band-top, .hero-band-bottom, .hero-band-left, .hero-band-right, .hero-cap-left, .hero-cap-right, .hero-photo) {
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: contain 0% contain 70%;
+    }
+    .hero-sda .hero-band-top { animation-name: hero-band-top; }
+    .hero-sda .hero-band-bottom { animation-name: hero-band-bottom; }
+    .hero-sda .hero-band-left { animation-name: hero-band-left; }
+    .hero-sda .hero-band-right { animation-name: hero-band-right; }
+    .hero-sda .hero-cap-left { animation-name: hero-cap-left; }
+    .hero-sda .hero-cap-right { animation-name: hero-cap-right; }
+    @media (min-width: 64rem) {
+      .hero-sda .hero-photo { animation-name: hero-zoom; }
+    }
+    .hero-sda :is(.hero-headline, .hero-line) {
+      animation-name: hero-headline;
+      animation-timing-function: ease-in;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: contain 2% contain 30%;
+    }
+    .hero-sda .hero-line { animation-name: hero-fade; }
+    .hero-sda .hero-panel {
+      animation-name: hero-panel;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: contain 74% contain 90%;
+    }
+  }
+}
+@keyframes hero-band-top { from { transform: translateY(calc(var(--arch-t) - 100%)); } to { transform: translateY(-100%); } }
+@keyframes hero-band-bottom { from { transform: translateY(calc(var(--arch-t) + var(--arch-h))); } to { transform: translateY(100%); } }
+@keyframes hero-band-left { from { transform: translateX(calc(var(--arch-l) - 100%)); } to { transform: translateX(-100%); } }
+@keyframes hero-band-right { from { transform: translateX(calc(var(--arch-l) + var(--arch-w))); } to { transform: translateX(100%); } }
+@keyframes hero-cap-left { from { transform: translate(var(--arch-l), var(--arch-t)) scale(1); } to { transform: translate(0px, 0px) scale(0); } }
+@keyframes hero-cap-right { from { transform: translate(calc(var(--arch-l) + var(--arch-w) / 2), var(--arch-t)) scale(1); } to { transform: translate(var(--stage-w), 0px) scale(0); } }
+@keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes hero-headline { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-70px); } }
+@keyframes hero-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hero-panel {
+  from { opacity: 0; transform: translateY(24px); visibility: hidden; }
+  1% { visibility: visible; }
+  to { opacity: 1; transform: translateY(0); visibility: visible; }
 }

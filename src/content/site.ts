@@ -208,6 +208,22 @@ export const gallery: { photo: PhotoKey; title: Localized }[] = [
       ru: "Пицца пепперони с халапеньо и базиликом",
     },
   },
+  {
+    photo: "dessertSofa",
+    title: { en: "Dessert with berries and cream", hy: "Աղանդեր հատապտուղներով և սերուցքով", ru: "Десерт с ягодами и сливками" },
+  },
+  {
+    photo: "prosciutto",
+    title: { en: "Prosciutto with parmesan and rocket", hy: "Պրոշուտո պարմեզանով և ռուկոլայով", ru: "Прошутто с пармезаном и рукколой" },
+  },
+  {
+    photo: "pizzaMargherita",
+    title: { en: "Margherita with fresh basil", hy: "Մարգարիտա՝ թարմ ռեհանով", ru: "Маргарита со свежим базиликом" },
+  },
+  {
+    photo: "coffeeCocktail",
+    title: { en: "Coffee cocktail", hy: "Սուրճով կոկտեյլ", ru: "Кофейный коктейль" },
+  },
 ];
 
 /**

@@ -43,6 +43,8 @@ export const ru: Dictionary = {
     openDaily: "Ежедневно",
     directions: "Открыть на карте",
     hoursOnInstagram: "Часы работы в Instagram",
+    openNow: "Открыто до {time}",
+    closedNow: "Закрыто, откроется в {time}",
     all: "Все адреса",
   },
   instagram: {

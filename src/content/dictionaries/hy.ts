@@ -43,6 +43,8 @@ export const hy: Dictionary = {
     openDaily: "Բաց է ամեն օր",
     directions: "Բացել քարտեզում",
     hoursOnInstagram: "Աշխատանքային ժամերը՝ Instagram-ում",
+    openNow: "Բաց է, մինչև {time}",
+    closedNow: "Փակ է, կբացվի {time}-ին",
     all: "Բոլոր հասցեները",
   },
   instagram: {

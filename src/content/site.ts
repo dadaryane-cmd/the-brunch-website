@@ -44,7 +44,7 @@ export type PhotoKey = keyof typeof photos;
 /** A photo placed in a fixed spot, with its alt text and crop focus (CSS object-position). */
 export type Scene = { photo: PhotoKey; alt: Localized; position?: string };
 
-export const scenes: Record<"hero" | "atmosphereLarge" | "atmosphereSmall", Scene> = {
+export const scenes: Record<"hero" | "heroEvening" | "atmosphereLarge" | "atmosphereSmall" | "closing", Scene> = {
   hero: {
     photo: "windowLamps",
     alt: {
@@ -53,6 +53,16 @@ export const scenes: Record<"hero" | "atmosphereLarge" | "atmosphereSmall", Scen
       ru: "Стол у окна с подвесными лампами и растениями",
     },
     position: "50% 50%",
+  },
+  /** Shown instead of `hero` from 19:00 to 06:00 Yerevan time (see src/lib/daypart.ts). */
+  heroEvening: {
+    photo: "pastaRedWine",
+    alt: {
+      en: "Pasta with parmesan and a glass of red wine",
+      hy: "Մակարոնեղեն պարմեզանով և մի բաժակ կարմիր գինի",
+      ru: "Паста с пармезаном и бокал красного вина",
+    },
+    position: "50% 58%",
   },
   atmosphereLarge: {
     photo: "windowPendant",
@@ -63,11 +73,21 @@ export const scenes: Record<"hero" | "atmosphereLarge" | "atmosphereSmall", Scen
     },
   },
   atmosphereSmall: {
+    photo: "barCounter",
+    alt: {
+      en: "The bar counter under the green menu boards",
+      hy: "Բարի վաճառասեղանը կանաչ ճաշացանկի ցուցատախտակների տակ",
+      ru: "Барная стойка под зелёными досками с меню",
+    },
+    position: "50% 50%",
+  },
+  /** The day ends: the lit sign inside an arch next to "See you at brunch." */
+  closing: {
     photo: "neonSign",
     alt: {
-      en: "The Brunch sign above the dining room",
-      hy: "The Brunch ցուցանակը սրահում",
-      ru: "Вывеска The Brunch в зале",
+      en: "The Brunch sign lit in the evening",
+      hy: "The Brunch-ի լուսավորված ցուցանակը երեկոյան",
+      ru: "Вывеска The Brunch вечером",
     },
     position: "42% 50%",
   },
@@ -222,4 +242,4 @@ export const menuPreview: { category: Localized; name: Localized; description: L
 ];
 
 /** Curated Instagram row (small tiles, so lower-resolution photos are fine here). */
-export const instagramTiles: PhotoKey[] = ["dessertSofa", "terrace", "prosciutto", "barCounter"];
+export const instagramTiles: PhotoKey[] = ["dessertSofa", "terrace", "prosciutto", "coffeeCocktail"];

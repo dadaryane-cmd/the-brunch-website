@@ -16,7 +16,15 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero t={t.hero} photo={photos[scenes.hero.photo]} alt={pick(scenes.hero.alt, locale)} position={scenes.hero.position} />
+      <Hero
+        t={t.hero}
+        day={{ src: photos[scenes.hero.photo], alt: pick(scenes.hero.alt, locale), position: scenes.hero.position }}
+        evening={{
+          src: photos[scenes.heroEvening.photo],
+          alt: pick(scenes.heroEvening.alt, locale),
+          position: scenes.heroEvening.position,
+        }}
+      />
       <Statement t={t.statement} />
       <Gallery title={t.gallery.title} items={gallery.map((g) => ({ src: photos[g.photo], title: pick(g.title, locale) }))} />
       <MenuIndex
@@ -46,7 +54,10 @@ export default async function HomePage() {
       />
       <Locations t={t.locations} locale={locale} />
       <InstagramStrip t={t.instagram} />
-      <Closing t={t.closing} />
+      <Closing
+        t={t.closing}
+        photo={{ src: photos[scenes.closing.photo], alt: pick(scenes.closing.alt, locale), position: scenes.closing.position }}
+      />
     </>
   );
 }

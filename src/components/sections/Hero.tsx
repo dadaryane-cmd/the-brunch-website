@@ -23,14 +23,15 @@ function archRect({ w, h }: Box) {
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string };
+type HeroPhoto = { src: StaticImageData; alt: string; position?: string };
+type Props = { t: Dictionary["hero"]; day: HeroPhoto; evening: HeroPhoto };
 
 /**
  * Hero: a photograph seen through an arch (the interior's arched panels).
  * Scrolling opens the arch to a full-bleed image. The section is simply tall
  * with a sticky stage: native scrolling, no hijacking.
  */
-export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
+export function Hero({ t, day, evening }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -67,22 +68,30 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   const headlineOpacity = useTransform(progress, [0.04, 0.4], reduce ? [1, 1] : [1, 0]);
 
   return (
-    <ToneSection tone="morning" aria-labelledby="hero-title" className="relative">
+    <ToneSection tone="clock" aria-labelledby="hero-title" className="relative">
       <div ref={sectionRef} className="relative h-[210svh] motion-reduce:h-svh">
         <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
           {/* Photograph seen through the arch */}
           <motion.div className="absolute inset-0 will-change-[clip-path]" style={{ clipPath }}>
             <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
-              <Image
-                src={photo}
-                alt={alt}
-                fill
-                priority
-                placeholder="blur"
-                sizes="100vw"
-                className="object-cover"
-                style={{ objectPosition: position }}
-              />
+              {/* One photo per part of the day; CSS shows the right one (see daypart.ts).
+                  Lazy loading means the hidden one is never downloaded. */}
+              {[
+                { photo: day, className: "daypart-day" },
+                { photo: evening, className: "daypart-evening" },
+              ].map(({ photo, className }) => (
+                <Image
+                  key={className}
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  loading="lazy"
+                  placeholder="blur"
+                  sizes="100vw"
+                  className={`object-cover ${className}`}
+                  style={{ objectPosition: photo.position ?? "50% 50%" }}
+                />
+              ))}
             </motion.div>
           </motion.div>
 

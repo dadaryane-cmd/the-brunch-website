@@ -1,0 +1,199 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { Logo } from "@/components/brand/Logo";
+import { LanguageSwitch } from "./LanguageSwitch";
+import { localizedPath, stripLocale, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/content/dictionaries/en";
+
+type Props = {
+  locale: Locale;
+  t: Dictionary["nav"];
+  instagram: { url: string; handle: string };
+};
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function SiteHeader({ locale, t, instagram }: Props) {
+  const pathname = usePathname() ?? "/";
+  const route = stripLocale(pathname);
+  const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  const links = [
+    { href: "/menu", label: t.menu },
+    { href: "/about", label: t.about },
+    { href: "/locations", label: t.locations },
+    { href: "/contact", label: t.contact },
+  ];
+
+  // Hide on scroll down, reveal on scroll up.
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setScrolled(y > 8);
+    setHidden(y > prev && y > 240);
+  });
+
+  const close = useCallback(() => {
+    setOpen(false);
+    openerRef.current?.focus();
+  }, []);
+
+  // Close the overlay when the route changes.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, close]);
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="fixed left-4 top-3 z-[60] -translate-y-24 bg-ink px-4 py-3 text-sm text-plaster focus:translate-y-0"
+      >
+        {t.skip}
+      </a>
+
+      <motion.header
+        className={`fixed inset-x-0 top-0 z-50 bg-bg text-fg transition-[background-color,color,box-shadow] duration-[1100ms] ${
+          scrolled ? "shadow-[0_1px_0_var(--line)]" : ""
+        }`}
+        animate={{ y: hidden && !open ? "-100%" : "0%" }}
+        transition={{ duration: 0.5, ease: EASE }}
+      >
+        <div className="px-gutter flex h-[var(--header-h)] items-center justify-between gap-6">
+          <Link href={localizedPath(locale)} aria-label={t.home} className="-my-2 block py-2">
+            <Logo className="h-11 md:h-12" />
+          </Link>
+
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-9 text-[0.9375rem] font-medium">
+              {links.map((link) => {
+                const active = route === link.href;
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={localizedPath(locale, link.href)}
+                      aria-current={active ? "page" : undefined}
+                      className="group relative inline-flex min-h-11 items-center"
+                    >
+                      {link.label}
+                      <span
+                        aria-hidden
+                        className={`absolute inset-x-0 bottom-2 h-px origin-left -rotate-[7.5deg] bg-accent transition-transform duration-500 ease-[var(--ease-brunch)] ${
+                          active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-5">
+            <LanguageSwitch locale={locale} label={t.language} className="hidden sm:block" />
+            <button
+              ref={openerRef}
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="site-overlay"
+              aria-label={t.open}
+              className="-mr-2 inline-flex size-11 flex-col items-end justify-center gap-[7px] p-2 lg:hidden"
+            >
+              <span className="block h-[1.5px] w-7 bg-current" />
+              <span className="block h-[1.5px] w-5 -rotate-[7.5deg] bg-accent" />
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="site-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.open}
+            className="fixed inset-0 z-[70] flex flex-col bg-green-night text-plaster"
+            initial={{ clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)" }}
+            animate={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
+            exit={{ clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)" }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <div className="px-gutter flex h-[var(--header-h)] items-center justify-between">
+              <Link href={localizedPath(locale)} aria-label={t.home} onClick={close} className="block">
+                <Logo className="h-11" />
+              </Link>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={close}
+                aria-label={t.close}
+                className="-mr-2 inline-flex size-11 items-center justify-center"
+              >
+                <span aria-hidden className="relative block size-6">
+                  <span className="absolute left-0 top-1/2 h-[1.5px] w-full rotate-45 bg-current" />
+                  <span className="absolute left-0 top-1/2 h-[1.5px] w-full -rotate-45 bg-clay" />
+                </span>
+              </button>
+            </div>
+
+            <nav aria-label="Primary" className="px-gutter flex flex-1 flex-col justify-center">
+              <ul className="space-y-1">
+                {[{ href: "/", label: t.home.split(",")[0] }, ...links].map((link, i) => (
+                  <motion.li
+                    key={link.href}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.25 + i * 0.05, ease: EASE }}
+                    style={{ paddingLeft: `${i * 4}vw` }}
+                  >
+                    <Link
+                      href={localizedPath(locale, link.href)}
+                      onClick={close}
+                      aria-current={route === link.href ? "page" : undefined}
+                      className="flex items-baseline gap-4 py-1 text-h2 aria-[current=page]:text-clay"
+                    >
+                      <span className="font-numeral text-base text-plaster/50">{String(i).padStart(2, "0")}</span>
+                      {link.label}
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="px-gutter flex items-center justify-between border-t border-plaster/15 py-5">
+              <LanguageSwitch locale={locale} label={t.language} size="lg" />
+              <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="text-sm text-plaster/70">
+                {instagram.handle}
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

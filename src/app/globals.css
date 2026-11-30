@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Brand palette ─────────────────────────
+   green / clay: sampled from the logo (clay to be confirmed against the original vector).
+   rust: interior chairs (Tamanyan). plaster / concrete: microcement walls. */
+@theme {
+  --color-green: #16443a;
+  --color-green-night: #0c2a23;
+  --color-clay: #c9714f;
+  --color-rust: #9a4a18;
+  --color-plaster: #eeede8;
+  --color-plaster-bright: #f6f5f1;
+  --color-concrete: #8f918b;
+  --color-ink: #101a17;
+
+  /* Typefaces. --font-sans is a stand-in until a licensed multi-script family
+     (Latin + Cyrillic + Armenian, e.g. Fedra Sans from Typotheque) is supplied:
+     swap the first family name here and in [lang]/layout.tsx imports. */
+  --font-sans: "Manrope Variable", "Noto Sans Armenian Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --ease-brunch: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 30rem;
+}
+
+/* Tone tokens, exposed to Tailwind as bg-bg / text-fg / text-muted / text-accent / border-line */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-line: var(--line);
+}
+
+/* ───────────────────────── Daylight tones ─────────────────────────
+   The whole page shifts colour as the visitor moves through the day.
+   <html data-tone> is set by <ToneSection>; morning is the no-JS default. */
+:root,
+[data-tone="morning"] {
+  --bg: var(--color-plaster);
+  --fg: var(--color-ink);
+  --muted: #5b5f59;
+  --accent: var(--color-clay); /* large type & graphic line only */
+  --accent-strong: var(--color-rust); /* small accent text (AA) */
+  --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+[data-tone="noon"] {
+  --bg: var(--color-plaster-bright);
+  --fg: var(--color-ink);
+  --muted: #5b5f59;
+  --accent: var(--color-clay);
+  --accent-strong: var(--color-rust);
+  --line: color-mix(in oklab, var(--color-ink) 18%, transparent);
+}
+[data-tone="afternoon"] {
+  --bg: var(--color-clay);
+  --fg: var(--color-ink);
+  --muted: #2e1d15;
+  --accent: var(--color-green);
+  --accent-strong: var(--color-green-night);
+  --line: color-mix(in oklab, var(--color-ink) 35%, transparent);
+}
+[data-tone="evening"] {
+  --bg: var(--color-green);
+  --fg: var(--color-plaster);
+  --muted: #a9bab3;
+  --accent: var(--color-clay);
+  --accent-strong: #e39a7c;
+  --line: color-mix(in oklab, var(--color-plaster) 24%, transparent);
+}
+[data-tone="night"] {
+  --bg: var(--color-green-night);
+  --fg: var(--color-plaster);
+  --muted: #94a59e;
+  --accent: var(--color-clay);
+  --accent-strong: #e39a7c;
+  --line: color-mix(in oklab, var(--color-plaster) 20%, transparent);
+}
+
+/* ───────────────────────── Type scale ───────────────────────── */
+:root {
+  --display-scale: 1;
+  --display-tracking: -0.045em;
+  --heading-tracking: -0.03em;
+  --text-display: calc(clamp(3.75rem, 11vw, 12rem) * var(--display-scale));
+  --text-h1: calc(clamp(3rem, 8vw, 8.5rem) * var(--display-scale));
+  --text-h2: calc(clamp(2.25rem, 5.2vw, 5.25rem) * var(--display-scale));
+  --text-h3: calc(clamp(1.5rem, 2.6vw, 2.5rem) * var(--display-scale));
+  --text-lead: clamp(1.125rem, 1.6vw, 1.5rem);
+  --gutter: 1rem;
+  --header-h: 4.25rem;
+}
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 2rem;
+    --header-h: 5rem;
+  }
+}
+@media (min-width: 80rem) {
+  :root {
+    --gutter: 3rem;
+  }
+}
+
+/* Armenian letterforms are wider and need looser tracking at display sizes. */
+:root:lang(hy) {
+  --display-scale: 0.72;
+  --display-tracking: -0.02em;
+  --heading-tracking: -0.01em;
+}
+/* Russian words run long; trim display sizes slightly. */
+:root:lang(ru) {
+  --display-scale: 0.86;
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: var(--header-h);
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 1100ms var(--ease-brunch),
+      color 1100ms var(--ease-brunch);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-clay);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  img {
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition-duration: 200ms;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────────────────────── Typographic utilities ───────────────────────── */
+@utility text-display {
+  font-size: var(--text-display);
+  line-height: 0.86;
+  letter-spacing: var(--display-tracking);
+  font-weight: 500;
+}
+@utility text-h1 {
+  font-size: var(--text-h1);
+  line-height: 0.92;
+  letter-spacing: var(--display-tracking);
+  font-weight: 500;
+}
+@utility text-statement {
+  font-size: calc(clamp(2.5rem, 6.2vw, 7rem) * var(--display-scale));
+  line-height: 0.98;
+  letter-spacing: var(--display-tracking);
+  font-weight: 500;
+}
+@utility text-h2 {
+  font-size: var(--text-h2);
+  line-height: 1;
+  letter-spacing: var(--heading-tracking);
+  font-weight: 500;
+}
+@utility text-h3 {
+  font-size: var(--text-h3);
+  line-height: 1.1;
+  letter-spacing: var(--heading-tracking);
+  font-weight: 500;
+}
+@utility text-lead {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+/* Small uppercase labels. Armenian has no case distinction worth forcing, so keep tracking modest. */
+@utility text-label {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+/* Serif numerals: Instrument Serif is used only for figures and Latin brand words. */
+@utility font-numeral {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums;
+}
+/* Editorial emphasis: serif italic in English, clay sans in Armenian/Russian (Instrument Serif has no Armenian or Cyrillic). */
+@utility em-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+:root:lang(hy) .em-accent,
+:root:lang(ru) .em-accent {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: inherit;
+}
+
+@utility px-gutter {
+  padding-inline: var(--gutter);
+}
+
+/* Logo rendered as two masked layers so the lettering follows the current tone. */
+.logo-mask {
+  position: relative;
+  display: inline-block;
+  aspect-ratio: 1950 / 1096;
+}
+.logo-mask > span {
+  position: absolute;
+  inset: 0;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+.logo-mask > .logo-shadow {
+  background: var(--color-clay);
+  mask-image: url("/brand/logo-shadow.svg");
+}
+.logo-mask > .logo-letters {
+  background: currentColor;
+  mask-image: url("/brand/logo-letters.svg");
+}

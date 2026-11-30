@@ -268,7 +268,7 @@
       animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
       animation-fill-mode: both;
       animation-timeline: --hero;
-      animation-range: contain 0% contain 70%;
+      animation-range: contain 0% contain 62%;
     }
     .hero-sda .hero-band-top { animation-name: hero-band-top; }
     .hero-sda .hero-band-bottom { animation-name: hero-band-bottom; }
@@ -287,12 +287,20 @@
       animation-range: contain 2% contain 30%;
     }
     .hero-sda .hero-line { animation-name: hero-fade; }
+    .hero-sda :is(.hero-overlay, .hero-title-over) {
+      animation-name: hero-reveal;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: contain 56% contain 76%;
+    }
+    .hero-sda .hero-overlay { animation-name: hero-fade-in; }
     .hero-sda .hero-panel {
       animation-name: hero-panel;
       animation-timing-function: ease-out;
       animation-fill-mode: both;
       animation-timeline: --hero;
-      animation-range: contain 74% contain 90%;
+      animation-range: contain 66% contain 86%;
     }
   }
 }
@@ -305,6 +313,8 @@
 @keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
 @keyframes hero-headline { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-70px); } }
 @keyframes hero-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes hero-panel {
   from { opacity: 0; transform: translateY(24px); visibility: hidden; }
   1% { visibility: visible; }

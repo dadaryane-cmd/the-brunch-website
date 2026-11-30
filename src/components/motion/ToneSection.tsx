@@ -9,10 +9,26 @@ type ToneSectionProps = HTMLAttributes<HTMLElement> & {
   as?: "section" | "footer" | "div";
 };
 
+let swapTimer: number | undefined;
+
+/**
+ * Cross-fade to a tone: the background layers start fading at once
+ * (data-bg-tone); text colours swap at the midpoint (data-tone), half of
+ * --tone-duration later (900ms, or 200ms with reduced motion).
+ */
+function setTone(tone: Tone) {
+  const root = document.documentElement;
+  if (root.dataset.bgTone === tone) return;
+  root.dataset.bgTone = tone;
+  window.clearTimeout(swapTimer);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  swapTimer = window.setTimeout(() => (root.dataset.tone = tone), reduce ? 100 : 450);
+}
+
 /**
  * A block that sets the page's daylight tone (<html data-tone>) while it
- * crosses the middle of the viewport. Colour changes are CSS transitions on
- * <body>, so there's no scroll listener and nothing to hijack.
+ * crosses the middle of the viewport. The background cross-fades on fixed
+ * layers (<ToneBackdrop>); text and lines fade with it (see globals.css).
  */
 export function ToneSection({ tone, as: Tag = "section", children, ...rest }: ToneSectionProps) {
   const ref = useRef<HTMLElement>(null);
@@ -22,9 +38,7 @@ export function ToneSection({ tone, as: Tag = "section", children, ...rest }: To
     if (!el) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) document.documentElement.dataset.tone = tone;
-        }
+        for (const entry of entries) if (entry.isIntersecting) setTone(tone);
       },
       // A thin band across the vertical centre of the viewport.
       { rootMargin: "-50% 0px -50% 0px", threshold: 0 },

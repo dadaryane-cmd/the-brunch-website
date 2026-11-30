@@ -10,14 +10,13 @@ import type { Dictionary } from "@/content/dictionaries/en";
 type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string };
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-/**
- * Hero: a photograph seen through an arch (the interior's arched panels).
- * On the 5-column grid the arch fills columns 4-5; on 2 columns it spans both.
- * Its position is measured from a hidden copy of the grid, so it always sits
- * on the real columns. Scrolling opens it to a full-bleed image (sticky stage,
- * native scrolling, no hijacking).
- */
+/** Share of the hero's scroll in which the arch opens; the panel follows after. */
+const OPEN_END = 0.7;
+const PANEL_FROM = 0.74;
+const PANEL_TO = 0.9;
+
 /**
  * "See the menu" (primary) and "Find the nearest one" (text link), both in-page jumps for now.
  * `onPhoto`: light button and link for the frosted panel over the photo;
@@ -41,77 +40,112 @@ function HeroActions({ t, onPhoto = false }: { t: Dictionary["hero"]; onPhoto?: 
   );
 }
 
+/**
+ * Hero: a photograph seen through an arch (the interior's arched panels).
+ * On the 5-column grid the arch fills columns 4-5; on 2 columns it spans both.
+ * Scrolling opens it to a full-bleed image (sticky stage, native scrolling).
+ *
+ * Mobile Safari: the page is drawn behind the browser's toolbars, and the
+ * visible height changes as they collapse. So the stage is sized to the LARGE
+ * viewport (100lvh, constant) and the photo reaches the bottom edge, while the
+ * arch, headline and panel are placed within the SMALL viewport (100svh, always
+ * visible). Progress is measured against that constant stage, so toolbars
+ * collapsing never make the arch jump. On small screens the photo isn't also
+ * scaled while it opens, clip values are whole pixels, and the frosted panel
+ * only appears once the shape has stopped changing.
+ */
 export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
+  const svhRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  // Resting arch rectangle and stage size, in px.
+  // Stage size, resting arch rectangle (px), scroll range and layout mode.
   const W = useMotionValue(1440);
   const H = useMotionValue(900);
   const L = useMotionValue(864);
   const T = useMotionValue(144);
   const AW = useMotionValue(528);
   const AH = useMotionValue(660);
+  const start = useMotionValue(0);
+  const range = useMotionValue(1);
+  const wide = useMotionValue(1);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const stage = stageRef.current;
     const grid = gridRef.current;
-    if (!stage || !grid) return;
+    const svh = svhRef.current;
+    if (!section || !stage || !grid || !svh) return;
     const measure = () => {
       const s = stage.getBoundingClientRect();
+      const visible = svh.offsetHeight || s.height; // always-visible height (100svh)
       const cells = Array.from(grid.children) as HTMLElement[];
       const firstRow = cells.filter((c) => c.offsetTop === cells[0].offsetTop);
       const cols = firstRow.length;
-      const from = cols >= 5 ? firstRow[3] : firstRow[0];
+      const isWide = cols >= 5;
+      const from = isWide ? firstRow[3] : firstRow[0];
       const to = firstRow[cols - 1];
       const left = from.getBoundingClientRect().left - s.left;
       const width = to.getBoundingClientRect().right - s.left - left;
-      const wide = cols >= 5;
-      const height = wide ? Math.min(s.height * 0.74, width * 1.5) : Math.min(s.height * 0.5, width * 1.2);
-      const top = wide ? Math.max(s.height * 0.16, (s.height - height) / 2 + s.height * 0.05) : s.height - height - s.height * 0.05;
+      const height = isWide ? Math.min(visible * 0.74, width * 1.5) : Math.min(visible * 0.5, width * 1.2);
+      const top = isWide ? Math.max(visible * 0.16, (visible - height) / 2 + visible * 0.05) : visible - height - visible * 0.05;
       W.set(s.width);
       H.set(s.height);
-      L.set(left);
-      T.set(top);
-      AW.set(width);
-      AH.set(height);
+      L.set(Math.round(left));
+      T.set(Math.round(top));
+      AW.set(Math.round(width));
+      AH.set(Math.round(height));
+      wide.set(isWide ? 1 : 0);
+      start.set(section.getBoundingClientRect().top + window.scrollY);
+      range.set(Math.max(1, section.offsetHeight - stage.offsetHeight));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
-    return () => ro.disconnect();
-  }, [W, H, L, T, AW, AH]);
+    ro.observe(section);
+    window.addEventListener("orientationchange", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("orientationchange", measure);
+    };
+  }, [W, H, L, T, AW, AH, start, range, wide]);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const progress = useTransform(scrollYProgress, [0, 0.8], [0, 1], { clamp: true });
+  // Progress through the hero against the constant stage height, not the window height.
+  const { scrollY } = useScroll();
+  const raw = useTransform<number, number>([scrollY, start, range], ([y, s, r]) => clamp01((y - s) / r));
+  const open = useTransform(raw, (v) => (reduce ? 0 : easeInOut(clamp01(v / OPEN_END))));
 
-  const clipPath = useTransform<number, string>([progress, W, H, L, T, AW, AH], ([p, w, h, left, top, aw, ah]) => {
-    const k = 1 - (reduce ? 0 : easeInOut(p));
-    const r = (aw / 2) * k;
-    return `inset(${top * k}px ${(w - left - aw) * k}px ${(h - top - ah) * k}px ${left * k}px round ${r}px ${r}px 0px 0px)`;
+  const clipPath = useTransform<number, string>([open, W, H, L, T, AW, AH], ([o, w, h, left, top, aw, ah]) => {
+    const k = 1 - o;
+    const r = Math.round((aw / 2) * k);
+    const px = (v: number) => `${Math.round(v * k)}px`;
+    return `inset(${px(top)} ${px(w - left - aw)} ${px(h - top - ah)} ${px(left)} round ${r}px ${r}px 0px 0px)`;
   });
-  const imageScale = useTransform(progress, [0, 1], reduce ? [1, 1] : [1.14, 1]);
-  const headlineY = useTransform(progress, [0, 0.45], reduce ? [0, 0] : [0, -70]);
-  const headlineOpacity = useTransform(progress, [0.04, 0.4], reduce ? [1, 1] : [1, 0]);
-  // The action panel arrives once the photo has opened up, and is only clickable then.
-  const panelOpacity = useTransform(progress, [0.62, 0.9], [0, 1]);
-  const panelY = useTransform(progress, [0.62, 0.9], reduce ? [0, 0] : [28, 0]);
-  const panelEvents = useTransform(progress, (v) => (v > 0.62 ? "auto" : "none"));
+  // The gentle zoom runs on wide screens only; on phones it doubled the repaint work.
+  const imageScale = useTransform<number, number>([open, wide], ([o, isWide]) => (reduce || !isWide ? 1 : 1.14 - 0.14 * o));
+  const headlineY = useTransform(open, [0, 0.45], reduce ? [0, 0] : [0, -70]);
+  const headlineOpacity = useTransform(open, [0.04, 0.4], reduce ? [1, 1] : [1, 0]);
+  // The panel arrives after the arch has finished opening, so its blur never
+  // has to be recomputed over a changing shape. Clickable only once visible.
+  const panelOpacity = useTransform(raw, [PANEL_FROM, PANEL_TO], [0, 1]);
+  const panelY = useTransform(raw, [PANEL_FROM, PANEL_TO], reduce ? [0, 0] : [24, 0]);
+  const panelEvents = useTransform(raw, (v) => (v > PANEL_FROM ? "auto" : "none"));
 
   return (
     <ToneSection tone="morning" aria-labelledby="hero-title" className="relative">
-      <div ref={sectionRef} className="relative h-[210svh] motion-reduce:h-svh">
-        <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
-          {/* Hidden copy of the module grid, measured to place the arch. */}
+      <div ref={sectionRef} className="relative h-[210lvh] motion-reduce:h-svh">
+        <div ref={stageRef} className="sticky top-0 h-lvh overflow-hidden motion-reduce:h-svh">
+          {/* Measuring probes: the module grid (arch columns) and the always-visible height. */}
           <div ref={gridRef} aria-hidden className="grid-b px-gutter pointer-events-none invisible absolute inset-x-0 top-0">
             {Array.from({ length: 5 }, (_, i) => (
               <span key={i} className="h-px" />
             ))}
           </div>
+          <div ref={svhRef} aria-hidden className="pointer-events-none invisible absolute left-0 top-0 h-svh w-px" />
 
           {/* Photograph seen through the arch */}
-          <motion.div className="absolute inset-0 will-change-[clip-path]" style={{ clipPath }}>
+          <motion.div className="absolute inset-0" style={{ clipPath }}>
             <motion.div className="absolute inset-0" style={{ scale: imageScale }}>
               <Image
                 src={photo}
@@ -128,7 +162,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
 
           {/* Headline on columns 1-3 */}
           <motion.div
-            className="px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+8svh)] lg:top-auto lg:bottom-[14svh]"
+            className="px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+8svh)] lg:top-auto lg:bottom-[calc(100lvh-86svh)]"
             style={{ y: headlineY, opacity: headlineOpacity }}
           >
             <h1 id="hero-title" className="text-display col-span-2 lg:col-span-3">
@@ -141,10 +175,10 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
             </div>
           </motion.div>
 
-          {/* Action panel over the full-bleed photo */}
+          {/* Action panel over the full-bleed photo, kept inside the always-visible area */}
           <motion.div
             style={{ opacity: panelOpacity, y: panelY, pointerEvents: panelEvents }}
-            className="absolute bottom-[var(--gutter)] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 motion-reduce:hidden"
+            className="absolute bottom-[calc(100lvh-100svh+var(--gutter))] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-md backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 lg:backdrop-blur-xl motion-reduce:hidden"
           >
             <p className="text-lead">{t.places}</p>
             <div className="mt-6">
@@ -152,7 +186,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
             </div>
           </motion.div>
 
-          <motion.div style={{ opacity: headlineOpacity }} className="absolute left-0 top-[52%] w-[64vw] lg:top-[40%]">
+          <motion.div style={{ opacity: headlineOpacity }} className="absolute left-0 top-[52svh] w-[64vw] lg:top-[40svh]">
             <BrandLine delay={0.4} />
           </motion.div>
         </div>

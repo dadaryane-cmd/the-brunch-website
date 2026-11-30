@@ -18,13 +18,19 @@ const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t 
  * on the real columns. Scrolling opens it to a full-bleed image (sticky stage,
  * native scrolling, no hijacking).
  */
-/** "See the menu" (primary) and "Find the nearest one" (text link), both in-page jumps for now. */
-function HeroActions({ t }: { t: Dictionary["hero"] }) {
+/**
+ * "See the menu" (primary) and "Find the nearest one" (text link), both in-page jumps for now.
+ * `onPhoto`: light button and link for the frosted panel over the photo;
+ * otherwise a dark button for the plain background (reduced motion).
+ */
+function HeroActions({ t, onPhoto = false }: { t: Dictionary["hero"]; onPhoto?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
       <a
         href="#menu"
-        className="inline-flex min-h-12 items-center bg-ink px-6 text-[0.9375rem] font-medium text-plaster transition-colors duration-300 hover:bg-green"
+        className={`inline-flex min-h-12 items-center px-6 text-[0.9375rem] font-medium transition-colors duration-300 ${
+          onPhoto ? "bg-plaster text-ink hover:bg-white" : "bg-ink text-plaster hover:bg-green"
+        }`}
       >
         {t.menuCta}
       </a>
@@ -138,11 +144,11 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
           {/* Action panel over the full-bleed photo */}
           <motion.div
             style={{ opacity: panelOpacity, y: panelY, pointerEvents: panelEvents }}
-            className="absolute bottom-[var(--gutter)] left-[var(--gutter)] right-[var(--gutter)] bg-plaster p-6 text-ink sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 motion-reduce:hidden"
+            className="absolute bottom-[var(--gutter)] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 motion-reduce:hidden"
           >
             <p className="text-lead">{t.places}</p>
             <div className="mt-6">
-              <HeroActions t={t} />
+              <HeroActions t={t} onPhoto />
             </div>
           </motion.div>
 

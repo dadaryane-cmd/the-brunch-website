@@ -170,12 +170,8 @@ export const gallery: { photo: PhotoKey; title: Localized }[] = [
     },
   },
   {
-    photo: "pastaRedWine",
-    title: {
-      en: "Pasta with parmesan and a glass of red",
-      hy: "Մակարոնեղեն պարմեզանով և մի բաժակ կարմիր գինի",
-      ru: "Паста с пармезаном и бокал красного",
-    },
+    photo: "pizzaMargherita",
+    title: { en: "Margherita with fresh basil", hy: "Մարգարիտա՝ թարմ ռեհանով", ru: "Маргарита со свежим базиликом" },
   },
   {
     photo: "coffeeTable",
@@ -219,7 +215,7 @@ export const menuPreview: { category: Localized; name: Localized; description: L
     category: { en: "Kitchen", hy: "Խոհանոց", ru: "Кухня" },
     name: { en: "Pasta", hy: "Մակարոնեղեն", ru: "Паста" },
     description: { en: "with parmesan", hy: "պարմեզանով", ru: "с пармезаном" },
-    photo: "pastaRedWine",
+    photo: "pastaPass",
   },
   {
     category: { en: "Pizza", hy: "Պիցցա", ru: "Пицца" },

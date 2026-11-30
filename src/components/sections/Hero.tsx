@@ -86,6 +86,7 @@ export function Hero({ t, day, evening }: Props) {
                   alt={photo.alt}
                   fill
                   loading="lazy"
+                  fetchPriority="high"
                   placeholder="blur"
                   sizes="100vw"
                   className={`object-cover ${className}`}

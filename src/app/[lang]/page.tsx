@@ -1,5 +1,5 @@
 import { getDictionary } from "@/content";
-import { gallery, menuPreview, photos, scenes } from "@/content/site";
+import { gallery, insideArches, menuPreview, photos, scenes } from "@/content/site";
 import { pick } from "@/content/types";
 import { localizedPath } from "@/i18n/config";
 import { Hero } from "@/components/sections/Hero";
@@ -33,16 +33,12 @@ export default async function HomePage() {
       <Atmosphere
         title={t.atmosphere.title}
         body={t.atmosphere.body}
-        large={{
-          src: photos[scenes.atmosphereLarge.photo],
-          alt: pick(scenes.atmosphereLarge.alt, locale),
-          position: scenes.atmosphereLarge.position,
-        }}
-        small={{
-          src: photos[scenes.atmosphereSmall.photo],
-          alt: pick(scenes.atmosphereSmall.alt, locale),
-          position: scenes.atmosphereSmall.position,
-        }}
+        arches={insideArches.map((a) => ({
+          src: photos[a.photo],
+          alt: pick(a.alt, locale),
+          caption: pick(a.caption, locale),
+          position: a.position,
+        }))}
       />
       <Locations t={t.locations} locale={locale} />
       <InstagramStrip t={t.instagram} />

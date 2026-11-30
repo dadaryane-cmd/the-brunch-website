@@ -44,30 +44,13 @@ export type PhotoKey = keyof typeof photos;
 /** A photo placed in a fixed spot, with its alt text and crop focus (CSS object-position). */
 export type Scene = { photo: PhotoKey; alt: Localized; position?: string };
 
-export const scenes: Record<"hero" | "atmosphereLarge" | "atmosphereSmall" | "closing", Scene> = {
+export const scenes: Record<"hero" | "closing", Scene> = {
   hero: {
     photo: "windowLamps",
     alt: {
       en: "Window table with pendant lamps and plants",
       hy: "Սեղան պատուհանի մոտ՝ կախովի լամպերով և բույսերով",
       ru: "Стол у окна с подвесными лампами и растениями",
-    },
-    position: "50% 50%",
-  },
-  atmosphereLarge: {
-    photo: "windowPendant",
-    alt: {
-      en: "Pendant lamp and plants by the window",
-      hy: "Կախովի լամպ և բույսեր պատուհանի մոտ",
-      ru: "Подвесная лампа и растения у окна",
-    },
-  },
-  atmosphereSmall: {
-    photo: "barCounter",
-    alt: {
-      en: "The bar counter under the green menu boards",
-      hy: "Բարի վաճառասեղանը կանաչ ճաշացանկի ցուցատախտակների տակ",
-      ru: "Барная стойка под зелёными досками с меню",
     },
     position: "50% 50%",
   },
@@ -82,6 +65,40 @@ export const scenes: Record<"hero" | "atmosphereLarge" | "atmosphereSmall" | "cl
     position: "42% 50%",
   },
 };
+
+/** "Inside": a wall of three equal arches, like the arched panels in the rooms. */
+export const insideArches: (Scene & { caption: Localized })[] = [
+  {
+    photo: "windowPendant",
+    caption: { en: "By the window", hy: "Պատուհանի մոտ", ru: "У окна" },
+    alt: {
+      en: "Pendant lamp and plants by the window",
+      hy: "Կախովի լամպ և բույսեր պատուհանի մոտ",
+      ru: "Подвесная лампа и растения у окна",
+    },
+    position: "50% 40%",
+  },
+  {
+    photo: "barCounter",
+    caption: { en: "At the bar", hy: "Բարի մոտ", ru: "У бара" },
+    alt: {
+      en: "The bar counter under the green menu boards",
+      hy: "Բարի վաճառասեղանը կանաչ ճաշացանկի ցուցատախտակների տակ",
+      ru: "Барная стойка под зелёными досками с меню",
+    },
+    position: "38% 50%",
+  },
+  {
+    photo: "terrace",
+    caption: { en: "On the terrace", hy: "Բացօթյա հատվածում", ru: "На террасе" },
+    alt: {
+      en: "The terrace at the entrance, with lights and plants",
+      hy: "Բացօթյա հատվածը մուտքի մոտ՝ լույսերով և բույսերով",
+      ru: "Терраса у входа с огнями и растениями",
+    },
+    position: "50% 55%",
+  },
+];
 
 export const social = {
   instagram: { handle: "@the_brunch_yvn", url: "https://www.instagram.com/the_brunch_yvn/" },
@@ -232,4 +249,4 @@ export const menuPreview: { category: Localized; name: Localized; description: L
 ];
 
 /** Curated Instagram row (small tiles, so lower-resolution photos are fine here). */
-export const instagramTiles: PhotoKey[] = ["dessertSofa", "terrace", "prosciutto", "coffeeCocktail"];
+export const instagramTiles: PhotoKey[] = ["dessertSofa", "pizzaPepperoni", "prosciutto", "coffeeCocktail"];

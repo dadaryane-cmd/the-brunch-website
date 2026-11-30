@@ -1,48 +1,40 @@
-"use client";
-
-import Image, { type StaticImageData } from "next/image";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import type { StaticImageData } from "next/image";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
+import { ArchPhoto } from "@/components/motion/ArchPhoto";
 
-type Props = {
-  title: string;
-  body: string;
-  large: { src: StaticImageData; alt: string; position?: string };
-  small: { src: StaticImageData; alt: string; position?: string };
-};
+type Arch = { src: StaticImageData; alt: string; caption: string; position?: string };
+type Props = { title: string; body: string; arches: Arch[] };
 
-/** The rooms: two arches on whole columns, drifting apart slightly on scroll. */
-export function Atmosphere({ title, body, large, small }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const yLarge = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, -60]);
-  const ySmall = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [160, -140]);
-
+/**
+ * "Inside": a wall of equal arches, like the arched panels in the rooms.
+ * Text on columns 1-2, aligned to the bottom of the arches on columns 3-5.
+ * Phones: text first, then the three arches in one row.
+ */
+export function Atmosphere({ title, body, arches }: Props) {
   return (
-    <ToneSection tone="afternoon" aria-labelledby="atmosphere-title" className="px-gutter relative overflow-hidden py-28 md:py-44">
-      <div ref={ref} className="grid-b gap-y-16">
-        <div className="col-span-2 lg:col-span-5">
+    <ToneSection tone="afternoon" aria-labelledby="atmosphere-title" className="px-gutter relative py-28 md:py-40">
+      <div className="grid-b gap-y-12 lg:items-end">
+        <div className="col-span-2 lg:pb-12">
           <LineReveal as="h2" id="atmosphere-title" lines={[title]} className="text-h1" />
+          <Reveal delay={0.1}>
+            <p className="text-lead mt-6 max-w-[26ch] lg:mt-8">{body}</p>
+          </Reveal>
         </div>
 
-        <motion.figure style={{ y: yLarge }} className="relative col-span-2 lg:col-span-2">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-t-full">
-            <Image src={large.src} alt={large.alt} fill placeholder="blur" sizes="(min-width: 64rem) 40vw, 100vw" className="object-cover" style={{ objectPosition: large.position }} />
-          </div>
-        </motion.figure>
-
-        <div className="col-span-2 flex flex-col justify-between gap-16 lg:col-span-2 lg:col-start-4">
-          <Reveal>
-            <p className="text-lead">{body}</p>
-          </Reveal>
-          <motion.figure style={{ y: ySmall }} className="relative ml-auto w-1/2 lg:w-[calc(50%-var(--col-gap)/2)]">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full">
-              <Image src={small.src} alt={small.alt} fill placeholder="blur" sizes="(min-width: 64rem) 20vw, 50vw" className="object-cover" style={{ objectPosition: small.position }} />
-            </div>
-          </motion.figure>
+        <div className="col-span-2 grid grid-cols-3 gap-x-[var(--col-gap)] lg:col-span-3">
+          {arches.map((a, i) => (
+            <ArchPhoto
+              key={i}
+              src={a.src}
+              alt={a.alt}
+              caption={a.caption}
+              position={a.position}
+              aspect="aspect-[5/8]"
+              delay={i * 0.12}
+              sizes="(min-width: 64rem) 20vw, 30vw"
+            />
+          ))}
         </div>
       </div>
     </ToneSection>

@@ -22,6 +22,9 @@ export const ru: Dictionary = {
   hero: {
     line1: "Больше,",
     line2: "чем меню.",
+    places: "Три места в Ереване: Каскад, Rio Mall и Dalma Garden Mall.",
+    menuCta: "Смотреть меню",
+    findCta: "Найти ближайшее",
   },
   statement: {
     lines: ["Завтраки, бранчи и обеды,", "кофе, чай и вино", "в трёх местах Еревана."],

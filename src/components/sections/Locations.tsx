@@ -10,7 +10,7 @@ import type { Dictionary } from "@/content/dictionaries/en";
 /** Each branch: the place name set large, with address, hours and a map link. */
 export function Locations({ t, locale }: { t: Dictionary["locations"]; locale: Locale }) {
   return (
-    <ToneSection tone="evening" aria-labelledby="locations-title" className="px-gutter relative py-28 md:py-44">
+    <ToneSection id="locations" tone="evening" aria-labelledby="locations-title" className="px-gutter relative py-28 md:py-44">
       <div className="grid-b">
         <LineReveal as="h2" id="locations-title" lines={[t.title]} className="text-h2 col-span-2 lg:col-span-3" />
       </div>

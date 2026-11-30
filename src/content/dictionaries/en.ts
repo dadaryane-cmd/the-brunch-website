@@ -26,6 +26,9 @@ export const en = {
   hero: {
     line1: "Beyond",
     line2: "the menu.",
+    places: "Three places in Yerevan: Cascade, Rio Mall and Dalma Garden Mall.",
+    menuCta: "See the menu",
+    findCta: "Find the nearest one",
   },
   statement: {
     lines: ["Breakfast, brunch and lunch,", "with coffee, tea and wine,", "in three places in Yerevan."],

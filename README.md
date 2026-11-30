@@ -25,12 +25,6 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain for canonical and hreflang U
 
 Photos live in `src/assets/photos/` and are imported in `src/content/site.ts`. Before every build, `scripts/build-images.mjs` renders each one as WebP at the widths in `image.config.mjs` (96 to 3200 px, never upscaled) into `public/img/`. On the static build, `src/lib/image-loader.ts` points each `srcset` at those files, so phones download small files and large or retina screens get full resolution. Use original high-resolution files (at least 3000 px on the long side), not Instagram exports. The script warns about any photo narrower than 2560 px.
 
-## Time of day
-
-The site opens in the tone that matches the time in Yerevan (`src/lib/daypart.ts`): morning (06:00), noon (11:00), afternoon (16:00), evening (19:00) and night (23:00). An inline script in `<head>` sets `<html data-daypart>` before the first paint. The hero and the statement follow it, and the hero switches to its evening photo from 19:00 to 06:00 (`scenes.heroEvening` in `src/content/site.ts`). Add `?daypart=evening` (or `morning`, `noon`, `afternoon`, `night`) to any URL to preview a part of the day.
-
-Each branch can show "Open now, until 22:00". This is built but stays hidden until `hoursVerified` is set to `true` for that branch in `src/content/site.ts`.
-
 ## Languages
 
 Every language has a prefix: `/en/` (default), `/hy/` and `/ru/`. The root page `/` sends visitors to Armenian or Russian when their browser prefers it, and to English otherwise. Copy lives in `src/content/dictionaries/*.ts`; `en.ts` defines the shape the other languages must match.

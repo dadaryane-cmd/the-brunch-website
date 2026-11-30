@@ -216,11 +216,3 @@
 .logo-mask > .logo-letters {
   background: currentColor;
 }
-
-/* Time-of-day photos (see src/lib/daypart.ts): both are in the HTML, only one
-   is displayed, and lazy loading means only the displayed one is downloaded. */
-:root[data-daypart="evening"] .daypart-day,
-:root[data-daypart="night"] .daypart-day,
-:root:not([data-daypart="evening"]):not([data-daypart="night"]) .daypart-evening {
-  display: none;
-}

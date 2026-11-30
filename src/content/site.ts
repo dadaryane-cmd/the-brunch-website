@@ -44,7 +44,7 @@ export type PhotoKey = keyof typeof photos;
 /** A photo placed in a fixed spot, with its alt text and crop focus (CSS object-position). */
 export type Scene = { photo: PhotoKey; alt: Localized; position?: string };
 
-export const scenes: Record<"hero" | "heroEvening" | "atmosphereLarge" | "atmosphereSmall" | "closing", Scene> = {
+export const scenes: Record<"hero" | "atmosphereLarge" | "atmosphereSmall" | "closing", Scene> = {
   hero: {
     photo: "windowLamps",
     alt: {
@@ -53,16 +53,6 @@ export const scenes: Record<"hero" | "heroEvening" | "atmosphereLarge" | "atmosp
       ru: "Стол у окна с подвесными лампами и растениями",
     },
     position: "50% 50%",
-  },
-  /** Shown instead of `hero` from 19:00 to 06:00 Yerevan time (see src/lib/daypart.ts). */
-  heroEvening: {
-    photo: "pastaRedWine",
-    alt: {
-      en: "Pasta with parmesan and a glass of red wine",
-      hy: "Մակարոնեղեն պարմեզանով և մի բաժակ կարմիր գինի",
-      ru: "Паста с пармезаном и бокал красного вина",
-    },
-    position: "50% 58%",
   },
   atmosphereLarge: {
     photo: "windowPendant",
@@ -170,8 +160,12 @@ export const gallery: { photo: PhotoKey; title: Localized }[] = [
     },
   },
   {
-    photo: "pizzaMargherita",
-    title: { en: "Margherita with fresh basil", hy: "Մարգարիտա՝ թարմ ռեհանով", ru: "Маргарита со свежим базиликом" },
+    photo: "pastaRedWine",
+    title: {
+      en: "Pasta with parmesan and a glass of red",
+      hy: "Մակարոնեղեն պարմեզանով և մի բաժակ կարմիր գինի",
+      ru: "Паста с пармезаном и бокал красного",
+    },
   },
   {
     photo: "coffeeTable",
@@ -215,7 +209,7 @@ export const menuPreview: { category: Localized; name: Localized; description: L
     category: { en: "Kitchen", hy: "Խոհանոց", ru: "Кухня" },
     name: { en: "Pasta", hy: "Մակարոնեղեն", ru: "Паста" },
     description: { en: "with parmesan", hy: "պարմեզանով", ru: "с пармезаном" },
-    photo: "pastaPass",
+    photo: "pastaRedWine",
   },
   {
     category: { en: "Pizza", hy: "Պիցցա", ru: "Пицца" },

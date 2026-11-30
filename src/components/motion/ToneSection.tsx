@@ -5,8 +5,7 @@ import { useEffect, useRef, type HTMLAttributes } from "react";
 export type Tone = "morning" | "noon" | "afternoon" | "evening" | "night";
 
 type ToneSectionProps = HTMLAttributes<HTMLElement> & {
-  /** "clock" uses the current time of day in Yerevan (see src/lib/daypart.ts). */
-  tone: Tone | "clock";
+  tone: Tone;
   as?: "section" | "footer" | "div";
 };
 
@@ -24,9 +23,7 @@ export function ToneSection({ tone, as: Tag = "section", children, ...rest }: To
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const root = document.documentElement;
-          root.dataset.tone = tone === "clock" ? root.dataset.clockTone || "morning" : tone;
+          if (entry.isIntersecting) document.documentElement.dataset.tone = tone;
         }
       },
       // A thin band across the vertical centre of the viewport.

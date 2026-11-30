@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Reveal, LineReveal } from "@/components/motion/Reveal";
 import { BrandLine } from "@/components/brand/BrandLine";
-import { OpenStatus } from "./OpenStatus";
 import { branches, directionsUrl, social } from "@/content/site";
 import { pick } from "@/content/types";
 import { localizedPath, type Locale } from "@/i18n/config";
@@ -27,13 +26,9 @@ export function Locations({ t, locale }: { t: Dictionary["locations"]; locale: L
                     {b.phone.display}
                   </a>
                   {b.hours ? (
-                    <>
-                      <p className="text-[0.9375rem]">
-                        {t.openDaily} <span className="tabular-nums">{b.hours.opens}–{b.hours.closes}</span>
-                      </p>
-                      {/* Live status only once the hours are confirmed by the restaurant. */}
-                      {b.hoursVerified && <OpenStatus hours={b.hours} openNow={t.openNow} closedNow={t.closedNow} />}
-                    </>
+                    <p className="text-[0.9375rem]">
+                      {t.openDaily} <span className="tabular-nums">{b.hours.opens}–{b.hours.closes}</span>
+                    </p>
                   ) : (
                     <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 w-fit items-center text-[0.9375rem] underline decoration-1 underline-offset-[6px] hover:decoration-2">
                       {t.hoursOnInstagram}

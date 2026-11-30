@@ -47,8 +47,6 @@ export const en = {
     openDaily: "Open daily",
     directions: "Open in Maps",
     hoursOnInstagram: "Opening hours on Instagram",
-    openNow: "Open now, until {time}",
-    closedNow: "Closed, opens at {time}",
     all: "All locations",
   },
   instagram: {

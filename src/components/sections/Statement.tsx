@@ -8,7 +8,7 @@ const INDENTS = ["md:pl-0", "md:pl-[16.666%]", "md:pl-[8.333%]", "md:pl-[33.333%
 
 export function Statement({ t }: { t: Dictionary["statement"] }) {
   return (
-    <ToneSection tone="clock" aria-labelledby="statement-title" className="px-gutter relative py-24 md:py-52">
+    <ToneSection tone="morning" aria-labelledby="statement-title" className="px-gutter relative py-24 md:py-52">
       <h2 id="statement-title" className="sr-only">
         {t.lines.join(" ")}
       </h2>

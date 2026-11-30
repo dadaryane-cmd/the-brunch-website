@@ -9,7 +9,6 @@ import { siteUrl, alternatesFor } from "@/lib/seo";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { daypartScript } from "@/lib/daypart";
 
 // Only the three languages exist; anything else is a 404 (required for static export).
 export const dynamicParams = false;
@@ -44,12 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const { locale, t } = await getDictionary();
 
   return (
-    // data-tone / data-daypart are set by the inline script before first paint,
-    // so they can legitimately differ from the server HTML.
-    <html lang={localeLabels[locale].htmlLang} data-tone="morning" data-daypart="morning" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: daypartScript }} />
-      </head>
+    <html lang={localeLabels[locale].htmlLang} data-tone="morning">
       <body className="min-h-svh">
         <MotionProvider>
           <SiteHeader locale={locale} t={t.nav} instagram={social.instagram} />

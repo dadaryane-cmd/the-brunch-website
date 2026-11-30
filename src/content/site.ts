@@ -1,23 +1,77 @@
 import type { StaticImageData } from "next/image";
 import type { Localized } from "./types";
-import interiorArches from "@/assets/photos/interior-arches.webp";
-import interiorWindow from "@/assets/photos/interior-window.webp";
-import saladRose from "@/assets/photos/salad-rose.webp";
-import strawberryTart from "@/assets/photos/strawberry-tart.webp";
+import barCounter from "@/assets/photos/bar-counter.jpg";
+import brunchPlateWine from "@/assets/photos/brunch-plate-wine.jpg";
+import coffeeCocktail from "@/assets/photos/coffee-cocktail.jpg";
+import coffeeTable from "@/assets/photos/coffee-table.jpg";
+import dessertSofa from "@/assets/photos/dessert-sofa.jpg";
+import frenchToastApron from "@/assets/photos/french-toast-apron.jpg";
+import neonSign from "@/assets/photos/neon-sign.jpg";
+import pastaPass from "@/assets/photos/pasta-pass.jpg";
+import pastaRedWine from "@/assets/photos/pasta-red-wine.jpg";
+import pizzaMargherita from "@/assets/photos/pizza-margherita.jpg";
+import pizzaPepperoni from "@/assets/photos/pizza-pepperoni.jpg";
+import prosciutto from "@/assets/photos/prosciutto.jpg";
+import terrace from "@/assets/photos/terrace.jpg";
+import windowLamps from "@/assets/photos/window-lamps.jpg";
+import windowPendant from "@/assets/photos/window-pendant.jpg";
 
 /*
- * PLACEHOLDER PHOTOGRAPHY: the four photos below are the example images supplied
- * during Phase 1 (Instagram story exports, about 1080px wide). Replace them with original
- * high-resolution files before launch; keep the keys so components don't change.
+ * The restaurant's own photographs (supplied as a zip). Large files were
+ * downscaled to 3200px and stripped of metadata. Smaller ones (1440px and
+ * below, plus the heavily compressed coffee-cocktail) belong in small slots only.
  */
 export const photos = {
-  interiorArches,
-  interiorWindow,
-  saladRose,
-  strawberryTart,
+  barCounter,
+  brunchPlateWine,
+  coffeeCocktail,
+  coffeeTable,
+  dessertSofa,
+  frenchToastApron,
+  neonSign,
+  pastaPass,
+  pastaRedWine,
+  pizzaMargherita,
+  pizzaPepperoni,
+  prosciutto,
+  terrace,
+  windowLamps,
+  windowPendant,
 } satisfies Record<string, StaticImageData>;
 
 export type PhotoKey = keyof typeof photos;
+
+/** A photo placed in a fixed spot, with its alt text and crop focus (CSS object-position). */
+export type Scene = { photo: PhotoKey; alt: Localized; position?: string };
+
+export const scenes: Record<"hero" | "atmosphereLarge" | "atmosphereSmall", Scene> = {
+  hero: {
+    photo: "windowLamps",
+    alt: {
+      en: "Window table with pendant lamps and plants",
+      hy: "Սեղան պատուհանի մոտ՝ կախովի լամպերով և բույսերով",
+      ru: "Стол у окна с подвесными лампами и растениями",
+    },
+    position: "50% 50%",
+  },
+  atmosphereLarge: {
+    photo: "windowPendant",
+    alt: {
+      en: "Pendant lamp and plants by the window",
+      hy: "Կախովի լամպ և բույսեր պատուհանի մոտ",
+      ru: "Подвесная лампа и растения у окна",
+    },
+  },
+  atmosphereSmall: {
+    photo: "neonSign",
+    alt: {
+      en: "The Brunch sign above the dining room",
+      hy: "The Brunch ցուցանակը սրահում",
+      ru: "Вывеска The Brunch в зале",
+    },
+    position: "42% 50%",
+  },
+};
 
 export const social = {
   instagram: { handle: "@the_brunch_yvn", url: "https://www.instagram.com/the_brunch_yvn/" },
@@ -28,15 +82,15 @@ export type Branch = {
   id: string;
   name: Localized;
   address: Localized;
-  /** Daily hours as "HH:MM". `null` when not yet confirmed — then the UI links to Instagram. */
+  phone: { display: string; tel: string };
+  /** Daily hours as "HH:MM". `null` when not yet confirmed; then the UI links to Instagram. */
   hours: { opens: string; closes: string } | null;
-  mapsQuery: string;
-  photo: PhotoKey;
   /**
-   * Sourced from the public Facebook page listing / photo captions found during Phase 1
-   * (Instagram was not reachable from the build environment). Confirm before launch.
+   * Addresses and phone numbers are confirmed by the restaurant's own banner image.
+   * Hours come from the public Facebook listing and are NOT yet confirmed.
    */
-  needsVerification: boolean;
+  hoursVerified: boolean;
+  mapsQuery: string;
 };
 
 export const branches: Branch[] = [
@@ -48,10 +102,10 @@ export const branches: Branch[] = [
       hy: "Թամանյան 1/1 Ա, Երևան",
       ru: "ул. Таманяна 1/1 А, Ереван",
     },
+    phone: { display: "044 012151", tel: "+37444012151" },
     hours: null,
+    hoursVerified: false,
     mapsQuery: "The Brunch, Tamanyan 1/1 A, Yerevan",
-    photo: "interiorWindow",
-    needsVerification: true,
   },
   {
     id: "rio-mall",
@@ -61,10 +115,10 @@ export const branches: Branch[] = [
       hy: "Ռիո Մոլ, Վահրամ Փափազյանի 8, Երևան",
       ru: "ТЦ Rio Mall, ул. Ваграма Папазяна 8, Ереван",
     },
+    phone: { display: "044 012125", tel: "+37444012125" },
     hours: { opens: "10:00", closes: "00:00" },
+    hoursVerified: false,
     mapsQuery: "The Brunch, Rio Mall, Yerevan",
-    photo: "interiorArches",
-    needsVerification: true,
   },
   {
     id: "dalma-garden-mall",
@@ -74,10 +128,10 @@ export const branches: Branch[] = [
       hy: "Դալմա Գարդեն Մոլ, Երևան",
       ru: "ТЦ Dalma Garden Mall, Ереван",
     },
+    phone: { display: "044 012131", tel: "+37444012131" },
     hours: { opens: "10:00", closes: "22:00" },
+    hoursVerified: false,
     mapsQuery: "The Brunch, Dalma Garden Mall, Yerevan",
-    photo: "saladRose",
-    needsVerification: true,
   },
 ];
 
@@ -88,58 +142,84 @@ export function directionsUrl(branch: Branch): string {
 /** Homepage gallery. Captions describe only what is visible in each photo. */
 export const gallery: { photo: PhotoKey; title: Localized }[] = [
   {
-    photo: "saladRose",
+    photo: "frenchToastApron",
     title: {
-      en: "Garden leaves, roasted tomato, grilled bread",
-      hy: "Կանաչի, թխված լոլիկ, խորոված հաց",
-      ru: "Зелень, запечённый томат, хлеб на гриле",
+      en: "French toast with berries and cream",
+      hy: "Ֆրանսիական տոստ հատապտուղներով և սերուցքով",
+      ru: "Французский тост с ягодами и сливками",
     },
   },
   {
-    photo: "interiorWindow",
-    title: { en: "The window table", hy: "Պատուհանի մոտ սեղանը", ru: "Стол у окна" },
+    photo: "pastaRedWine",
+    title: {
+      en: "Pasta with parmesan and a glass of red",
+      hy: "Մակարոնեղեն պարմեզանով և մի բաժակ կարմիր գինի",
+      ru: "Паста с пармезаном и бокал красного",
+    },
   },
   {
-    photo: "strawberryTart",
-    title: { en: "Strawberry tart, pistachio", hy: "Ելակով տարտ, պիստակ", ru: "Тарт с клубникой и фисташкой" },
+    photo: "coffeeTable",
+    title: { en: "Cappuccino and pastries", hy: "Կապուչինո և խմորեղեն", ru: "Капучино и выпечка" },
   },
   {
-    photo: "interiorArches",
-    title: { en: "Lit arched panels", hy: "Լուսավորված կամարաձև պանելներ", ru: "Арочные панели с подсветкой" },
+    photo: "brunchPlateWine",
+    title: {
+      en: "Brunch plate with eggs and salad",
+      hy: "Բրանչի ափսե՝ ձվով և աղցանով",
+      ru: "Бранч-тарелка с яйцами и салатом",
+    },
+  },
+  {
+    photo: "pastaPass",
+    title: { en: "Pasta at the kitchen pass", hy: "Մակարոնեղենը՝ խոհանոցից", ru: "Паста на раздаче" },
+  },
+  {
+    photo: "pizzaPepperoni",
+    title: {
+      en: "Pepperoni pizza with jalapeño and basil",
+      hy: "Պեպերոնի պիցցա՝ խալապենյոյով և ռեհանով",
+      ru: "Пицца пепперони с халапеньо и базиликом",
+    },
   },
 ];
 
 /**
- * PLACEHOLDER MENU PREVIEW: limited to dishes and drinks visible in the supplied photos.
- * The real menu (names, descriptions, prices in AMD) arrives in Phase 3.
+ * PLACEHOLDER MENU PREVIEW: limited to dishes and drinks visible in the restaurant's
+ * photos, named by what can be seen. The real menu (names, descriptions, prices in AMD)
+ * arrives in Phase 3.
  */
 export const menuPreview: { category: Localized; name: Localized; description: Localized; photo: PhotoKey }[] = [
   {
     category: { en: "Kitchen", hy: "Խոհանոց", ru: "Кухня" },
-    name: { en: "Garden salad", hy: "Այգու աղցան", ru: "Садовый салат" },
-    description: {
-      en: "roasted tomato, red onion, pine nuts, grilled bread",
-      hy: "թխված լոլիկ, կարմիր սոխ, մայրու ընկույզ, խորոված հաց",
-      ru: "запечённый томат, красный лук, кедровые орехи, хлеб на гриле",
-    },
-    photo: "saladRose",
+    name: { en: "French toast", hy: "Ֆրանսիական տոստ", ru: "Французский тост" },
+    description: { en: "berries and cream", hy: "հատապտուղներ և սերուցք", ru: "ягоды и сливки" },
+    photo: "frenchToastApron",
   },
   {
-    category: { en: "Sweets", hy: "Քաղցրավենիք", ru: "Десерты" },
-    name: { en: "Strawberry tart", hy: "Ելակով տարտ", ru: "Тарт с клубникой" },
-    description: { en: "fresh strawberries, pistachio", hy: "թարմ ելակ, պիստակ", ru: "свежая клубника, фисташка" },
-    photo: "strawberryTart",
+    category: { en: "Kitchen", hy: "Խոհանոց", ru: "Кухня" },
+    name: { en: "Pasta", hy: "Մակարոնեղեն", ru: "Паста" },
+    description: { en: "with parmesan", hy: "պարմեզանով", ru: "с пармезаном" },
+    photo: "pastaRedWine",
   },
   {
-    category: { en: "Tea", hy: "Թեյ", ru: "Чай" },
-    name: { en: "Black tea", hy: "Սև թեյ", ru: "Чёрный чай" },
-    description: { en: "served in a glass pot", hy: "մատուցվում է ապակե թեյնիկով", ru: "в стеклянном чайнике" },
-    photo: "strawberryTart",
+    category: { en: "Pizza", hy: "Պիցցա", ru: "Пицца" },
+    name: { en: "Margherita", hy: "Մարգարիտա", ru: "Маргарита" },
+    description: { en: "tomato, mozzarella, basil", hy: "լոլիկ, մոցարելլա, ռեհան", ru: "томат, моцарелла, базилик" },
+    photo: "pizzaMargherita",
   },
   {
-    category: { en: "Wine", hy: "Գինի", ru: "Вино" },
-    name: { en: "Rosé wine", hy: "Վարդագույն գինի", ru: "Розовое вино" },
-    description: { en: "by the glass", hy: "բաժակով", ru: "по бокалам" },
-    photo: "saladRose",
+    category: { en: "Coffee", hy: "Սուրճ", ru: "Кофе" },
+    name: { en: "Cappuccino", hy: "Կապուչինո", ru: "Капучино" },
+    description: { en: "espresso and steamed milk", hy: "էսպրեսո և տաքացրած կաթ", ru: "эспрессо и вспененное молоко" },
+    photo: "coffeeTable",
+  },
+  {
+    category: { en: "Bar", hy: "Բար", ru: "Бар" },
+    name: { en: "Coffee cocktail", hy: "Սուրճով կոկտեյլ", ru: "Кофейный коктейль" },
+    description: { en: "with espresso foam", hy: "էսպրեսոյի փրփուրով", ru: "с пенкой эспрессо" },
+    photo: "coffeeCocktail",
   },
 ];
+
+/** Curated Instagram row (small tiles, so lower-resolution photos are fine here). */
+export const instagramTiles: PhotoKey[] = ["dessertSofa", "terrace", "prosciutto", "barCounter"];

@@ -40,7 +40,7 @@ export const en = {
   atmosphere: {
     title: "Inside",
     body:
-      "Every place looks different. One has lit arched panels and sage-green chairs. Another has sunflowers on the windowsill and terracotta chairs.",
+      "Big windows, warm light, wood and plants. Each of the three places is furnished differently.",
   },
   locations: {
     title: "Three places in Yerevan",

@@ -1,14 +1,13 @@
 import Image from "next/image";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Reveal } from "@/components/motion/Reveal";
-import { photos, social, type PhotoKey } from "@/content/site";
+import { instagramTiles, photos, social } from "@/content/site";
 import type { Dictionary } from "@/content/dictionaries/en";
 
 /**
  * Curated Instagram row. Static by design (no Meta API token, no third-party
  * widget). Tiles are chosen in content and link to the profile.
  */
-const TILES: PhotoKey[] = ["strawberryTart", "interiorWindow", "saladRose", "interiorArches"];
 const OFFSETS = ["md:mt-0", "md:mt-24", "md:mt-8", "md:mt-36"];
 
 export function InstagramStrip({ t }: { t: Dictionary["instagram"] }) {
@@ -26,7 +25,7 @@ export function InstagramStrip({ t }: { t: Dictionary["instagram"] }) {
       </div>
 
       <ul className="mt-16 grid grid-cols-2 gap-3 md:mt-24 md:grid-cols-4 md:gap-6">
-        {TILES.map((key, i) => (
+        {instagramTiles.map((key, i) => (
           <li key={key} className={OFFSETS[i]}>
             <Reveal delay={i * 0.06}>
               <a

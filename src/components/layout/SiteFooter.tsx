@@ -41,6 +41,9 @@ export function SiteFooter({ locale, t }: Props) {
                   <span className="block text-lg font-medium group-hover:underline group-hover:underline-offset-4">{pick(b.name, locale)}</span>
                   <span className="block text-sm text-muted">{pick(b.address, locale)}</span>
                 </a>
+                <a href={`tel:${b.phone.tel}`} className="mt-1 inline-block text-sm tabular-nums text-muted hover:text-fg">
+                  {b.phone.display}
+                </a>
               </li>
             ))}
           </ul>

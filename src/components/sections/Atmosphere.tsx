@@ -9,8 +9,8 @@ import { LineReveal, Reveal } from "@/components/motion/Reveal";
 type Props = {
   title: string;
   body: string;
-  large: { src: StaticImageData; alt: string };
-  small: { src: StaticImageData; alt: string };
+  large: { src: StaticImageData; alt: string; position?: string };
+  small: { src: StaticImageData; alt: string; position?: string };
 };
 
 /** The rooms. Two portraits at different depths drift apart slightly on scroll. */
@@ -30,7 +30,7 @@ export function Atmosphere({ title, body, large, small }: Props) {
 
         <motion.figure style={{ y: yLarge }} className="relative md:col-span-6 md:col-start-1">
           <div className="relative aspect-[4/5] overflow-hidden">
-            <Image src={large.src} alt={large.alt} fill placeholder="blur" sizes="(min-width: 48rem) 50vw, 100vw" className="object-cover" />
+            <Image src={large.src} alt={large.alt} fill placeholder="blur" sizes="(min-width: 48rem) 50vw, 100vw" className="object-cover" style={{ objectPosition: large.position }} />
           </div>
         </motion.figure>
 
@@ -40,7 +40,7 @@ export function Atmosphere({ title, body, large, small }: Props) {
           </Reveal>
           <motion.figure style={{ y: ySmall }} className="relative ml-[18%] md:ml-0">
             <div className="relative aspect-[3/4] overflow-hidden">
-              <Image src={small.src} alt={small.alt} fill placeholder="blur" sizes="(min-width: 48rem) 34vw, 80vw" className="object-cover object-[50%_75%]" />
+              <Image src={small.src} alt={small.alt} fill placeholder="blur" sizes="(min-width: 48rem) 34vw, 80vw" className="object-cover" style={{ objectPosition: small.position }} />
             </div>
           </motion.figure>
         </div>

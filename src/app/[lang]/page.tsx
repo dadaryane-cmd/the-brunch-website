@@ -1,5 +1,5 @@
 import { getDictionary } from "@/content";
-import { gallery, menuPreview, photos } from "@/content/site";
+import { gallery, menuPreview, photos, scenes } from "@/content/site";
 import { pick } from "@/content/types";
 import { localizedPath } from "@/i18n/config";
 import { Hero } from "@/components/sections/Hero";
@@ -16,7 +16,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero t={t.hero} photo={photos.saladRose} alt={pick(gallery[0].title, locale)} />
+      <Hero t={t.hero} photo={photos[scenes.hero.photo]} alt={pick(scenes.hero.alt, locale)} position={scenes.hero.position} />
       <Statement t={t.statement} />
       <Gallery title={t.gallery.title} items={gallery.map((g) => ({ src: photos[g.photo], title: pick(g.title, locale) }))} />
       <MenuIndex
@@ -33,8 +33,16 @@ export default async function HomePage() {
       <Atmosphere
         title={t.atmosphere.title}
         body={t.atmosphere.body}
-        large={{ src: photos.interiorArches, alt: pick(gallery[3].title, locale) }}
-        small={{ src: photos.interiorWindow, alt: pick(gallery[1].title, locale) }}
+        large={{
+          src: photos[scenes.atmosphereLarge.photo],
+          alt: pick(scenes.atmosphereLarge.alt, locale),
+          position: scenes.atmosphereLarge.position,
+        }}
+        small={{
+          src: photos[scenes.atmosphereSmall.photo],
+          alt: pick(scenes.atmosphereSmall.alt, locale),
+          position: scenes.atmosphereSmall.position,
+        }}
       />
       <Locations t={t.locations} locale={locale} />
       <InstagramStrip t={t.instagram} />

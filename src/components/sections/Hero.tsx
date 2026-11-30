@@ -23,14 +23,14 @@ function archRect({ w, h }: Box) {
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string };
+type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string };
 
 /**
  * Hero: a photograph seen through an arch (the interior's arched panels).
  * Scrolling opens the arch to a full-bleed image. The section is simply tall
  * with a sticky stage: native scrolling, no hijacking.
  */
-export function Hero({ t, photo, alt }: Props) {
+export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -80,7 +80,8 @@ export function Hero({ t, photo, alt }: Props) {
                 priority
                 placeholder="blur"
                 sizes="100vw"
-                className="object-cover object-[50%_62%]"
+                className="object-cover"
+                style={{ objectPosition: position }}
               />
             </motion.div>
           </motion.div>

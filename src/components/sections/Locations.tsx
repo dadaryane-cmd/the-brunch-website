@@ -22,6 +22,9 @@ export function Locations({ t, locale }: { t: Dictionary["locations"]; locale: L
                 <h3 className="text-h1 md:col-span-8">{pick(b.name, locale)}</h3>
                 <div className="space-y-3 md:col-span-4">
                   <p className="text-[0.9375rem] text-muted">{pick(b.address, locale)}</p>
+                  <a href={`tel:${b.phone.tel}`} className="flex min-h-11 w-fit items-center text-[0.9375rem] tabular-nums hover:underline hover:underline-offset-[6px]">
+                    {b.phone.display}
+                  </a>
                   {b.hours ? (
                     <p className="text-[0.9375rem]">
                       {t.openDaily} <span className="tabular-nums">{b.hours.opens}–{b.hours.closes}</span>

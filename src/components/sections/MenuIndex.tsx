@@ -42,10 +42,10 @@ export function MenuIndex({ title, cta, href, items }: Props) {
                   {item.name}
                   <span
                     aria-hidden
-                    className="absolute inset-x-0 -bottom-1 h-px origin-left -rotate-[7.5deg] scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-brunch)] group-hover/row:scale-x-100 group-focus-visible/row:scale-x-100"
+                    className="absolute -bottom-[0.36em] left-0 h-[1.5px] w-[1.8em] origin-left -rotate-[7.5deg] scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-brunch)] group-hover/row:scale-x-100 group-focus-visible/row:scale-x-100"
                   />
                 </span>
-                <span className="mt-2 block text-[0.9375rem] text-muted">{item.description}</span>
+                <span className="mt-5 block text-[0.9375rem] text-muted">{item.description}</span>
               </span>
               <span className="relative block aspect-[4/5] overflow-hidden md:aspect-[4/3]">
                 <Image

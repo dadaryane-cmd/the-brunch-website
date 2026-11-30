@@ -36,10 +36,12 @@
 }
 
 /* ───────────────────────── Daylight tones ─────────────────────────
-   The whole page shifts colour as the visitor moves through the day.
-   <html data-tone> is set by <ToneSection>; morning is the no-JS default. */
+   Each section carries its own tone (data-section-tone), so its text always
+   sits on its own background. <html data-tone> follows the section under the
+   header and only colours the header. Morning is the default. */
 :root,
-[data-tone="morning"] {
+[data-tone="morning"],
+[data-section-tone="morning"] {
   --bg: var(--color-plaster);
   --fg: var(--color-ink);
   --muted: #5b5f59;
@@ -47,7 +49,8 @@
   --accent-strong: var(--color-rust); /* small accent text (AA) */
   --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
 }
-[data-tone="noon"] {
+[data-tone="noon"],
+[data-section-tone="noon"] {
   --bg: var(--color-plaster-bright);
   --fg: var(--color-ink);
   --muted: #5b5f59;
@@ -55,7 +58,8 @@
   --accent-strong: var(--color-rust);
   --line: color-mix(in oklab, var(--color-ink) 18%, transparent);
 }
-[data-tone="afternoon"] {
+[data-tone="afternoon"],
+[data-section-tone="afternoon"] {
   --bg: var(--color-clay);
   --fg: var(--color-ink);
   --muted: #2e1d15;
@@ -63,7 +67,8 @@
   --accent-strong: var(--color-green-night);
   --line: color-mix(in oklab, var(--color-ink) 35%, transparent);
 }
-[data-tone="evening"] {
+[data-tone="evening"],
+[data-section-tone="evening"] {
   --bg: var(--color-green);
   --fg: var(--color-plaster);
   --muted: #a9bab3;
@@ -71,7 +76,8 @@
   --accent-strong: #e39a7c;
   --line: color-mix(in oklab, var(--color-plaster) 24%, transparent);
 }
-[data-tone="night"] {
+[data-tone="night"],
+[data-section-tone="night"] {
   --bg: var(--color-green-night);
   --fg: var(--color-plaster);
   --muted: #94a59e;
@@ -143,9 +149,6 @@
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition:
-      background-color 1100ms var(--ease-brunch),
-      color 1100ms var(--ease-brunch);
     overflow-x: clip;
   }
   ::selection {
@@ -162,9 +165,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body {
-    transition-duration: 200ms;
-  }
   *,
   *::before,
   *::after {
@@ -249,4 +249,34 @@
 }
 .logo-mask > .logo-letters {
   background: currentColor;
+}
+
+/* ───────────────────────── Section colours ─────────────────────────
+   Solid by default (correct before JavaScript). Where two sections of
+   different tones meet, <ToneBands> fills the empty padding at the end of
+   one and the start of the next with a soft fade that meets in the middle.
+   The fades are painted once and scroll with the page: no per-frame work. */
+[data-section-tone] {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+[data-section-tone]::before,
+[data-section-tone]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-section-tone]::before {
+  top: 0;
+  height: var(--band-top, 0px);
+  background: linear-gradient(to bottom, var(--band-from, var(--bg)), var(--bg));
+}
+[data-section-tone]::after {
+  bottom: 0;
+  height: var(--band-bottom, 0px);
+  background: linear-gradient(to bottom, var(--bg), var(--band-to, var(--bg)));
 }

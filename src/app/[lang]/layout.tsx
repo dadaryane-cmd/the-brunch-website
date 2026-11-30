@@ -10,6 +10,9 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 
+// Only the three languages exist; anything else is a 404 (required for static export).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }

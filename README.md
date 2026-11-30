@@ -17,9 +17,13 @@ npm run build && npm start
 
 Set `NEXT_PUBLIC_SITE_URL` to the production domain for canonical and hreflang URLs.
 
+## Hosting (GitHub Pages)
+
+`.github/workflows/deploy-pages.yml` builds a static export (`STATIC_EXPORT=1`, served under `/the-brunch-website`) and deploys it to GitHub Pages on every push to `main` or the working branch. Run `npm run build:pages` to produce the same `out/` folder locally.
+
 ## Languages
 
-`en` (default, no prefix: `/menu`), `hy` (`/hy/menu`) and `ru` (`/ru/menu`). Routing lives in `src/proxy.ts`. `/en/*` redirects to the unprefixed URL. Copy lives in `src/content/dictionaries/*.ts`; `en.ts` defines the shape the other languages must match.
+Every language has a prefix: `/en/` (default), `/hy/` and `/ru/`. The root page `/` sends visitors to Armenian or Russian when their browser prefers it, and to English otherwise. Copy lives in `src/content/dictionaries/*.ts`; `en.ts` defines the shape the other languages must match.
 
 ## Content
 

@@ -212,9 +212,7 @@
 }
 .logo-mask > .logo-shadow {
   background: var(--color-clay);
-  mask-image: url("/brand/logo-shadow.svg");
 }
 .logo-mask > .logo-letters {
   background: currentColor;
-  mask-image: url("/brand/logo-letters.svg");
 }

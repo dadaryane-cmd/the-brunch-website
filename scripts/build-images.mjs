@@ -25,6 +25,11 @@ let written = 0;
 
 for (const file of files) {
   const name = path.parse(file).name;
+  // The image loader rebuilds variant URLs from the bundled filename, so names must
+  // survive bundling unchanged: lowercase letters, digits and hyphens only.
+  if (!/^[a-z0-9-]+$/.test(name)) {
+    throw new Error(`Rename "${file}": photo names may only use a-z, 0-9 and "-" (e.g. "garden-salad.jpg").`);
+  }
   if (names.has(name)) throw new Error(`Two photos share the name "${name}". Rename one.`);
   names.add(name);
 

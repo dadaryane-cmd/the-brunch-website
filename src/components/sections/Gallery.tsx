@@ -2,8 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRichMotion } from "@/lib/rich-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { BrandLine, BRAND_SLOPE } from "@/components/brand/BrandLine";
 
@@ -31,8 +30,19 @@ const FLIGHT = 4;
 export function Gallery({ title, items }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const [distance, setDistance] = useState(0);
-  const pinned = useRichMotion();
+  const [wide, setWide] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 64rem) and (hover: hover)");
+    const update = () => setWide(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const pinned = wide && !reduce;
   const flight = pinned ? items.length : FLIGHT;
 
   useEffect(() => {

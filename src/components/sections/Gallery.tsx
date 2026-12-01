@@ -4,7 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ToneSection } from "@/components/motion/ToneSection";
-import { BrandLine, BRAND_SLOPE } from "@/components/brand/BrandLine";
+import { BRAND_SLOPE } from "@/components/brand/BrandLine";
 
 type Item = { src: StaticImageData; title: string };
 type Props = { title: string; items: Item[] };
@@ -23,8 +23,8 @@ const FLIGHT = 4;
 
 /**
  * Grid C, the 7.5° staircase. Each photo is two columns of an 8-column grid
- * wide and sits a step higher than the last, rising at the logo's angle: the
- * bottom-left corners lie on the brand line, which runs behind the photos.
+ * wide and sits a step higher than the last, rising at the logo's angle (the
+ * rise itself carries the angle; no line is drawn).
  *
  * Wide screens with a mouse: as the page scrolls, the strip travels left AND
  * down along the 7.5° line, so the staircase holds still on screen while the
@@ -85,7 +85,6 @@ export function Gallery({ title, items }: Props) {
     paddingBottom: CAPTION_SPACE,
   } as CSSProperties;
 
-  const flights = Math.ceil(items.length / flight);
 
   return (
     <ToneSection tone="noon" aria-labelledby="gallery-title" className="relative">
@@ -109,22 +108,6 @@ export function Gallery({ title, items }: Props) {
             role={pinned ? undefined : "region"}
             aria-label={pinned ? undefined : title}
           >
-            {/* The 7.5° line through the blocks' bottom-left corners, behind the photos (one per flight). */}
-            {Array.from({ length: flights }, (_, f) => {
-              const count = Math.min(flight, items.length - f * flight);
-              return (
-                <BrandLine
-                  key={f}
-                  className="absolute z-0"
-                  style={{
-                    left: `calc(var(--gutter) + ${f * flight} * var(--pitch))`,
-                    bottom: CAPTION_SPACE,
-                    width: `calc(${count - 1} * var(--pitch) + var(--block) + ${f === flights - 1 ? "var(--gutter)" : "0px"})`,
-                  }}
-                />
-              );
-            })}
-
             {items.map((item, i) => (
               <figure
                 key={i}

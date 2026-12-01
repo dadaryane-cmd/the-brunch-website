@@ -25,6 +25,13 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain for canonical and hreflang U
 
 Photos live in `src/assets/photos/` and are imported in `src/content/site.ts`. Before every build, `scripts/build-images.mjs` renders each one as WebP at the widths in `image.config.mjs` (96 to 3200 px, never upscaled) into `public/img/`. On the static build, `src/lib/image-loader.ts` points each `srcset` at those files, so phones download small files and large or retina screens get full resolution. Use original high-resolution files (at least 3000 px on the long side), not Instagram exports. The script warns about any photo narrower than 2560 px.
 
+## Link previews, icons and search
+
+- Share images: `public/og/<page>-<lang>.jpg` (1200x630), rendered by `scripts/build-og.mjs` (run manually with Playwright when titles or photos change) and set per page via `socialFor()` in `src/lib/seo.ts`.
+- Icons: `src/app/favicon.ico`, `icon.png`, `apple-icon.png` (the logo on its green square).
+- `src/app/sitemap.ts` and `robots.ts` are built as static files; `global-not-found.tsx` is the 404 page.
+- Structured data: Restaurant with branches (homepage), Restaurant per branch (Locations), Menu (Menu page). Opening hours are left out until confirmed.
+
 ## Languages
 
 Every language has a prefix: `/en/` (default), `/hy/` and `/ru/`. The root page `/` sends visitors to Armenian or Russian when their browser prefers it, and to English otherwise. Copy lives in `src/content/dictionaries/*.ts`; `en.ts` defines the shape the other languages must match.

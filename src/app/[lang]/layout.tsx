@@ -5,7 +5,7 @@ import "../globals.css";
 import { locales, localeLabels } from "@/i18n/config";
 import { getDictionary } from "@/content";
 import { social } from "@/content/site";
-import { siteUrl, alternatesFor } from "@/lib/seo";
+import { siteUrl, alternatesFor, socialFor } from "@/lib/seo";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -25,13 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t.meta.title, template: `%s | The Brunch` },
     description: t.meta.description,
     alternates: alternatesFor(locale, "/"),
-    openGraph: {
-      type: "website",
-      siteName: "The Brunch Cafe & Kitchen",
-      locale: localeLabels[locale].ogLocale,
-      title: t.meta.title,
-      description: t.meta.description,
-    },
+    ...socialFor(locale, "home", t.meta.title, t.meta.description),
   };
 }
 

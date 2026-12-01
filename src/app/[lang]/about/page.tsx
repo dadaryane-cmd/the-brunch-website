@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/content";
 import { insideArches, photos } from "@/content/site";
 import { pick } from "@/content/types";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialFor } from "@/lib/seo";
 import { localizedPath } from "@/i18n/config";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { ToneSection } from "@/components/motion/ToneSection";
@@ -12,7 +12,12 @@ import { Button } from "@/components/ui/Button";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return { title: t.nav.about, description: t.pages.about.lead, alternates: alternatesFor(locale, "/about") };
+  return {
+    title: t.nav.about,
+    description: t.pages.about.lead,
+    alternates: alternatesFor(locale, "/about"),
+    ...socialFor(locale, "about", `${t.nav.about} | The Brunch`, t.pages.about.lead),
+  };
 }
 
 /*

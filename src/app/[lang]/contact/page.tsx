@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDictionary } from "@/content";
 import { branches, photos, social } from "@/content/site";
 import { pick } from "@/content/types";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialFor } from "@/lib/seo";
 import { localizedPath } from "@/i18n/config";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { ToneSection } from "@/components/motion/ToneSection";
@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.nav.contact,
     description: t.pages.contact.lead,
     alternates: alternatesFor(locale, "/contact"),
+    ...socialFor(locale, "contact", `${t.nav.contact} | The Brunch`, t.pages.contact.lead),
   };
 }
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getDictionary } from "@/content";
 import { branches, directionsUrl, photos, social, yandexMapsUrl } from "@/content/site";
 import { pick } from "@/content/types";
-import { alternatesFor, siteUrl } from "@/lib/seo";
+import { alternatesFor, siteUrl, socialFor } from "@/lib/seo";
 import { localizedPath, type Locale } from "@/i18n/config";
 import { PageIntro } from "@/components/layout/PageIntro";
 import { ToneSection } from "@/components/motion/ToneSection";
@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.nav.locations,
     description: t.pages.locations.lead,
     alternates: alternatesFor(locale, "/locations"),
+    ...socialFor(locale, "locations", `${t.nav.locations} | The Brunch`, t.pages.locations.lead),
   };
 }
 

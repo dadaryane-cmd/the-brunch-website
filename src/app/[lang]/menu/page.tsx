@@ -4,7 +4,7 @@ import { getDictionary } from "@/content";
 import { menu, menuIsPreview, tagLabels, type MenuItem } from "@/content/menu";
 import { photos } from "@/content/site";
 import { pick } from "@/content/types";
-import { alternatesFor, siteUrl } from "@/lib/seo";
+import { alternatesFor, siteUrl, socialFor } from "@/lib/seo";
 import { localizedPath, type Locale } from "@/i18n/config";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { LineReveal } from "@/components/motion/Reveal";
@@ -15,7 +15,11 @@ import { Button } from "@/components/ui/Button";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getDictionary();
-  return { title: t.nav.menu, alternates: alternatesFor(locale, "/menu") };
+  return {
+    title: t.nav.menu,
+    alternates: alternatesFor(locale, "/menu"),
+    ...socialFor(locale, "menu", `${t.nav.menu} | The Brunch`, t.meta.description),
+  };
 }
 
 const NUMBER_LOCALE: Record<Locale, string> = { en: "en-US", hy: "hy-AM", ru: "ru-RU" };

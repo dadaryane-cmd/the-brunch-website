@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   // Cache Components / PPR are off: every page is fully static, and PPR cannot be used with `output: "export"`.
   trailingSlash: true,
   basePath,
+  // One 404 page for addresses that match no language layout (app/global-not-found.tsx).
+  experimental: { globalNotFound: true },
   images: {
     deviceSizes,
     imageSizes,

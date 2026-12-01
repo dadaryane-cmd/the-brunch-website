@@ -66,6 +66,11 @@ export const en = {
     follow: "Social",
     rights: "All rights reserved.",
   },
+  menuPage: {
+    sections: "Menu sections",
+    prices: "Prices are in Armenian dram.",
+    preview: "This is a preview of the menu. The full menu with prices is coming soon.",
+  },
   stub: {
     title: "Coming soon",
     body: "This page isn't ready yet. Until it is, you can find us on Instagram.",

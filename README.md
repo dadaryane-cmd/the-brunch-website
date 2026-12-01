@@ -35,6 +35,7 @@ There is no CMS. Everything is in typed files:
 
 - `src/content/site.ts`: photos, branches (address, hours, map query), gallery, menu preview, social links
 - `src/content/dictionaries/`: UI and homepage copy per language
+- `src/content/menu.ts`: the full menu (categories, dishes, prices in AMD, tags, photos). Currently a preview built from the photos; set `menuIsPreview` to `false` once the real menu is in.
 
 Items marked **PLACEHOLDER** or `needsVerification: true` must be confirmed or replaced before launch.
 

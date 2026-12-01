@@ -355,3 +355,27 @@
   1% { visibility: visible; }
   to { opacity: 1; transform: translateY(0); visibility: visible; }
 }
+
+/* ───────────────────────── Menu page ─────────────────────────
+   The header slides away on scroll down; the sticky category bar and the
+   sticky category names move up to take its place. Their sticky offset
+   (top) changes, not a transform, so they only move while actually stuck. */
+:root {
+  --menu-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+}
+:root[data-header-hidden] {
+  --menu-top: env(safe-area-inset-top, 0px);
+}
+.menu-nav {
+  top: var(--menu-top);
+  transition: top 500ms var(--ease-brunch);
+}
+/* Category names stick beside their dishes, 1.5rem below the bar. */
+.menu-cat-title {
+  top: calc(var(--menu-top) + 3.5rem + 1px + 1.5rem);
+  transition: top 500ms var(--ease-brunch);
+}
+.menu-section {
+  /* Header + category bar when jumping to a section. */
+  scroll-margin-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 4rem);
+}

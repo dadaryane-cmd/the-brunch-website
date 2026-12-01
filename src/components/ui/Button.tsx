@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AnchorHTMLAttributes } from "react";
 
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
@@ -26,17 +27,20 @@ const FOCUS = {
 } as const;
 
 /**
- * The site's button (rendered as a link: every action navigates).
+ * The site's button (rendered as a link: every action navigates). Internal
+ * paths ("/en/menu/") go through next/link, which adds the site's basePath.
  * 48px tall (touch target), one type size and padding for both variants,
  * square corners like the rest of the site, hover / pressed / focus states.
  */
-export function Button({ variant = "primary", on = "dark", fullOnMobile = false, className = "", children, ...rest }: Props) {
+export function Button({ variant = "primary", on = "dark", fullOnMobile = false, className = "", children, href = "#", ...rest }: Props) {
+  const Tag = href.startsWith("/") ? Link : "a";
   return (
-    <a
+    <Tag
       {...rest}
+      href={href}
       className={`inline-flex min-h-12 select-none items-center justify-center border px-6 text-center text-[0.9375rem] font-medium leading-tight transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 ${FOCUS[on]} ${STYLES[variant][on]} ${fullOnMobile ? "w-full sm:w-auto" : ""} ${className}`}
     >
       {children}
-    </a>
+    </Tag>
   );
 }

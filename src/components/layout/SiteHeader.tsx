@@ -41,6 +41,13 @@ export function SiteHeader({ locale, t, instagram }: Props) {
     setHidden(y > prev && y > 240);
   });
 
+  // Lets sticky bars below the header (e.g. the menu's category bar) move up with it.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (hidden && !open) root.dataset.headerHidden = "";
+    else delete root.dataset.headerHidden;
+  }, [hidden, open]);
+
   const close = useCallback(() => {
     setOpen(false);
     openerRef.current?.focus();

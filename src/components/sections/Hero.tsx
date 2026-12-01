@@ -8,7 +8,7 @@ import { ToneSection } from "@/components/motion/ToneSection";
 import { Button } from "@/components/ui/Button";
 import type { Dictionary } from "@/content/dictionaries/en";
 
-type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string };
+type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string; menuHref: string };
 
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -26,11 +26,11 @@ const PANEL_TO = 0.86;
  * `onPhoto`: light button and link for the frosted panel over the photo;
  * otherwise a dark button for the plain background (reduced motion).
  */
-function HeroActions({ t, onPhoto = false }: { t: Dictionary["hero"]; onPhoto?: boolean }) {
+function HeroActions({ t, menuHref, onPhoto = false }: { t: Dictionary["hero"]; menuHref: string; onPhoto?: boolean }) {
   const on = onPhoto ? "light" : "dark";
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-      <Button href="#menu" variant="primary" on={on} fullOnMobile>
+      <Button href={menuHref} variant="primary" on={on} fullOnMobile>
         {t.menuCta}
       </Button>
       <Button href="#locations" variant="secondary" on={on} fullOnMobile>
@@ -68,7 +68,7 @@ function useScrollDriven(): boolean {
   );
 }
 
-export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
+export function Hero({ t, photo, alt, position = "50% 50%", menuHref }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -231,7 +231,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
             </h1>
             {/* Reduced motion: the photo never opens, so the actions sit under the headline. */}
             <div className="pointer-events-auto col-span-2 mt-8 hidden lg:col-span-3 motion-reduce:block">
-              <HeroActions t={t} />
+              <HeroActions t={t} menuHref={menuHref} />
             </div>
           </motion.div>
 
@@ -267,7 +267,7 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
               ))}
             </p>
             <div className="mt-6">
-              <HeroActions t={t} onPhoto />
+              <HeroActions t={t} menuHref={menuHref} onPhoto />
             </div>
           </motion.div>
 

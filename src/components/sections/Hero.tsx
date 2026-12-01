@@ -5,6 +5,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { BrandLine } from "@/components/brand/BrandLine";
 import { ToneSection } from "@/components/motion/ToneSection";
+import { Button } from "@/components/ui/Button";
 import type { Dictionary } from "@/content/dictionaries/en";
 
 type Props = { t: Dictionary["hero"]; photo: StaticImageData; alt: string; position?: string };
@@ -26,19 +27,15 @@ const PANEL_TO = 0.86;
  * otherwise a dark button for the plain background (reduced motion).
  */
 function HeroActions({ t, onPhoto = false }: { t: Dictionary["hero"]; onPhoto?: boolean }) {
+  const on = onPhoto ? "light" : "dark";
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-      <a
-        href="#menu"
-        className={`inline-flex min-h-12 items-center px-6 text-[0.9375rem] font-medium transition-colors duration-300 ${
-          onPhoto ? "bg-plaster text-ink hover:bg-white" : "bg-ink text-plaster hover:bg-green"
-        }`}
-      >
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <Button href="#menu" variant="primary" on={on} fullOnMobile>
         {t.menuCta}
-      </a>
-      <a href="#locations" className="inline-flex min-h-12 items-center text-[0.9375rem] underline decoration-1 underline-offset-[6px] hover:decoration-2">
+      </Button>
+      <Button href="#locations" variant="secondary" on={on} fullOnMobile>
         {t.findCta}
-      </a>
+      </Button>
     </div>
   );
 }

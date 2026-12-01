@@ -314,22 +314,31 @@
     @media (min-width: 64rem) {
       .hero-sda .hero-photo { animation-name: hero-zoom; }
     }
-    .hero-sda :is(.hero-headline, .hero-line) {
-      animation-name: hero-headline;
+    /* One headline: it rises with the opening arch, never fading out; its light
+       copy cross-fades in over the dark one as the photo spreads behind it. */
+    .hero-sda .hero-headline {
+      animation-name: hero-title-move;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+      animation-range: contain 0% contain 62%;
+    }
+    .hero-sda :is(.hero-ink, .hero-light, .hero-overlay) {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+    }
+    /* Light copy fades in on top of the solid dark one; the dark one is removed once covered. */
+    .hero-sda .hero-light { animation-name: hero-fade-in; animation-range: contain 22% contain 36%; }
+    .hero-sda .hero-ink { animation-name: hero-ink-off; animation-range: contain 37% contain 38%; }
+    .hero-sda .hero-overlay { animation-name: hero-fade-in; animation-range: contain 18% contain 40%; }
+    .hero-sda .hero-line {
+      animation-name: hero-fade;
       animation-timing-function: ease-in;
       animation-fill-mode: both;
       animation-timeline: --hero;
       animation-range: contain 2% contain 30%;
     }
-    .hero-sda .hero-line { animation-name: hero-fade; }
-    .hero-sda :is(.hero-overlay, .hero-title-over) {
-      animation-name: hero-reveal;
-      animation-timing-function: ease-out;
-      animation-fill-mode: both;
-      animation-timeline: --hero;
-      animation-range: contain 56% contain 76%;
-    }
-    .hero-sda .hero-overlay { animation-name: hero-fade-in; }
     .hero-sda .hero-panel {
       animation-name: hero-panel;
       animation-timing-function: ease-out;
@@ -346,10 +355,10 @@
 @keyframes hero-cap-left { from { transform: translate(var(--arch-l), var(--arch-t)) scale(1); } to { transform: translate(0px, 0px) scale(0); } }
 @keyframes hero-cap-right { from { transform: translate(calc(var(--arch-l) + var(--arch-w) / 2), var(--arch-t)) scale(1); } to { transform: translate(var(--stage-w), 0px) scale(0); } }
 @keyframes hero-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
-@keyframes hero-headline { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-70px); } }
+@keyframes hero-title-move { from { transform: translateY(0); } to { transform: translateY(var(--title-dy, 0px)); } }
 @keyframes hero-fade { from { opacity: 1; } to { opacity: 0; } }
 @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes hero-reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-ink-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes hero-panel {
   from { opacity: 0; transform: translateY(24px); visibility: hidden; }
   1% { visibility: visible; }

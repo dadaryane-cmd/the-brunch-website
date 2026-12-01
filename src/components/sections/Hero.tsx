@@ -16,8 +16,16 @@ const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 /** Share of the hero's scroll in which the arch opens; the panel follows after. */
 const OPEN_END = 0.62;
 /** Over the open photo: the headline returns first, then the panel. Keep in sync with globals.css. */
-const TITLE_FROM = 0.56;
-const TITLE_TO = 0.76;
+/**
+ * The headline turns from dark to light while the photo opens up behind it:
+ * the light copy fades in ON TOP of the solid dark one (so the letters never go
+ * see-through), the dark copy is removed once covered. Keep in sync with globals.css.
+ */
+const SHADE_FROM = 0.18;
+const SHADE_TO = 0.4;
+const LIGHT_FROM = 0.22;
+const LIGHT_TO = 0.36;
+const INK_GONE = 0.38;
 const PANEL_FROM = 0.66;
 const PANEL_TO = 0.86;
 
@@ -87,13 +95,16 @@ export function Hero({ t, photo, alt, position = "50% 50%", menuHref }: Props) {
   const start = useMotionValue(0);
   const range = useMotionValue(1);
   const wide = useMotionValue(1);
+  const titleDy = useMotionValue(0);
+  const headRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const grid = gridRef.current;
     const svh = svhRef.current;
-    if (!section || !stage || !grid || !svh) return;
+    const head = headRef.current;
+    if (!section || !stage || !grid || !svh || !head) return;
     const measure = () => {
       const s = stage.getBoundingClientRect();
       const visible = svh.offsetHeight || s.height; // always-visible height (100svh)
@@ -122,17 +133,24 @@ export function Hero({ t, photo, alt, position = "50% 50%", menuHref }: Props) {
       stage.style.setProperty("--arch-h", `${Math.round(height)}px`);
       stage.style.setProperty("--stage-w", `${Math.round(s.width)}px`);
       range.set(Math.max(1, section.offsetHeight - stage.offsetHeight));
+      // How far the headline travels: from where it rests to just under the header
+      // (offsetTop ignores the transform the animation applies).
+      const header = document.querySelector("header")?.offsetHeight ?? 0;
+      const dy = Math.round(header + visible * 0.06 - head.offsetTop);
+      titleDy.set(dy);
+      stage.style.setProperty("--title-dy", `${dy}px`);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
     ro.observe(section);
+    ro.observe(head);
     window.addEventListener("orientationchange", measure);
     return () => {
       ro.disconnect();
       window.removeEventListener("orientationchange", measure);
     };
-  }, [W, H, L, T, AW, AH, start, range, wide]);
+  }, [W, H, L, T, AW, AH, start, range, wide, titleDy]);
 
   // Progress through the hero against the constant stage height, not the window height.
   const { scrollY } = useScroll();
@@ -155,12 +173,15 @@ export function Hero({ t, photo, alt, position = "50% 50%", menuHref }: Props) {
   const capRightX = useTransform<number, number>([holeRight, radius, k], ([r, rad, kk]) => r - rad * kk);
   // The gentle zoom runs on wide screens only; on phones it doubled the repaint work.
   const imageScale = useTransform<number, number>([open, wide], ([o, isWide]) => (reduce || !isWide ? 1 : 1.14 - 0.14 * o));
-  const headlineY = useTransform(open, [0, 0.45], reduce ? [0, 0] : [0, -70]);
-  const headlineOpacity = useTransform(open, [0.04, 0.4], reduce ? [1, 1] : [1, 0]);
+  // One headline, always visible: it glides up with the opening arch, and a light
+  // copy laid exactly over the dark one cross-fades in as the photo spreads behind it.
+  const headlineY = useTransform<number, number>([open, titleDy], ([o, dy]) => (reduce ? 0 : o * dy));
+  const inkOpacity = useTransform(raw, (v) => (reduce || v < INK_GONE ? 1 : 0));
+  const lightOpacity = useTransform(raw, [LIGHT_FROM, LIGHT_TO], reduce ? [0, 0] : [0, 1]);
+  const shadeOpacity = useTransform(raw, [SHADE_FROM, SHADE_TO], reduce ? [0, 0] : [0, 1]);
+  const lineOpacity = useTransform(open, [0.04, 0.4], reduce ? [1, 1] : [1, 0]);
   // The panel arrives after the arch has finished opening, so its blur never
   // has to be recomputed over a changing shape. Clickable only once visible.
-  const titleOpacity = useTransform(raw, [TITLE_FROM, TITLE_TO], [0, 1]);
-  const titleY = useTransform(raw, [TITLE_FROM, TITLE_TO], reduce ? [0, 0] : [24, 0]);
   const panelOpacity = useTransform(raw, [PANEL_FROM, PANEL_TO], [0, 1]);
   const panelY = useTransform(raw, [PANEL_FROM, PANEL_TO], reduce ? [0, 0] : [24, 0]);
   const panelEvents = useTransform(raw, (v) => (v > PANEL_FROM ? "auto" : "none"));
@@ -191,6 +212,13 @@ export function Hero({ t, photo, alt, position = "50% 50%", menuHref }: Props) {
             />
           </motion.div>
 
+          {/* Soft shade on the photo behind the headline, for legibility. It sits under the arch frame, so it only ever darkens the photo, never the plain background. */}
+          <motion.div
+            aria-hidden
+            style={sda ? undefined : { opacity: shadeOpacity }}
+            className="hero-overlay pointer-events-none absolute inset-x-0 top-0 h-[60svh] bg-gradient-to-b from-ink/60 via-ink/25 to-transparent lg:h-svh lg:bg-gradient-to-r lg:from-ink/65 lg:via-ink/30 lg:via-45% lg:to-transparent lg:to-75% motion-reduce:hidden"
+          />
+
           {/* The arch frame: bands and corner caps in the page colour, moved by transforms only */}
           <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
             <motion.div className="hero-band-top absolute inset-0 bg-bg will-change-transform" style={sda ? undefined : { y: bandTopY }} />
@@ -220,36 +248,31 @@ export function Hero({ t, photo, alt, position = "50% 50%", menuHref }: Props) {
             />
           </div>
 
-          {/* Headline on columns 1-3 */}
+          {/* Headline on columns 1-3. It glides up to the top as the arch opens and
+              stays visible throughout; a light copy cross-fades in over the dark one. */}
           <motion.div
+            ref={headRef}
             className="hero-headline px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+8svh)] lg:top-auto lg:bottom-[calc(100lvh-86svh)]"
-            style={sda ? undefined : { y: headlineY, opacity: headlineOpacity }}
+            style={sda ? undefined : { y: headlineY }}
           >
-            <h1 id="hero-title" className="text-display col-span-2 lg:col-span-3">
-              <span className="block">{t.line1}</span>
-              <span className="block">{t.line2}</span>
+            <h1 id="hero-title" className="text-display relative col-span-2 lg:col-span-3">
+              <motion.span className="hero-ink block" style={sda ? undefined : { opacity: inkOpacity }}>
+                <span className="block">{t.line1}</span>
+                <span className="block">{t.line2}</span>
+              </motion.span>
+              <motion.span
+                aria-hidden
+                className="hero-light absolute inset-0 block text-plaster motion-reduce:hidden"
+                style={sda ? undefined : { opacity: lightOpacity }}
+              >
+                <span className="block">{t.line1}</span>
+                <span className="block">{t.line2}</span>
+              </motion.span>
             </h1>
             {/* Reduced motion: the photo never opens, so the actions sit under the headline. */}
             <div className="pointer-events-auto col-span-2 mt-8 hidden lg:col-span-3 motion-reduce:block">
               <HeroActions t={t} menuHref={menuHref} />
             </div>
-          </motion.div>
-
-          {/* Over the open photo: the headline returns in light type, on a soft top shade for legibility. */}
-          <motion.div
-            aria-hidden
-            style={sda ? undefined : { opacity: titleOpacity }}
-            className="hero-overlay pointer-events-none absolute inset-x-0 top-0 h-[60svh] bg-gradient-to-b from-ink/60 via-ink/25 to-transparent lg:h-svh lg:bg-gradient-to-r lg:from-ink/65 lg:via-ink/30 lg:via-45% lg:to-transparent lg:to-75% motion-reduce:hidden"
-          />
-          <motion.div
-            aria-hidden
-            style={sda ? undefined : { opacity: titleOpacity, y: titleY }}
-            className="hero-title-over px-gutter grid-b pointer-events-none absolute inset-x-0 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+6svh)] text-plaster motion-reduce:hidden"
-          >
-            <p className="text-display col-span-2 lg:col-span-3">
-              <span className="block">{t.line1}</span>
-              <span className="block">{t.line2}</span>
-            </p>
           </motion.div>
 
           {/* Action panel over the full-bleed photo, kept inside the always-visible area */}
@@ -271,7 +294,7 @@ export function Hero({ t, photo, alt, position = "50% 50%", menuHref }: Props) {
             </div>
           </motion.div>
 
-          <motion.div style={sda ? undefined : { opacity: headlineOpacity }} className="hero-line absolute left-0 top-[52svh] w-[64vw] lg:top-[40svh]">
+          <motion.div style={sda ? undefined : { opacity: lineOpacity }} className="hero-line absolute left-0 top-[52svh] w-[64vw] lg:top-[40svh]">
             <BrandLine delay={0.4} />
           </motion.div>
         </div>

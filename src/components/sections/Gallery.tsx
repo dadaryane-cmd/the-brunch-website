@@ -11,6 +11,13 @@ type Props = { title: string; items: Item[] };
 
 /** Space under the track for the captions of the lowest visible block. */
 const CAPTION_SPACE = "4.5rem";
+/**
+ * Pinned: where the strip sits. Its highest visible photo (one screen width of
+ * rise above the lowest) starts 3rem under the heading; on short screens, where
+ * there isn't room, it rests on the bottom edge instead.
+ */
+const PINNED_BOTTOM = `max(0px, calc(100svh - ${CAPTION_SPACE} - 1.25 * var(--block) - ${BRAND_SLOPE} * (100vw - 2 * var(--gutter) - var(--block)) - (var(--header-h) + 1.5rem + var(--text-h2)) - 3rem))`;
+
 /** On the plain scroller the staircase restarts every few photos (a new flight). */
 const FLIGHT = 4;
 
@@ -92,10 +99,10 @@ export function Gallery({ title, items }: Props) {
 
           <motion.div
             ref={trackRef}
-            style={pinned ? { ...trackVars, x, y } : trackVars}
+            style={pinned ? { ...trackVars, bottom: PINNED_BOTTOM, x, y } : trackVars}
             className={
               pinned
-                ? "absolute bottom-0 left-0 flex w-max items-end gap-[var(--col-gap)] px-[var(--gutter)]"
+                ? "absolute left-0 flex w-max items-end gap-[var(--col-gap)] px-[var(--gutter)]"
                 : "relative flex snap-x snap-mandatory scroll-px-[var(--gutter)] items-end gap-[var(--col-gap)] overflow-x-auto px-[var(--gutter)] pt-12 [scrollbar-width:none]"
             }
             tabIndex={pinned ? undefined : 0}

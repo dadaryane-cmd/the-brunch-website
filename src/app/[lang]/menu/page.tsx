@@ -56,16 +56,12 @@ function MenuRow({ item, locale }: { item: MenuItem; locale: Locale }) {
           <div className="flex items-baseline justify-between gap-6">
             <h3 className="relative text-[1.375rem] font-medium leading-tight tracking-[-0.01em] md:text-[1.75rem]">
               {pick(item.name, locale)}
-              <span
-                aria-hidden
-                className="absolute -bottom-[0.36em] left-0 h-[1.5px] w-[1.8em] origin-left -rotate-[7.5deg] scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-brunch)] group-hover/row:scale-x-100"
-              />
             </h3>
             {item.price !== undefined && (
               <p className="shrink-0 text-[1.0625rem] tabular-nums">{formatPrice(item.price, locale)}</p>
             )}
           </div>
-          {item.description && <p className="mt-4 text-[0.9375rem] text-muted">{pick(item.description, locale)}</p>}
+          {item.description && <p className="mt-2 text-[0.9375rem] text-muted">{pick(item.description, locale)}</p>}
           {item.tags && item.tags.length > 0 && (
             <p className="mt-2 text-sm text-muted">{item.tags.map((tag) => pick(tagLabels[tag], locale)).join(", ")}</p>
           )}

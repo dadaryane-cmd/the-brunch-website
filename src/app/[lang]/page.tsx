@@ -16,7 +16,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero t={t.hero} photo={photos[scenes.hero.photo]} alt={pick(scenes.hero.alt, locale)} position={scenes.hero.position} menuHref={localizedPath(locale, "/menu")} />
+      <Hero t={t.hero} photo={photos[scenes.hero.photo]} alt={pick(scenes.hero.alt, locale)} position={scenes.hero.position} menuHref={localizedPath(locale, "/menu")} locationsHref={localizedPath(locale, "/locations")} />
       <Statement t={t.statement} />
       <Gallery title={t.gallery.title} items={gallery.map((g) => ({ src: photos[g.photo], title: pick(g.title, locale) }))} />
       <MenuIndex

@@ -166,6 +166,10 @@ export function directionsUrl(branch: Branch): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapsQuery)}`;
 }
 
+export function yandexMapsUrl(branch: Branch): string {
+  return `https://yandex.com/maps/?text=${encodeURIComponent(branch.mapsQuery)}`;
+}
+
 /** Homepage gallery. Captions describe only what is visible in each photo. */
 export const gallery: { photo: PhotoKey; title: Localized }[] = [
   {

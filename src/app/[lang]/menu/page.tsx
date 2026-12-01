@@ -148,7 +148,7 @@ export default async function MenuPage() {
                   {menuIsPreview && <p>{t.menuPage.preview}</p>}
                 </div>
               )}
-              <Button href={`${localizedPath(locale)}#locations`} variant="primary" on="dark">
+              <Button href={localizedPath(locale, "/locations")} variant="primary" on="tone">
                 {t.hero.findCta}
               </Button>
             </div>

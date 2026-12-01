@@ -71,6 +71,28 @@ export const en = {
     prices: "Prices are in Armenian dram.",
     preview: "This is a preview of the menu. The full menu with prices is coming soon.",
   },
+  pages: {
+    about: {
+      lead: "A cafe and kitchen in Yerevan, at Cascade, in Rio Mall and in Dalma Garden Mall.",
+      body: "The Brunch serves breakfast, brunch and lunch, with coffee, tea and wine. Each of the three places is furnished differently, with big windows, warm light, wood and plants.",
+      roomsTitle: "The rooms",
+      kitchenTitle: "From the kitchen",
+      kitchenBody: "Breakfast plates, pasta, pizza and desserts, with coffee and cocktails from the bar.",
+    },
+    locations: {
+      lead: "Three places in Yerevan. Call ahead or come by.",
+      phone: "Phone",
+      hours: "Opening hours",
+      address: "Address",
+      googleMaps: "Google Maps",
+      yandexMaps: "Yandex Maps",
+    },
+    contact: {
+      lead: "Call the place you are planning to visit, or write to us on Instagram or Facebook.",
+      byPhone: "By phone",
+      online: "Online",
+    },
+  },
   stub: {
     title: "Coming soon",
     body: "This page isn't ready yet. Until it is, you can find us on Instagram.",

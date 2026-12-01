@@ -4,8 +4,12 @@ import type { AnchorHTMLAttributes } from "react";
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   /** primary: solid fill, the one main action. secondary: outline, same size. */
   variant?: "primary" | "secondary";
-  /** light: for dark or photographic backgrounds. dark: for light page backgrounds. */
-  on?: "light" | "dark";
+  /**
+   * light: for dark or photographic backgrounds. dark: for light page backgrounds.
+   * tone: follows the page's current daylight tone (text colour as fill), so it
+   * contrasts whichever tone the page is in while scrolling.
+   */
+  on?: "light" | "dark" | "tone";
   /** Stretch to the container's width below the sm breakpoint (stacked button pairs). */
   fullOnMobile?: boolean;
 };
@@ -14,16 +18,19 @@ const STYLES = {
   primary: {
     light: "border-plaster bg-plaster text-ink hover:border-white hover:bg-white active:bg-plaster/90",
     dark: "border-ink bg-ink text-plaster hover:border-green hover:bg-green active:bg-green-night",
+    tone: "border-fg bg-fg text-bg hover:opacity-85 active:opacity-75",
   },
   secondary: {
     light: "border-plaster/70 bg-transparent text-plaster hover:border-plaster hover:bg-plaster/10 active:bg-plaster/20",
     dark: "border-ink/60 bg-transparent text-ink hover:border-ink hover:bg-ink/5 active:bg-ink/10",
+    tone: "border-fg/60 bg-transparent text-fg hover:border-fg hover:bg-fg/10 active:bg-fg/15",
   },
 } as const;
 
 const FOCUS = {
   light: "focus-visible:outline-plaster",
   dark: "focus-visible:outline-ink",
+  tone: "focus-visible:outline-fg",
 } as const;
 
 /**

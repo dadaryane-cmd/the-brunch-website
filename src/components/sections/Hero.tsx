@@ -259,7 +259,13 @@ export function Hero({ t, photo, alt, position = "50% 50%" }: Props) {
             style={sda ? { pointerEvents: "auto" } : { opacity: panelOpacity, y: panelY, pointerEvents: panelEvents }}
             className="hero-panel absolute bottom-[calc(100lvh-100svh+var(--gutter)+env(safe-area-inset-bottom,0px))] left-[var(--gutter)] right-[var(--gutter)] border border-white/20 bg-ink/70 p-6 text-plaster backdrop-blur-md backdrop-saturate-150 supports-[backdrop-filter]:bg-ink/45 sm:right-auto sm:w-[26rem] md:p-8 lg:w-[32rem] lg:p-10 lg:backdrop-blur-xl motion-reduce:hidden"
           >
-            <p className="text-lead">{t.places}</p>
+            <p className="text-lead">
+              {t.places.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </p>
             <div className="mt-6">
               <HeroActions t={t} onPhoto />
             </div>

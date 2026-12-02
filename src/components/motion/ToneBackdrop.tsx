@@ -2,7 +2,6 @@ import type { Tone } from "./ToneSection";
 
 const TONES: { tone: Tone; color: string }[] = [
   { tone: "morning", color: "var(--color-plaster)" },
-  { tone: "noon", color: "var(--color-plaster-bright)" },
   { tone: "afternoon", color: "var(--color-clay)" },
   { tone: "evening", color: "var(--color-green)" },
   { tone: "night", color: "var(--color-green-night)" },

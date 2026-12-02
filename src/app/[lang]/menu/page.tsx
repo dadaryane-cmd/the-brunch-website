@@ -113,7 +113,7 @@ export default async function MenuPage() {
         <BrandLine className="mt-14 w-[56vw] -translate-x-[var(--gutter)] md:mt-20" />
       </ToneSection>
 
-      <ToneSection tone="noon" aria-label={t.nav.menu} className="relative pb-28 md:pb-40">
+      <ToneSection tone="morning" aria-label={t.nav.menu} className="relative pb-28 md:pb-40">
         <MenuCategoryNav label={t.menuPage.sections} categories={menu.map((c) => ({ id: c.id, name: pick(c.name, locale) }))} />
 
         <div className="px-gutter">

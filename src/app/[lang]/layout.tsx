@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ToneBackdrop } from "@/components/motion/ToneBackdrop";
+import { ToneController } from "@/components/motion/ToneController";
 
 // Only the three languages exist; anything else is a 404 (required for static export).
 export const dynamicParams = false;
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html lang={localeLabels[locale].htmlLang} data-tone="morning" data-bg-tone="morning">
       <body className="min-h-svh">
         <ToneBackdrop />
+        <ToneController />
         <MotionProvider>
           <SiteHeader locale={locale} t={t.nav} instagram={social.instagram} />
           <main id="main">{children}</main>

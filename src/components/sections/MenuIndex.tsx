@@ -17,7 +17,7 @@ type Props = { title: string; cta: string; href: string; items: Item[] };
  */
 export function MenuIndex({ title, cta, href, items }: Props) {
   return (
-    <ToneSection id="menu" tone="noon" aria-labelledby="menu-title" className="px-gutter relative py-28 md:py-40">
+    <ToneSection id="menu" tone="morning" aria-labelledby="menu-title" className="px-gutter relative py-28 md:py-40">
       {/* Heading row: nothing in the category column, title in the dish column. */}
       <div className="grid-d">
         <div aria-hidden className="hidden md:block" />

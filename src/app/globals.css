@@ -33,11 +33,12 @@
 }
 
 /* ───────────────────────── Daylight tones ─────────────────────────
-   Changing tone is a cross-fade: <html data-bg-tone> switches first and the
-   page background fades between fixed layers (opacity, composited: nothing is
-   repainted); <html data-tone> (text, lines, accents) switches once, at the
-   midpoint of the fade, when both text colours read on the blended background.
-   The header's own background fades over the second half. See ToneSection. */
+   Changing tone is a cross-fade run by <ToneController>: <html data-bg-tone>
+   switches first and the page background fades between fixed layers (opacity,
+   composited: nothing is repainted); <html data-tone> (text, lines, accents)
+   switches once, at the point of the fade where both text colours read best.
+   The header's background fades over the rest of the fade. Durations are set
+   per change on <html> as --tone-duration / --tone-header-duration. */
 :root {
   --tone-duration: 900ms;
   --tone-ease: cubic-bezier(0.45, 0, 0.25, 1);
@@ -57,7 +58,6 @@
 }
 :root:not([data-bg-tone]) .tone-layer[data-for="morning"],
 :root[data-bg-tone="morning"] .tone-layer[data-for="morning"],
-:root[data-bg-tone="noon"] .tone-layer[data-for="noon"],
 :root[data-bg-tone="afternoon"] .tone-layer[data-for="afternoon"],
 :root[data-bg-tone="evening"] .tone-layer[data-for="evening"],
 :root[data-bg-tone="night"] .tone-layer[data-for="night"] {
@@ -75,15 +75,6 @@
   --accent: var(--color-clay); /* the brand line and large type only */
   --accent-strong: var(--color-rust); /* small accent text (AA) */
   --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
-}
-[data-tone="noon"] {
-  --bg-static: var(--color-plaster-bright);
-  --bg: var(--color-plaster-bright);
-  --fg: var(--color-ink);
-  --muted: #5b5f59;
-  --accent: var(--color-clay);
-  --accent-strong: var(--color-rust);
-  --line: color-mix(in oklab, var(--color-ink) 18%, transparent);
 }
 [data-tone="afternoon"] {
   --bg-static: var(--color-clay);

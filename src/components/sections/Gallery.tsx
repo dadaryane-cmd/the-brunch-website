@@ -87,7 +87,7 @@ export function Gallery({ title, items }: Props) {
 
 
   return (
-    <ToneSection tone="noon" aria-labelledby="gallery-title" className="relative">
+    <ToneSection tone="morning" aria-labelledby="gallery-title" className="relative">
       <div ref={sectionRef} style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}>
         <div className={pinned ? "sticky top-0 h-svh overflow-hidden" : "pb-16 pt-4"}>
           <div className={`px-gutter relative z-20 ${pinned ? "pt-[calc(var(--header-h)+1.5rem)]" : ""}`}>

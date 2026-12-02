@@ -83,7 +83,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
       </a>
 
       <motion.header
-        className={`fixed inset-x-0 top-0 z-50 bg-bg pt-[env(safe-area-inset-top)] text-fg transition-[background-color,box-shadow] duration-[450ms] ease-out ${
+        className={`fixed inset-x-0 top-0 z-50 bg-bg pt-[env(safe-area-inset-top)] text-fg transition-[background-color,box-shadow] duration-(--tone-header-duration,450ms) ease-out ${
           scrolled ? "shadow-[0_1px_0_var(--line)]" : ""
         }`}
         animate={{ y: hidden && !open ? "-100%" : "0%" }}

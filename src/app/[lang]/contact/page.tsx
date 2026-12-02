@@ -27,7 +27,7 @@ export default async function ContactPage() {
     <>
       <PageIntro id="contact-page-title" title={t.nav.contact} lead={p.lead} photo={{ src: photos.coffeeTable }} />
 
-      <ToneSection tone="noon" aria-label={t.nav.contact} className="px-gutter relative pb-28 pt-6 md:pb-40">
+      <ToneSection tone="morning" aria-label={t.nav.contact} className="px-gutter relative pb-28 pt-6 md:pb-40">
         {/* By phone: one number per place, set large so it can be read across a room */}
         <section aria-labelledby="contact-phone" className="grid-d gap-y-6">
           <h2 id="contact-phone" className="col-span-2 self-start text-h3 md:col-span-1 md:text-[1.375rem] md:leading-tight">

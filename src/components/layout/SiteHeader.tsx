@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Logo } from "@/components/brand/Logo";
+import { ToneBackdrop } from "@/components/motion/ToneBackdrop";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { localizedPath, stripLocale, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/content/dictionaries/en";
@@ -22,7 +23,6 @@ export function SiteHeader({ locale, t, instagram }: Props) {
   const route = stripLocale(pathname);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -37,7 +37,6 @@ export function SiteHeader({ locale, t, instagram }: Props) {
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 8);
     setHidden(y > prev && y > 240);
   });
 
@@ -83,12 +82,14 @@ export function SiteHeader({ locale, t, instagram }: Props) {
       </a>
 
       <motion.header
-        className={`fixed inset-x-0 top-0 z-50 bg-bg pt-[env(safe-area-inset-top)] text-fg transition-[background-color,box-shadow] duration-(--tone-header-duration,450ms) ease-out ${
-          scrolled ? "shadow-[0_1px_0_var(--line)]" : ""
-        }`}
+        // Seamless: the header paints the page's own colour layers, faded by the
+        // same rules at the same moment, so it looks transparent and never falls
+        // out of step with a tone change, while content still passes behind it.
+        className="fixed inset-x-0 top-0 z-50 isolate pt-[env(safe-area-inset-top)] text-fg"
         animate={{ y: hidden && !open ? "-100%" : "0%" }}
         transition={{ duration: 0.5, ease: EASE }}
       >
+        <ToneBackdrop inset />
         <div className="px-gutter flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href={localizedPath(locale)} aria-label={t.homeLabel} className="-my-2 block py-2">
             <Logo className="h-11 md:h-12" />

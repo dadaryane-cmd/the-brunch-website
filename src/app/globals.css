@@ -56,6 +56,19 @@
   will-change: opacity;
   transition: opacity var(--tone-duration) var(--tone-ease);
 }
+/* The same layers inside a box (the header): fill it instead of the screen. */
+.tone-inset {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.tone-inset > .tone-layer {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  z-index: 0;
+}
 :root:not([data-bg-tone]) .tone-layer[data-for="morning"],
 :root[data-bg-tone="morning"] .tone-layer[data-for="morning"],
 :root[data-bg-tone="afternoon"] .tone-layer[data-for="afternoon"],

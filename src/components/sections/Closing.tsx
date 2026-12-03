@@ -16,7 +16,7 @@ type Props = {
  */
 export function Closing({ t, photo }: Props) {
   return (
-    <ToneSection tone="night" aria-labelledby="closing-title" className="px-gutter relative overflow-hidden pb-10 pt-32 md:pt-48">
+    <ToneSection tone="night" aria-labelledby="closing-title" className="px-gutter relative overflow-hidden pb-10 pt-20 md:pt-32">
       <div className="grid-b items-end gap-y-14">
         <div className="col-span-2 lg:col-span-3">
           <h2 id="closing-title" className="sr-only">{`${t.line1} ${t.line2}`}</h2>

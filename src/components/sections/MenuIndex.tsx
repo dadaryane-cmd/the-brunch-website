@@ -17,7 +17,7 @@ type Props = { title: string; cta: string; href: string; items: Item[] };
  */
 export function MenuIndex({ title, cta, href, items }: Props) {
   return (
-    <ToneSection id="menu" tone="morning" aria-labelledby="menu-title" className="px-gutter relative py-28 md:py-40">
+    <ToneSection id="menu" tone="morning" aria-labelledby="menu-title" className="px-gutter relative py-20 md:py-28">
       {/* Heading row: nothing in the category column, title in the dish column. */}
       <div className="grid-d">
         <div aria-hidden className="hidden md:block" />
@@ -33,7 +33,7 @@ export function MenuIndex({ title, cta, href, items }: Props) {
           <li key={i} className="border-t border-line">
             <Link
               href={href}
-              className="grid-d group/row items-center py-5 transition-opacity duration-500 md:py-7 [@media(hover:hover)]:group-hover/list:opacity-40 [@media(hover:hover)]:hover:!opacity-100 focus-visible:!opacity-100"
+              className="group/row grid grid-cols-[minmax(0,1fr)_7rem] items-center gap-x-[var(--col-gap)] py-5 transition-opacity md:grid-cols-[minmax(0,2fr)_minmax(0,5fr)_minmax(0,5fr)] duration-500 md:py-7 [@media(hover:hover)]:group-hover/list:opacity-40 [@media(hover:hover)]:hover:!opacity-100 focus-visible:!opacity-100"
             >
               <span className="hidden text-sm text-muted md:block">{item.category}</span>
               <span className="min-w-0">
@@ -41,14 +41,14 @@ export function MenuIndex({ title, cta, href, items }: Props) {
                 <span className="text-h3 relative inline-block">
                   {item.name}
                 </span>
-                <span className="mt-2 block text-[0.9375rem] text-muted">{item.description}</span>
+                <span className="mt-2 block text-[1.0625rem] text-muted md:text-lg">{item.description}</span>
               </span>
-              <span className="relative block aspect-[4/5] overflow-hidden md:aspect-[4/3]">
+              <span className="relative block aspect-[4/5] overflow-hidden md:aspect-[16/10]">
                 <Image
                   src={item.src}
                   alt=""
                   fill
-                  sizes="(min-width: 48rem) 22vw, 88px"
+                  sizes="(min-width: 48rem) 40vw, 112px"
                   className="object-cover transition-transform duration-700 ease-[var(--ease-brunch)] group-hover/row:scale-[1.06] group-focus-visible/row:scale-[1.06]"
                 />
               </span>

@@ -5,6 +5,7 @@ import { localizedPath, type Locale } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/seo";
 import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
+import { PhotoBand } from "@/components/sections/PhotoBand";
 import { Gallery } from "@/components/sections/Gallery";
 import { MenuIndex } from "@/components/sections/MenuIndex";
 import { Atmosphere } from "@/components/sections/Atmosphere";
@@ -48,7 +49,13 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd(locale)) }} />
       <Hero t={t.hero} photo={photos[scenes.hero.photo]} alt={pick(scenes.hero.alt, locale)} position={scenes.hero.position} menuHref={localizedPath(locale, "/menu")} locationsHref={localizedPath(locale, "/locations")} />
-      <Statement t={t.statement} />
+      <Statement
+        t={t.statement}
+        photo={{
+          src: photos.coffeeTable,
+          alt: pick({ en: "Cappuccino and pastries", hy: "Կապուչինո և խմորեղեն", ru: "Капучино и выпечка" }, locale),
+        }}
+      />
       <Gallery title={t.gallery.title} items={gallery.map((g) => ({ src: photos[g.photo], title: pick(g.title, locale) }))} />
       <MenuIndex
         title={t.menu.title}
@@ -60,6 +67,11 @@ export default async function HomePage() {
           description: pick(m.description, locale),
           src: photos[m.photo],
         }))}
+      />
+      <PhotoBand
+        src={photos.pastaPass}
+        alt={pick({ en: "Pasta at the kitchen pass", hy: "Մակարոնեղենը՝ խոհանոցից", ru: "Паста на раздаче" }, locale)}
+        position="50% 45%"
       />
       <Atmosphere
         title={t.atmosphere.title}

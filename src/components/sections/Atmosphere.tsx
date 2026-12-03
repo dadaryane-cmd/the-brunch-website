@@ -7,35 +7,32 @@ type Arch = { src: StaticImageData; alt: string; caption: string; position?: str
 type Props = { title: string; body: string; arches: Arch[] };
 
 /**
- * "Inside": a wall of equal arches, like the arched panels in the rooms.
- * Text on columns 1-2, aligned to the bottom of the arches on columns 3-5.
- * Phones: text first, then the three arches in one row.
+ * "Inside": title on columns 1-3, the sentence on columns 4-5, then a wall of
+ * three equal arches across the full width, like the arched panels in the rooms.
  */
 export function Atmosphere({ title, body, arches }: Props) {
   return (
-    <ToneSection tone="afternoon" aria-labelledby="atmosphere-title" className="px-gutter relative py-28 md:py-40">
-      <div className="grid-b gap-y-12 lg:items-end">
-        <div className="col-span-2 lg:pb-12">
-          <LineReveal as="h2" id="atmosphere-title" lines={[title]} className="text-h1" />
-          <Reveal delay={0.1}>
-            <p className="text-lead mt-6 max-w-[26ch] lg:mt-8">{body}</p>
-          </Reveal>
-        </div>
+    <ToneSection tone="afternoon" aria-labelledby="atmosphere-title" className="px-gutter relative py-20 md:py-28">
+      <div className="grid-b gap-y-6 lg:items-end">
+        <LineReveal as="h2" id="atmosphere-title" lines={[title]} className="text-h1 col-span-2 lg:col-span-3" />
+        <Reveal delay={0.1} className="col-span-2">
+          <p className="text-lead">{body}</p>
+        </Reveal>
+      </div>
 
-        <div className="col-span-2 grid grid-cols-3 gap-x-[var(--col-gap)] lg:col-span-3">
-          {arches.map((a, i) => (
-            <ArchPhoto
-              key={i}
-              src={a.src}
-              alt={a.alt}
-              caption={a.caption}
-              position={a.position}
-              aspect="aspect-[5/8]"
-              delay={i * 0.12}
-              sizes="(min-width: 64rem) 20vw, 30vw"
-            />
-          ))}
-        </div>
+      <div className="mt-12 grid grid-cols-3 gap-x-[var(--col-gap)] md:mt-16">
+        {arches.map((a, i) => (
+          <ArchPhoto
+            key={i}
+            src={a.src}
+            alt={a.alt}
+            caption={a.caption}
+            position={a.position}
+            aspect="aspect-[3/5] md:aspect-[5/8]"
+            delay={i * 0.12}
+            sizes="33vw"
+          />
+        ))}
       </div>
     </ToneSection>
   );

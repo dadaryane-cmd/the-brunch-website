@@ -269,4 +269,4 @@ export const menuPreview: { category: Localized; name: Localized; description: L
 ];
 
 /** Curated Instagram row (small tiles, so lower-resolution photos are fine here). */
-export const instagramTiles: PhotoKey[] = ["dessertSofa", "pizzaPepperoni", "prosciutto", "coffeeCocktail"];
+export const instagramTiles: PhotoKey[] = ["dessertSofa", "pizzaPepperoni", "prosciutto", "coffeeCocktail", "brunchPlateWine", "pizzaMargherita"];

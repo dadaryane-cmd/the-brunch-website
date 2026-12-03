@@ -34,15 +34,40 @@
 }
 
 /* ───────────────────────── Daylight tones ─────────────────────────
-   Changing tone is a cross-fade run by <ToneController>: <html data-bg-tone>
-   switches first and the page background fades between fixed layers (opacity,
-   composited: nothing is repainted); <html data-tone> (text, lines, accents)
-   switches once, at the point of the fade where both text colours read best.
-   The header's background fades over the rest of the fade. Durations are set
-   per change on <html> as --tone-duration / --tone-header-duration. */
+   The page background follows the scroll: <ToneController> sets the opacity of
+   fixed layers (one per tone, composited: nothing is repainted) so two tones
+   mix in proportion to how far the next section has come up the screen.
+   <html data-tone> (text, lines, accents) switches once per boundary, at the
+   point where both text colours read best, and the colours fade over
+   --tone-text-duration (registered below so they can transition). */
 :root {
-  --tone-duration: 900ms;
-  --tone-ease: cubic-bezier(0.45, 0, 0.25, 1);
+  /* Smooths the steps of a mouse wheel; the colour still follows the scroll. */
+  --tone-duration: 140ms;
+  /* Text colours swap at once on touch devices (a fade there costs dropped
+     frames on mid-range phones) and fade on desktops. */
+  --tone-text-duration: 0ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --tone-text-duration: 320ms;
+  }
+}
+@property --fg { syntax: "<color>"; inherits: true; initial-value: #101a17; }
+@property --muted { syntax: "<color>"; inherits: true; initial-value: #5b5f59; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #c8714f; }
+@property --accent-strong { syntax: "<color>"; inherits: true; initial-value: #9c4a2c; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+:root {
+  transition:
+    --fg var(--tone-text-duration) ease-out,
+    --muted var(--tone-text-duration) ease-out,
+    --accent var(--tone-text-duration) ease-out,
+    --accent-strong var(--tone-text-duration) ease-out,
+    --line var(--tone-text-duration) ease-out;
+}
+/* Page load and navigation start in the right colours, with no fade. */
+:root[data-tone-instant] {
+  transition: none;
 }
 
 /* The page background: one fixed layer per tone, cross-faded with opacity
@@ -55,7 +80,7 @@
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
-  transition: opacity var(--tone-duration) var(--tone-ease);
+  transition: opacity var(--tone-duration) linear;
 }
 /* The same layers inside a box (the header): fill it instead of the screen. */
 .tone-inset {
@@ -202,7 +227,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --tone-duration: 200ms;
+    --tone-text-duration: 0ms;
   }
   *,
   *::before,

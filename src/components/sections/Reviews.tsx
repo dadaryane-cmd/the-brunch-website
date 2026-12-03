@@ -1,4 +1,5 @@
 import { ToneSection } from "@/components/motion/ToneSection";
+import { Button } from "@/components/ui/Button";
 import { LineReveal, Reveal } from "@/components/motion/Reveal";
 import { featuredReview, googleReviewsUrl, reviews, type Review } from "@/content/reviews";
 import type { Locale } from "@/i18n/config";
@@ -45,9 +46,9 @@ export function Reviews({ t, locale }: Props) {
           <LineReveal as="h2" id="reviews-title" lines={[t.title]} className="text-h2" />
           <Reveal delay={0.1}>
             <p className="text-lead mt-4">{t.lead}</p>
-            <a href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center underline decoration-1 underline-offset-[6px] hover:decoration-2">
+            <Button href={googleReviewsUrl} target="_blank" rel="noopener noreferrer" variant="secondary" on="tone" className="mt-8">
               {t.more}
-            </a>
+            </Button>
           </Reveal>
         </div>
         <Reveal className="col-span-2 lg:col-span-3">

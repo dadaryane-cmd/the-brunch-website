@@ -24,6 +24,7 @@
 
 /* Tone tokens, exposed to Tailwind as bg-bg / text-fg / text-muted / text-accent / border-line */
 @theme inline {
+  --color-on-fg: var(--on-fg, var(--bg));
   --color-bg: var(--bg);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
@@ -90,6 +91,8 @@
   --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
 }
 [data-tone="afternoon"] {
+  /* Text on solid tone-coloured buttons: light on clay reads better than clay on ink. */
+  --on-fg: var(--color-plaster);
   --bg-static: var(--color-clay);
   --bg: var(--color-clay);
   --fg: var(--color-ink);

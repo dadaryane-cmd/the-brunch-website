@@ -4,6 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Reveal } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/Button";
 
 type Item = { category: string; name: string; description: string; src: StaticImageData };
 type Props = { title: string; cta: string; href: string; items: Item[] };
@@ -59,9 +60,9 @@ export function MenuIndex({ title, cta, href, items }: Props) {
 
       <div className="grid-d mt-10">
         <div aria-hidden className="hidden md:block" />
-        <Link href={href} className="inline-flex min-h-11 w-fit items-center underline decoration-1 underline-offset-[6px] hover:decoration-2">
+        <Button href={href} variant="primary" on="tone" className="w-fit">
           {cta}
-        </Link>
+        </Button>
       </div>
     </ToneSection>
   );

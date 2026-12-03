@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Reveal, LineReveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -16,12 +15,9 @@ export function Locations({ t, locale }: { t: Dictionary["locations"]; locale: L
     <ToneSection id="locations" tone="evening" aria-labelledby="locations-title" className="px-gutter relative py-20 md:py-28">
       <div className="grid-b gap-y-6 lg:items-end">
         <LineReveal as="h2" id="locations-title" lines={[t.title]} className="text-h2 col-span-2 lg:col-span-3" />
-        <Link
-          href={localizedPath(locale, "/locations")}
-          className="col-span-2 inline-flex min-h-11 w-fit items-center underline decoration-1 underline-offset-[6px] hover:decoration-2 lg:justify-self-end"
-        >
+        <Button href={localizedPath(locale, "/locations")} variant="secondary" on="tone" className="col-span-2 w-fit lg:justify-self-end">
           {t.all}
-        </Link>
+        </Button>
       </div>
 
       <ol className="mt-12 grid gap-x-[var(--col-gap)] md:mt-16 lg:grid-cols-3">
@@ -49,7 +45,7 @@ export function Locations({ t, locale }: { t: Dictionary["locations"]; locale: L
                 )}
               </div>
               <div className="mt-auto pt-2">
-                <Button href={directionsUrl(b)} target="_blank" rel="noopener noreferrer" variant="secondary" on="tone">
+                <Button href={directionsUrl(b)} target="_blank" rel="noopener noreferrer" variant="secondary" on="tone" size="sm">
                   {t.directions}
                 </Button>
               </div>

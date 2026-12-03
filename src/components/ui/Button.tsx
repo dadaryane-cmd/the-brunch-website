@@ -12,18 +12,25 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   on?: "light" | "dark" | "tone";
   /** Stretch to the container's width below the sm breakpoint (stacked button pairs). */
   fullOnMobile?: boolean;
+  /** md: the main action of a section. sm: repeated small actions (one per branch). */
+  size?: "md" | "sm";
 };
+
+const SIZES = {
+  md: "min-h-12 px-6 text-base md:min-h-14 md:px-8 md:text-[1.0625rem]",
+  sm: "min-h-11 px-5 text-[0.9375rem]",
+} as const;
 
 const STYLES = {
   primary: {
     light: "border-plaster bg-plaster text-ink hover:border-white hover:bg-white active:bg-plaster/90",
     dark: "border-ink bg-ink text-plaster hover:border-green hover:bg-green active:bg-green-night",
-    tone: "border-fg bg-fg text-bg hover:opacity-85 active:opacity-75",
+    tone: "border-fg bg-fg text-on-fg hover:opacity-85 active:opacity-75",
   },
   secondary: {
-    light: "border-plaster/70 bg-transparent text-plaster hover:border-plaster hover:bg-plaster/10 active:bg-plaster/20",
-    dark: "border-ink/60 bg-transparent text-ink hover:border-ink hover:bg-ink/5 active:bg-ink/10",
-    tone: "border-fg/60 bg-transparent text-fg hover:border-fg hover:bg-fg/10 active:bg-fg/15",
+    light: "border-plaster bg-plaster/5 text-plaster hover:bg-plaster/15 active:bg-plaster/25",
+    dark: "border-ink bg-transparent text-ink hover:bg-ink/8 active:bg-ink/15",
+    tone: "border-fg bg-transparent text-fg hover:bg-fg/10 active:bg-fg/15",
   },
 } as const;
 
@@ -36,16 +43,19 @@ const FOCUS = {
 /**
  * The site's button (rendered as a link: every action navigates). Internal
  * paths ("/en/menu/") go through next/link, which adds the site's basePath.
- * 48px tall (touch target), one type size and padding for both variants,
- * square corners like the rest of the site, hover / pressed / focus states.
+ * Sizes: md is 48px tall on phones and 56px from 48rem with 16-17px semibold
+ * text; sm is 44px (the minimum touch target) for repeated per-item actions.
+ * Both variants share size and a full-strength 1.5px border, so a pair lines
+ * up and the outline is as visible as the fill. Square corners, hover /
+ * pressed / focus states.
  */
-export function Button({ variant = "primary", on = "dark", fullOnMobile = false, className = "", children, href = "#", ...rest }: Props) {
+export function Button({ variant = "primary", on = "dark", fullOnMobile = false, size = "md", className = "", children, href = "#", ...rest }: Props) {
   const Tag = href.startsWith("/") ? Link : "a";
   return (
     <Tag
       {...rest}
       href={href}
-      className={`inline-flex min-h-12 select-none items-center justify-center border px-6 text-center text-[0.9375rem] font-medium leading-tight transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 ${FOCUS[on]} ${STYLES[variant][on]} ${fullOnMobile ? "w-full sm:w-auto" : ""} ${className}`}
+      className={`inline-flex select-none items-center justify-center border-[1.5px] text-center font-semibold leading-tight tracking-[-0.005em] transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 ${SIZES[size]} ${FOCUS[on]} ${STYLES[variant][on]} ${fullOnMobile ? "w-full sm:w-auto" : ""} ${className}`}
     >
       {children}
     </Tag>

@@ -11,7 +11,7 @@ import type { Dictionary } from "@/content/dictionaries/en";
  */
 export function InstagramStrip({ t }: { t: Dictionary["instagram"] }) {
   return (
-    <ToneSection tone="evening" aria-labelledby="instagram-title" className="px-gutter relative pb-20 md:pb-28">
+    <ToneSection tone="night" aria-labelledby="instagram-title" className="px-gutter relative py-20 md:py-28">
       <div className="grid-b gap-y-6 lg:items-end">
         <div className="col-span-2 lg:col-span-3">
           <h2 id="instagram-title" className="text-h2 break-all">

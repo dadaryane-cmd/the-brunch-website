@@ -12,7 +12,7 @@ type Props = { title: string; body: string; arches: Arch[] };
  */
 export function Atmosphere({ title, body, arches }: Props) {
   return (
-    <ToneSection tone="afternoon" aria-labelledby="atmosphere-title" className="px-gutter relative py-20 md:py-28">
+    <ToneSection tone="evening" aria-labelledby="atmosphere-title" className="px-gutter relative py-20 md:py-28">
       <div className="grid-b gap-y-6 lg:items-end">
         <LineReveal as="h2" id="atmosphere-title" lines={[title]} className="text-h1 col-span-2 lg:col-span-3" />
         <Reveal delay={0.1} className="col-span-2">

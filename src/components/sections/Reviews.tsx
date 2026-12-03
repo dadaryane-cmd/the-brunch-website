@@ -39,7 +39,7 @@ export function Reviews({ t, locale }: Props) {
   const rest = reviews.filter((r) => r.id !== featured.id);
 
   return (
-    <ToneSection tone="afternoon" aria-labelledby="reviews-title" className="px-gutter relative pb-20 md:pb-28">
+    <ToneSection tone="evening" aria-labelledby="reviews-title" className="px-gutter relative pb-20 md:pb-28">
       <div className="grid-b gap-y-10 border-t border-line pt-14 md:pt-20">
         <div className="col-span-2">
           <LineReveal as="h2" id="reviews-title" lines={[t.title]} className="text-h2" />
@@ -60,9 +60,14 @@ export function Reviews({ t, locale }: Props) {
         </Reveal>
       </div>
 
-      <ul className="mt-14 grid gap-x-[var(--col-gap)] md:mt-20 md:grid-cols-2 lg:grid-cols-4">
+      {/* Phones: a sideways swipe row. Wider screens: a grid. */}
+      <ul
+        tabIndex={0}
+        aria-label={t.title}
+        className="-mx-[var(--gutter)] mt-14 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-x-[var(--col-gap)] overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] md:mx-0 md:mt-20 md:grid md:snap-none md:grid-cols-2 md:overflow-visible md:px-0 lg:grid-cols-4"
+      >
         {rest.map((r, i) => (
-          <li key={r.id} className="border-t border-line pb-10 pt-6">
+          <li key={r.id} className="w-[82%] shrink-0 snap-start border-t border-line pb-10 pt-6 md:w-auto">
             <Reveal y={20} delay={(i % 4) * 0.06}>
               <figure>
                 <blockquote className="text-[1.0625rem] leading-relaxed">

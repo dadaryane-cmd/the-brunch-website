@@ -6,6 +6,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
 import { PhotoBand } from "@/components/sections/PhotoBand";
+import { Reviews } from "@/components/sections/Reviews";
 import { Gallery } from "@/components/sections/Gallery";
 import { MenuIndex } from "@/components/sections/MenuIndex";
 import { Atmosphere } from "@/components/sections/Atmosphere";
@@ -83,6 +84,7 @@ export default async function HomePage() {
           position: a.position,
         }))}
       />
+      <Reviews t={t.reviews} locale={locale} />
       <Locations t={t.locations} locale={locale} />
       <InstagramStrip t={t.instagram} />
       <Closing

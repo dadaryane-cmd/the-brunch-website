@@ -41,6 +41,14 @@ export const ru: Dictionary = {
     body:
       "Большие окна, тёплый свет, дерево и растения. Каждое из трёх мест обставлено по-своему.",
   },
+  reviews: {
+    title: "Гости в Google",
+    lead: "Отзывы из Google Maps.",
+    more: "Все отзывы в Google Maps",
+    source: "Отзыв в Google",
+    stars: "{n} из 5 звёзд",
+    translatedFrom: { en: "Перевод с английского", hy: "Перевод с армянского", ru: "Перевод с русского" },
+  },
   locations: {
     title: "Три места в Ереване",
     openDaily: "Ежедневно",

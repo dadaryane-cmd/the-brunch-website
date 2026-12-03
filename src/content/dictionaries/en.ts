@@ -45,6 +45,14 @@ export const en = {
     body:
       "Big windows, warm light, wood and plants. Each of the three places is furnished differently.",
   },
+  reviews: {
+    title: "Guests on Google",
+    lead: "Reviews left on Google Maps.",
+    more: "See all reviews on Google Maps",
+    source: "Google review",
+    stars: "{n} out of 5 stars",
+    translatedFrom: { en: "Translated from English", hy: "Translated from Armenian", ru: "Translated from Russian" },
+  },
   locations: {
     title: "Three places in Yerevan",
     openDaily: "Open daily",

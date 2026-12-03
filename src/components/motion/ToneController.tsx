@@ -8,17 +8,22 @@ import type { Tone } from "./ToneSection";
  * Decides the page's daylight tone from the scroll position and runs the
  * colour change (see "Daylight tones" in globals.css).
  *
- * - Switches early: when the next section's top edge reaches 2/3 down the
- *   screen, before its content is being read.
- * - Dead zone: switching back needs that edge pushed down past 81% of the
- *   screen, so small scrolls near a boundary don't flip the colour.
+ * - Switches early in both directions: scrolling down, when the next section's
+ *   top edge reaches 2/3 down the screen; scrolling up, when the previous
+ *   section fills the top third. The colour is in place before you read.
+ * - No flicker: reversing direction needs 15% of a screen of travel since the
+ *   last switch, so small scrolls near a boundary don't flip the colour.
+ * - Fast scrolls get a shorter fade, so the colour keeps up.
  * - Per change: the background cross-fades over `ms`; text, lines and accents
  *   swap once at `swap` (share of the fade), the point where text in both
  *   tones reads best on the blended background. Clay <-> green is kept fast
  *   because no swap point keeps it fully readable midway.
  */
-const FORWARD_LINE = 0.66;
-const BACK_LINE = 0.81;
+const DOWN_LINE = 0.66;
+const UP_LINE = 0.34;
+const REVERSE_DISTANCE = 0.15;
+/** px per ms above which a scroll counts as fast (fade halved). */
+const FAST_SCROLL = 2.5;
 
 type Step = { ms: number; swap: number };
 const STEPS: Record<string, Step> = {
@@ -42,6 +47,10 @@ export function ToneController() {
     let current = -1;
     let swapTimer: number | undefined;
     let frame = 0;
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let switchY = window.scrollY;
+    let switchDir: 1 | -1 = 1;
 
     const lastAbove = (line: number) => {
       let idx = 0;
@@ -49,7 +58,7 @@ export function ToneController() {
       return idx;
     };
 
-    const apply = (tone: Tone, animate: boolean) => {
+    const apply = (tone: Tone, animate: boolean, fast = false) => {
       const from = root.dataset.bgTone as Tone | undefined;
       if (from === tone) {
         if (root.dataset.tone !== tone) root.dataset.tone = tone;
@@ -58,7 +67,7 @@ export function ToneController() {
       window.clearTimeout(swapTimer);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const step = reduce ? { ms: 200, swap: 0.5 } : (STEPS[`${from}>${tone}`] ?? DEFAULT_STEP);
-      const ms = animate ? step.ms : 0;
+      const ms = animate ? (fast ? Math.round(step.ms / 2) : step.ms) : 0;
       const swapAt = Math.round(ms * step.swap);
       root.style.setProperty("--tone-duration", `${ms}ms`);
       root.style.setProperty("--tone-header-duration", `${ms - swapAt}ms`);
@@ -70,20 +79,27 @@ export function ToneController() {
     const update = () => {
       frame = 0;
       const vh = window.innerHeight;
-      const ahead = lastAbove(vh * FORWARD_LINE);
+      const y = window.scrollY;
+      const now = performance.now();
+      const speed = Math.abs(y - lastY) / Math.max(1, now - lastT);
+      const dir: 1 | -1 = y > lastY ? 1 : y < lastY ? -1 : switchDir;
+      lastY = y;
+      lastT = now;
+
       let next = current;
-      if (current < 0) next = ahead;
-      else if (ahead > current) next = ahead;
-      else if (ahead < current) {
-        const back = lastAbove(vh * BACK_LINE);
-        if (back < current) next = back;
-      }
-      if (next !== current) {
-        const first = current < 0;
-        current = next;
-        // The first decision (page load, back/forward) sets the tone without a fade.
-        apply(tones[current], !first);
-      }
+      if (current < 0) next = lastAbove(vh * DOWN_LINE);
+      else if (dir === 1) next = Math.max(current, lastAbove(vh * DOWN_LINE));
+      else next = Math.min(current, lastAbove(vh * UP_LINE));
+      if (next === current) return;
+
+      const first = current < 0;
+      // Reversing right after a switch needs some travel (no flicker at a boundary).
+      if (!first && dir !== switchDir && Math.abs(y - switchY) < vh * REVERSE_DISTANCE) return;
+      current = next;
+      switchY = y;
+      switchDir = dir;
+      // The first decision (page load, back/forward) sets the tone without a fade.
+      apply(tones[current], !first, speed > FAST_SCROLL);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

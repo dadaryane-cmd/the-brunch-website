@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDictionary } from "@/content";
-import { branches, photos, social } from "@/content/site";
+import { branches, delivery, photos, social } from "@/content/site";
 import { pick } from "@/content/types";
 import { alternatesFor, socialFor } from "@/lib/seo";
 import { localizedPath } from "@/i18n/config";
@@ -62,6 +62,7 @@ export default async function ContactPage() {
             {[
               { label: "Instagram", handle: social.instagram.handle, url: social.instagram.url },
               { label: "Facebook", handle: social.facebook.handle, url: social.facebook.url },
+              { label: t.pages.locations.delivery, handle: delivery.glovo.name, url: delivery.glovo.url },
             ].map((s) => (
               <li key={s.label} className="border-t border-line">
                 <Reveal y={16} className="grid gap-x-[var(--col-gap)] gap-y-2 py-6 md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:items-baseline md:py-8">

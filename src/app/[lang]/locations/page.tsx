@@ -69,7 +69,7 @@ export default async function LocationsPage() {
                     </dd>
                     <dt className="text-sm text-muted sm:pt-1">{p.hours}</dt>
                     <dd>
-                      {b.hours ? (
+                      {b.hours && b.hoursVerified ? (
                         <>
                           {t.locations.openDaily}{" "}
                           <span className="tabular-nums">
@@ -77,9 +77,7 @@ export default async function LocationsPage() {
                           </span>
                         </>
                       ) : (
-                        <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-[6px] hover:decoration-2">
-                          {t.locations.hoursOnInstagram}
-                        </a>
+                        <span className="text-muted">{t.locations.hoursTbc}</span>
                       )}
                     </dd>
                   </dl>

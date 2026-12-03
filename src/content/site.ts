@@ -17,7 +17,8 @@ import windowLamps from "@/assets/photos/window-lamps.jpg";
 import windowPendant from "@/assets/photos/window-pendant.jpg";
 
 /*
- * The restaurant's own photographs (supplied as a zip). Large files were
+ * Photographs of The Brunch, used for this proposal until the restaurant
+ * confirms which photos it wants on the site. Large files were
  * downscaled to 3200px and stripped of metadata. Smaller ones (1440px and
  * below, plus the heavily compressed coffee-cocktail) belong in small slots only.
  */
@@ -105,16 +106,22 @@ export const social = {
   facebook: { handle: "thebrunchyvn", url: "https://www.facebook.com/thebrunchyvn/" },
 } as const;
 
+/** Delivery apps the restaurant is listed on. Which branches deliver is not yet confirmed. */
+export const delivery = {
+  glovo: { name: "Glovo", url: "https://glovoapp.com/en/am/yerevan/stores/the-brunch" },
+} as const;
+
 export type Branch = {
   id: string;
   name: Localized;
   address: Localized;
   phone: { display: string; tel: string };
-  /** Daily hours as "HH:MM". `null` when not yet confirmed; then the UI links to Instagram. */
+  /** Daily hours as "HH:MM", or `null` when unknown. Shown only when `hoursVerified`. */
   hours: { opens: string; closes: string } | null;
   /**
-   * Addresses and phone numbers are confirmed by the restaurant's own banner image.
-   * Hours come from the public Facebook listing and are NOT yet confirmed.
+   * Addresses and phone numbers match the restaurant's own posts. Hours come
+   * from public listings, which disagree, so the site shows them only once
+   * this is true (until then: "Opening hours to be confirmed").
    */
   hoursVerified: boolean;
   mapsQuery: string;
@@ -136,7 +143,7 @@ export const branches: Branch[] = [
   },
   {
     id: "rio-mall",
-    name: { en: "Rio Mall", hy: "Ռիո Մոլ", ru: "Рио Молл" },
+    name: { en: "Rio Mall", hy: "Ռիո Մոլ", ru: "Rio Mall" },
     address: {
       en: "Rio Mall, 8 Vahram Papazyan St, Yerevan",
       hy: "Ռիո Մոլ, Վահրամ Փափազյանի 8, Երևան",
@@ -149,11 +156,11 @@ export const branches: Branch[] = [
   },
   {
     id: "dalma-garden-mall",
-    name: { en: "Dalma Garden Mall", hy: "Դալմա Գարդեն Մոլ", ru: "Далма Гарден Молл" },
+    name: { en: "Dalma Garden Mall", hy: "Դալմա Գարդեն Մոլ", ru: "Dalma Garden Mall" },
     address: {
-      en: "Dalma Garden Mall, Yerevan",
-      hy: "Դալմա Գարդեն Մոլ, Երևան",
-      ru: "ТЦ Dalma Garden Mall, Ереван",
+      en: "Dalma Garden Mall, 3 Tsitsernakaberd Hwy, Yerevan",
+      hy: "Դալմա Գարդեն Մոլ, Ծիծեռնակաբերդի խճուղի 3, Երևան",
+      ru: "ТЦ Dalma Garden Mall, Цицернакабердское шоссе 3, Ереван",
     },
     phone: { display: "044 012131", tel: "+37444012131" },
     hours: { opens: "10:00", closes: "22:00" },
@@ -231,39 +238,38 @@ export const gallery: { photo: PhotoKey; title: Localized }[] = [
 ];
 
 /**
- * PLACEHOLDER MENU PREVIEW: limited to dishes and drinks visible in the restaurant's
- * photos, named by what can be seen. The real menu (names, descriptions, prices in AMD)
- * arrives in Phase 3.
+ * The homepage's short menu list, taken from the sample menu (see menu.ts).
+ * Replace with signature dishes once the real menu arrives.
  */
 export const menuPreview: { category: Localized; name: Localized; description: Localized; photo: PhotoKey }[] = [
   {
-    category: { en: "Kitchen", hy: "Խոհանոց", ru: "Кухня" },
+    category: { en: "Breakfast and brunch", hy: "Նախաճաշ և բրանչ", ru: "Завтраки и бранчи" },
     name: { en: "French toast", hy: "Ֆրանսիական տոստ", ru: "Французский тост" },
-    description: { en: "berries and cream", hy: "հատապտուղներ և սերուցք", ru: "ягоды и сливки" },
+    description: { en: "With berries and cream", hy: "Հատապտուղներով և սերուցքով", ru: "С ягодами и сливками" },
     photo: "frenchToastApron",
   },
   {
     category: { en: "Kitchen", hy: "Խոհանոց", ru: "Кухня" },
     name: { en: "Pasta", hy: "Մակարոնեղեն", ru: "Паста" },
-    description: { en: "with parmesan", hy: "պարմեզանով", ru: "с пармезаном" },
+    description: { en: "With parmesan", hy: "Պարմեզանով", ru: "С пармезаном" },
     photo: "pastaRedWine",
   },
   {
     category: { en: "Pizza", hy: "Պիցցա", ru: "Пицца" },
     name: { en: "Margherita", hy: "Մարգարիտա", ru: "Маргарита" },
-    description: { en: "tomato, mozzarella, basil", hy: "լոլիկ, մոցարելլա, ռեհան", ru: "томат, моцарелла, базилик" },
+    description: { en: "Tomato, mozzarella and basil", hy: "Լոլիկ, մոցարելլա և ռեհան", ru: "Томат, моцарелла и базилик" },
     photo: "pizzaMargherita",
   },
   {
     category: { en: "Coffee", hy: "Սուրճ", ru: "Кофе" },
     name: { en: "Cappuccino", hy: "Կապուչինո", ru: "Капучино" },
-    description: { en: "espresso and steamed milk", hy: "էսպրեսո և տաքացրած կաթ", ru: "эспрессо и вспененное молоко" },
+    description: { en: "Espresso and steamed milk", hy: "Էսպրեսո և տաքացրած կաթ", ru: "Эспрессо и вспененное молоко" },
     photo: "coffeeTable",
   },
   {
     category: { en: "Bar", hy: "Բար", ru: "Бар" },
     name: { en: "Coffee cocktail", hy: "Սուրճով կոկտեյլ", ru: "Кофейный коктейль" },
-    description: { en: "with espresso foam", hy: "էսպրեսոյի փրփուրով", ru: "с пенкой эспрессо" },
+    description: { en: "With espresso foam", hy: "Էսպրեսոյի փրփուրով", ru: "С пенкой эспрессо" },
     photo: "coffeeCocktail",
   },
 ];

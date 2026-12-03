@@ -1,7 +1,7 @@
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Reveal, LineReveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { branches, directionsUrl, social } from "@/content/site";
+import { branches, directionsUrl } from "@/content/site";
 import { pick } from "@/content/types";
 import { localizedPath, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/content/dictionaries/en";
@@ -32,16 +32,12 @@ export function Locations({ t, locale }: { t: Dictionary["locations"]; locale: L
                     {b.phone.display}
                   </a>
                 </p>
-                {b.hours ? (
+                {b.hours && b.hoursVerified ? (
                   <p>
                     {t.openDaily} <span className="tabular-nums">{b.hours.opens}–{b.hours.closes}</span>
                   </p>
                 ) : (
-                  <p>
-                    <a href={social.instagram.url} target="_blank" rel="noopener noreferrer" className="underline decoration-1 underline-offset-[6px] hover:decoration-2">
-                      {t.hoursOnInstagram}
-                    </a>
-                  </p>
+                  <p className="text-muted">{t.hoursTbc}</p>
                 )}
               </div>
               <div className="mt-auto pt-2">

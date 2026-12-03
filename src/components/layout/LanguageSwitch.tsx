@@ -6,7 +6,11 @@ import { localeLabels, locales, localizedPath, stripLocale, type Locale } from "
 
 type Props = { locale: Locale; label: string; className?: string; size?: "sm" | "lg" };
 
-/** EN · ՀԱՅ · РУ — keeps the visitor on the same page. */
+/**
+ * EN / ՀԱՅ / РУ, keeping the visitor on the same page. Inactive languages use
+ * the tone's muted colour (4.5:1 or more), not transparency, so they stay readable.
+ * The accessible name starts with the visible code, then the full name.
+ */
 export function LanguageSwitch({ locale, label, className = "", size = "sm" }: Props) {
   const pathname = usePathname() ?? "/";
   const route = stripLocale(pathname);
@@ -23,9 +27,9 @@ export function LanguageSwitch({ locale, label, className = "", size = "sm" }: P
                 hrefLang={localeLabels[l].htmlLang}
                 lang={localeLabels[l].htmlLang}
                 aria-current={active ? "true" : undefined}
-                aria-label={localeLabels[l].name}
-                className={`relative inline-flex min-h-11 items-center font-medium transition-opacity duration-300 ${
-                  active ? "opacity-100" : "opacity-45 hover:opacity-100"
+                aria-label={`${localeLabels[l].short} ${localeLabels[l].name}`}
+                className={`relative inline-flex min-h-11 items-center font-medium transition-colors duration-300 ${
+                  active ? "text-fg" : "text-muted hover:text-fg"
                 }`}
               >
                 {localeLabels[l].short}

@@ -4,9 +4,10 @@ import type { PhotoKey } from "./site";
 /**
  * THE MENU. Everything on the Menu page comes from this file.
  *
- * PREVIEW CONTENT: until the restaurant's real menu arrives, this lists only
- * dishes and drinks visible in the restaurant's own photos, named by what can
- * be seen. No prices or dietary tags are filled in, so none are shown.
+ * SAMPLE CONTENT: until the restaurant's real menu arrives, this lists only
+ * dishes and drinks visible in the photos, named by what can be seen. No
+ * prices or dietary tags are filled in, so none are shown, and the page says
+ * it is a sample. Search engines get no Menu data while `menuIsPreview` is true.
  *
  * To add the real menu: one category per section of the printed menu, one item
  * per dish. `price` is in Armenian dram (a number, e.g. 3200); leave it out to
@@ -41,84 +42,67 @@ export const menu: MenuCategory[] = [
       {
         id: "french-toast",
         name: { en: "French toast", hy: "Ֆրանսիական տոստ", ru: "Французский тост" },
-        description: { en: "berries and cream", hy: "հատապտուղներ և սերուցք", ru: "ягоды и сливки" },
+        description: { en: "With berries and cream", hy: "Հատապտուղներով և սերուցքով", ru: "С ягодами и сливками" },
         photo: "frenchToastApron",
       },
       {
         id: "brunch-plate",
         name: { en: "Brunch plate", hy: "Բրանչի ափսե", ru: "Бранч-тарелка" },
-        description: { en: "eggs, toast and salad", hy: "ձու, տոստ և աղցան", ru: "яйца, тост и салат" },
+        description: { en: "Eggs, toast and salad", hy: "Ձու, տոստ և աղցան", ru: "Яйца, тост и салат" },
         photo: "brunchPlateWine",
       },
     ],
   },
   {
-    id: "to-share",
-    name: { en: "To share", hy: "Կիսվելու համար", ru: "На компанию" },
+    id: "kitchen",
+    name: { en: "Pasta, pizza and plates to share", hy: "Մակարոնեղեն, պիցցա և ուտեստներ կիսվելու համար", ru: "Паста, пицца и закуски на компанию" },
     items: [
       {
         id: "prosciutto",
         name: { en: "Prosciutto", hy: "Պրոշուտո", ru: "Прошутто" },
-        description: { en: "parmesan and rocket", hy: "պարմեզան և ռուկոլա", ru: "пармезан и руккола" },
+        description: { en: "With parmesan and rocket", hy: "Պարմեզանով և ռուկոլայով", ru: "С пармезаном и рукколой" },
         photo: "prosciutto",
       },
-    ],
-  },
-  {
-    id: "pasta-pizza",
-    name: { en: "Pasta and pizza", hy: "Մակարոնեղեն և պիցցա", ru: "Паста и пицца" },
-    items: [
       {
         id: "pasta-parmesan",
-        name: { en: "Pasta with parmesan", hy: "Մակարոնեղեն պարմեզանով", ru: "Паста с пармезаном" },
+        name: { en: "Pasta", hy: "Մակարոնեղեն", ru: "Паста" },
+        description: { en: "With parmesan", hy: "Պարմեզանով", ru: "С пармезаном" },
         photo: "pastaRedWine",
       },
       {
         id: "margherita",
         name: { en: "Margherita", hy: "Մարգարիտա", ru: "Маргарита" },
-        description: { en: "tomato, mozzarella, basil", hy: "լոլիկ, մոցարելլա, ռեհան", ru: "томат, моцарелла, базилик" },
+        description: { en: "Tomato, mozzarella and basil", hy: "Լոլիկ, մոցարելլա և ռեհան", ru: "Томат, моцарелла и базилик" },
         photo: "pizzaMargherita",
       },
       {
         id: "pepperoni",
         name: { en: "Pepperoni", hy: "Պեպերոնի", ru: "Пепперони" },
-        description: { en: "jalapeño and basil", hy: "խալապենյո և ռեհան", ru: "халапеньо и базилик" },
+        description: { en: "With jalapeño and basil", hy: "Խալապենյոյով և ռեհանով", ru: "С халапеньо и базиликом" },
         photo: "pizzaPepperoni",
       },
     ],
   },
   {
-    id: "desserts",
-    name: { en: "Desserts", hy: "Աղանդեր", ru: "Десерты" },
+    id: "dessert-drinks",
+    name: { en: "Desserts and drinks", hy: "Աղանդեր և խմիչքներ", ru: "Десерты и напитки" },
     items: [
       {
         id: "berry-dessert",
-        name: { en: "Dessert with berries", hy: "Աղանդեր հատապտուղներով", ru: "Десерт с ягодами" },
-        description: { en: "and cream", hy: "և սերուցքով", ru: "и сливками" },
+        name: { en: "Berry dessert", hy: "Աղանդեր հատապտուղներով", ru: "Ягодный десерт" },
+        description: { en: "With cream", hy: "Սերուցքով", ru: "Со сливками" },
         photo: "dessertSofa",
       },
-    ],
-  },
-  {
-    id: "coffee",
-    name: { en: "Coffee", hy: "Սուրճ", ru: "Кофе" },
-    items: [
       {
         id: "cappuccino",
         name: { en: "Cappuccino", hy: "Կապուչինո", ru: "Капучино" },
-        description: { en: "espresso and steamed milk", hy: "էսպրեսո և տաքացրած կաթ", ru: "эспрессо и вспененное молоко" },
+        description: { en: "Espresso and steamed milk", hy: "Էսպրեսո և տաքացրած կաթ", ru: "Эспрессо и вспененное молоко" },
         photo: "coffeeTable",
       },
-    ],
-  },
-  {
-    id: "bar",
-    name: { en: "Bar", hy: "Բար", ru: "Бар" },
-    items: [
       {
         id: "coffee-cocktail",
         name: { en: "Coffee cocktail", hy: "Սուրճով կոկտեյլ", ru: "Кофейный коктейль" },
-        description: { en: "with espresso foam", hy: "էսպրեսոյի փրփուրով", ru: "с пенкой эспрессо" },
+        description: { en: "With espresso foam", hy: "Էսպրեսոյի փրփուրով", ru: "С пенкой эспрессо" },
         photo: "coffeeCocktail",
       },
     ],

@@ -95,7 +95,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
             <Logo className="h-11 md:h-12" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden lg:block">
+          <nav aria-label={t.primary} className="hidden lg:block">
             <ul className="flex items-center gap-9 text-[0.9375rem] font-medium">
               {links.map((link) => {
                 const active = route === link.href;
@@ -169,7 +169,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
               </button>
             </div>
 
-            <nav aria-label="Primary" className="px-gutter flex flex-1 flex-col justify-center">
+            <nav aria-label={t.primary} className="px-gutter flex flex-1 flex-col justify-center">
               <ul className="space-y-1">
                 {[{ href: "/", label: t.home }, ...links].map((link, i) => (
                   <motion.li

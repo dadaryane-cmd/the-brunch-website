@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getDictionary } from "@/content";
 import { menu, menuIsPreview, tagLabels, type MenuItem } from "@/content/menu";
-import { photos } from "@/content/site";
+import { delivery, photos } from "@/content/site";
 import { pick } from "@/content/types";
 import { alternatesFor, siteUrl, socialFor } from "@/lib/seo";
 import { localizedPath, type Locale } from "@/i18n/config";
@@ -28,7 +28,7 @@ function formatPrice(price: number, locale: Locale) {
   return `${new Intl.NumberFormat(NUMBER_LOCALE[locale]).format(price)} ֏`;
 }
 
-/** schema.org Menu for search engines, from the same data as the page. */
+/** schema.org Menu for search engines, from the same data as the page. Not output for the sample menu. */
 function menuJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
@@ -94,7 +94,7 @@ export default async function MenuPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuJsonLd(locale)) }} />
+      {!menuIsPreview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(menuJsonLd(locale)) }} />}
 
       {/* Title and an arch, on the module grid */}
       <ToneSection tone="morning" aria-labelledby="menu-page-title" className="px-gutter relative pb-16 pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+3rem)] md:pb-24 md:pt-[calc(var(--header-h)+5rem)]">
@@ -152,9 +152,14 @@ export default async function MenuPage() {
                   {menuIsPreview && <p>{t.menuPage.preview}</p>}
                 </div>
               )}
-              <Button href={localizedPath(locale, "/locations")} variant="primary" on="tone">
-                {t.hero.findCta}
-              </Button>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Button href={localizedPath(locale, "/locations")} variant="primary" on="tone" fullOnMobile>
+                  {t.hero.findCta}
+                </Button>
+                <Button href={delivery.glovo.url} target="_blank" rel="noopener noreferrer" variant="secondary" on="tone" fullOnMobile>
+                  {t.menuPage.delivery}
+                </Button>
+              </div>
             </div>
           </div>
         </div>

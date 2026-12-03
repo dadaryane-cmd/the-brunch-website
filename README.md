@@ -1,13 +1,13 @@
-# The Brunch — Cafe & Kitchen
+# The Brunch Cafe & Kitchen
 
 Website for The Brunch Cafe & Kitchen, Yerevan. Creative direction: *Beyond the menu*, an experimental-minimal editorial site built around one day at The Brunch.
 
 ## Stack
 
-- Next.js 16 (App Router, Cache Components, static prerendering), TypeScript
+- Next.js 16 (App Router, static export), TypeScript
 - Tailwind CSS v4 (design tokens in `src/app/globals.css`)
-- Motion (`motion/react`), Lucide icons
-- Fonts via Fontsource: Manrope + Noto Sans Armenian (**stand-ins**), Instrument Serif (numerals and Latin accents only)
+- Motion (`motion/react`) and CSS scroll-driven animations
+- Fonts via Fontsource: Manrope + Noto Sans Armenian, free families used until a licensed Latin, Cyrillic and Armenian family is chosen
 
 ```bash
 npm install
@@ -16,6 +16,10 @@ npm run build && npm start
 ```
 
 Set `NEXT_PUBLIC_SITE_URL` to the production domain for canonical and hreflang URLs.
+
+## Proposal mode
+
+By default the site builds as a proposal: every page has `noindex`, `robots.txt` disallows everything, the sitemap is empty, and the footer says "Website proposal prepared for The Brunch Cafe & Kitchen. Not the official website." Build with `NEXT_PUBLIC_PROPOSAL=off` for the launched site (`src/lib/proposal.ts`).
 
 ## Hosting (GitHub Pages)
 
@@ -30,7 +34,7 @@ Photos live in `src/assets/photos/` and are imported in `src/content/site.ts`. B
 - Share images: `public/og/<page>-<lang>.jpg` (1200x630), rendered by `scripts/build-og.mjs` (run manually with Playwright when titles or photos change) and set per page via `socialFor()` in `src/lib/seo.ts`.
 - Icons: `src/app/favicon.ico`, `icon.png`, `apple-icon.png` (the logo on its green square).
 - `src/app/sitemap.ts` and `robots.ts` are built as static files; `global-not-found.tsx` is the 404 page.
-- Structured data: Restaurant with branches (homepage), Restaurant per branch (Locations), Menu (Menu page). Opening hours are left out until confirmed.
+- Structured data: Restaurant with branches (homepage), Restaurant per branch (Locations), Menu (Menu page, only once `menuIsPreview` is false). Opening hours are left out until confirmed.
 
 ## Languages
 
@@ -40,11 +44,14 @@ Every language has a prefix: `/en/` (default), `/hy/` and `/ru/`. The root page 
 
 There is no CMS. Everything is in typed files:
 
-- `src/content/site.ts`: photos, branches (address, hours, map query), gallery, menu preview, social links
+- `src/content/site.ts`: photos, branches (address, phone, hours, map query), gallery, homepage menu list, social and delivery links
 - `src/content/dictionaries/`: UI and homepage copy per language
-- `src/content/menu.ts`: the full menu (categories, dishes, prices in AMD, tags, photos). Currently a preview built from the photos; set `menuIsPreview` to `false` once the real menu is in.
+- `src/content/menu.ts`: the full menu (categories, dishes, prices in AMD, tags, photos). Currently a sample built from the photos; set `menuIsPreview` to `false` once the real menu is in.
 
-Items marked **PLACEHOLDER** or `needsVerification: true` must be confirmed or replaced before launch.
+To confirm with the restaurant before launch:
+
+- Opening hours per branch: set `hours` and `hoursVerified: true` in `site.ts`. Until then the site shows "Opening hours to be confirmed".
+- The real menu with prices, the About story, which photos to use, permission to quote the Google reviews, and which branches deliver through Glovo.
 
 ## Visual system
 
@@ -55,8 +62,8 @@ Items marked **PLACEHOLDER** or `needsVerification: true` must be confirmed or r
 | Grid C, 7.5° staircase: photos rise along the brand line | `components/sections/Gallery.tsx` |
 | Grid D, menu card: category · dish · photo (`grid-d`) | `components/sections/MenuIndex.tsx`, and the Menu page later |
 | Arch window (from the interior's arched panels) | `components/sections/Hero.tsx` |
-| Daylight tones: morning → noon → afternoon → evening → night | `components/motion/ToneSection.tsx` + `[data-tone]` in `globals.css` |
-| Logo (trace of the supplied artwork, two masked layers) | `public/brand/`, `components/brand/Logo.tsx` |
+| Daylight tones: morning, afternoon, evening, night | `components/motion/ToneSection.tsx` + `[data-tone]` in `globals.css` |
+| Logo (vector trace of the restaurant's logo, two masked layers) | `public/brand/`, `components/brand/Logo.tsx` |
 
 All motion is driven by native scroll (no scroll-jacking) and honours `prefers-reduced-motion`.
 

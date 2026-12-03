@@ -13,7 +13,7 @@
   --color-concrete: #8f918b;
   --color-ink: #101a17;
 
-  /* Typefaces. --font-sans is a stand-in until a licensed multi-script family
+  /* Typefaces. --font-sans is a free family until a licensed multi-script family
      (Latin + Cyrillic + Armenian, e.g. Fedra Sans from Typotheque) is supplied:
      swap the first family name here and in [lang]/layout.tsx imports. */
   --font-sans: "Manrope Variable", "Noto Sans Armenian Variable", ui-sans-serif, system-ui, sans-serif;

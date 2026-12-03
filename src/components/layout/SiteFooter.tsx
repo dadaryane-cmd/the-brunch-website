@@ -6,11 +6,13 @@ import { localizedPath, type Locale } from "@/i18n/config";
 import { branches, directionsUrl, social } from "@/content/site";
 import { pick } from "@/content/types";
 import type { Dictionary } from "@/content/dictionaries/en";
+import { isProposal } from "@/lib/proposal";
 
 type Props = { locale: Locale; t: Dictionary };
 
 export function SiteFooter({ locale, t }: Props) {
-  const year = 2026;
+  // The build year (the site is static, rebuilt on every change).
+  const year = new Date().getFullYear();
   const links = [
     { href: "/menu", label: t.nav.menu },
     { href: "/about", label: t.nav.about },
@@ -80,9 +82,12 @@ export function SiteFooter({ locale, t }: Props) {
       </div>
 
       <div className="mt-20 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {year} The Brunch Cafe &amp; Kitchen. {t.footer.rights}
-        </p>
+        <div className="space-y-1">
+          {isProposal && <p className="text-fg">{t.footer.proposal}</p>}
+          <p>
+            © {year} The Brunch Cafe &amp; Kitchen. {t.footer.rights}
+          </p>
+        </div>
         <LanguageSwitch locale={locale} label={t.nav.language} />
       </div>
     </ToneSection>

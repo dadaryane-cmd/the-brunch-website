@@ -76,7 +76,6 @@ export default async function HomePage() {
       />
       <Atmosphere
         title={t.atmosphere.title}
-        body={t.atmosphere.body}
         arches={insideArches.map((a) => ({
           src: photos[a.photo],
           alt: pick(a.alt, locale),

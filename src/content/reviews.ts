@@ -2,7 +2,8 @@ import type { Locale } from "@/i18n/config";
 import type { Localized } from "./types";
 
 /**
- * Guest reviews from Google Maps, supplied by the client (screenshots, Dec 2026).
+ * Guest reviews from Google Maps (public reviews, copied from screenshots, Dec 2026).
+ * Quoting them on the launched site needs the restaurant's OK.
  * `text[original]` is the guest's own words (only spacing typos fixed); the other
  * languages are our translations and are marked as such on the page.
  * Names are shortened to first name + initial; no profile photos, no dates.

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ToneSection } from "@/components/motion/ToneSection";
 import { Logo } from "@/components/brand/Logo";
-import { LanguageSwitch } from "./LanguageSwitch";
 import { localizedPath, type Locale } from "@/i18n/config";
 import { branches, directionsUrl, social } from "@/content/site";
 import { pick } from "@/content/types";
@@ -81,14 +80,12 @@ export function SiteFooter({ locale, t }: Props) {
         </div>
       </div>
 
-      <div className="mt-20 flex flex-col gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          {isProposal && <p className="text-fg">{t.footer.proposal}</p>}
-          <p>
-            © {year} The Brunch Cafe &amp; Kitchen. {t.footer.rights}
-          </p>
-        </div>
-        <LanguageSwitch locale={locale} label={t.nav.language} />
+      {/* The language switch lives in the header (and the phone menu), not here. */}
+      <div className="mt-20 space-y-1 border-t border-line pt-6 text-sm text-muted">
+        {isProposal && <p className="text-fg">{t.footer.proposal}</p>}
+        <p>
+          © {year} The Brunch Cafe &amp; Kitchen. {t.footer.rights}
+        </p>
       </div>
     </ToneSection>
   );

@@ -74,9 +74,11 @@ export function SiteHeader({ locale, t, instagram }: Props) {
 
   return (
     <>
+      {/* Invisible until focused. Moving it above the screen isn't enough: iOS 26
+          Safari shows the page behind its floating address bar, above the viewport. */}
       <a
         href="#main"
-        className="fixed left-4 top-3 z-[60] -translate-y-24 bg-ink px-4 py-3 text-sm text-plaster focus:translate-y-0"
+        className="pointer-events-none fixed left-4 top-[calc(env(safe-area-inset-top)+0.75rem)] z-[60] -translate-y-[calc(100%+env(safe-area-inset-top)+1rem)] bg-ink px-4 py-3 text-sm text-plaster opacity-0 focus:pointer-events-auto focus:translate-y-0 focus:opacity-100"
       >
         {t.skip}
       </a>
@@ -90,6 +92,12 @@ export function SiteHeader({ locale, t, instagram }: Props) {
         transition={{ duration: 0.5, ease: EASE }}
       >
         <ToneBackdrop inset />
+        {/* iOS 26 Safari draws the page behind its floating address bar, above the
+            top of the viewport. The header's colour reaches up there too, so no
+            content shows between the address bar and the header. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-full h-[50vh]">
+          <ToneBackdrop inset />
+        </div>
         <div className="px-gutter flex h-[var(--header-h)] items-center justify-between gap-6">
           <Link href={localizedPath(locale)} aria-label={t.homeLabel} className="-my-2 block py-2">
             <Logo className="h-11 md:h-12" />
@@ -145,10 +153,12 @@ export function SiteHeader({ locale, t, instagram }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={t.open}
-            className="fixed inset-0 z-[70] flex flex-col bg-green-night pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-plaster"
-            initial={{ clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)" }}
+            // Starts half a screen above the viewport (covers the area behind iOS 26
+            // Safari's floating address bar); the wipe starts at the screen's top edge.
+            className="fixed inset-x-0 bottom-0 top-[-50vh] z-[70] flex flex-col bg-green-night pb-[env(safe-area-inset-bottom)] pt-[calc(50vh+env(safe-area-inset-top))] text-plaster"
+            initial={{ clipPath: "polygon(0 0, 100% 0, 100% 33.34%, 0 33.34%)" }}
             animate={{ clipPath: "polygon(0 0, 100% 0, 100% 100%, 0 100%)" }}
-            exit={{ clipPath: "polygon(0 0, 100% 0, 100% 0%, 0 0%)" }}
+            exit={{ clipPath: "polygon(0 0, 100% 0, 100% 33.34%, 0 33.34%)" }}
             transition={{ duration: 0.7, ease: EASE }}
           >
             <div className="px-gutter flex h-[var(--header-h)] items-center justify-between">
@@ -193,7 +203,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
             </nav>
 
             <div className="px-gutter flex items-center justify-between border-t border-plaster/15 py-5">
-              <LanguageSwitch locale={locale} label={t.language} size="lg" />
+              <LanguageSwitch locale={locale} label={t.language} size="lg" on="dark" />
               <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="text-sm text-plaster/70">
                 {instagram.handle}
               </a>

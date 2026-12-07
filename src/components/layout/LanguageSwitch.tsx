@@ -4,14 +4,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localeLabels, locales, localizedPath, stripLocale, type Locale } from "@/i18n/config";
 
-type Props = { locale: Locale; label: string; className?: string; size?: "sm" | "lg" };
+type Props = {
+  locale: Locale;
+  label: string;
+  className?: string;
+  size?: "sm" | "lg";
+  /** tone: the page's text colours (header). dark: light text for the dark phone menu. */
+  on?: "tone" | "dark";
+};
+
+const COLORS = {
+  tone: { active: "text-fg", inactive: "text-muted hover:text-fg" },
+  dark: { active: "text-plaster", inactive: "text-plaster/70 hover:text-plaster" },
+} as const;
 
 /**
  * EN / ՀԱՅ / РУ, keeping the visitor on the same page. Inactive languages use
  * the tone's muted colour (4.5:1 or more), not transparency, so they stay readable.
  * The accessible name starts with the visible code, then the full name.
  */
-export function LanguageSwitch({ locale, label, className = "", size = "sm" }: Props) {
+export function LanguageSwitch({ locale, label, className = "", size = "sm", on = "tone" }: Props) {
   const pathname = usePathname() ?? "/";
   const route = stripLocale(pathname);
 
@@ -29,7 +41,7 @@ export function LanguageSwitch({ locale, label, className = "", size = "sm" }: P
                 aria-current={active ? "true" : undefined}
                 aria-label={`${localeLabels[l].short} ${localeLabels[l].name}`}
                 className={`relative inline-flex min-h-11 items-center font-medium transition-colors duration-300 ${
-                  active ? "text-fg" : "text-muted hover:text-fg"
+                  active ? COLORS[on].active : COLORS[on].inactive
                 }`}
               >
                 {localeLabels[l].short}

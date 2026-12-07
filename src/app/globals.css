@@ -409,12 +409,12 @@
 }
 .menu-nav {
   top: var(--menu-top);
-  transition: top 500ms var(--ease-brunch);
+  transition: top 400ms var(--ease-brunch);
 }
 /* Category names stick beside their dishes, 1.5rem below the bar. */
 .menu-cat-title {
   top: calc(var(--menu-top) + 3.5rem + 1px + 1.5rem);
-  transition: top 500ms var(--ease-brunch);
+  transition: top 400ms var(--ease-brunch);
 }
 .menu-section {
   /* Header + category bar when jumping to a section. */

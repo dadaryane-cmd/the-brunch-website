@@ -33,11 +33,37 @@ export function SiteHeader({ locale, t, instagram }: Props) {
     { href: "/contact", label: t.contact },
   ];
 
-  // Hide on scroll down, reveal on scroll up.
+  // Hide on scroll down, reveal on scroll up. Each change needs a run of travel in
+  // one direction: iOS momentum scrolling, the rubber band at the page's ends and
+  // Safari's collapsing toolbar all make small back-and-forth jumps, which used to
+  // flip the header mid-slide and leave it half off the screen.
   const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setHidden(y > prev && y > 240);
+  const anchor = useRef(0);
+  const hiddenRef = useRef(false);
+  useMotionValueEvent(scrollY, "change", (raw) => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.min(Math.max(raw, 0), Math.max(max, 0));
+    let next = hiddenRef.current;
+    if (y <= 240) {
+      next = false;
+      anchor.current = y;
+    } else if (hiddenRef.current) {
+      if (y > anchor.current) anchor.current = y;
+      else if (anchor.current - y > 32) {
+        next = false;
+        anchor.current = y;
+      }
+    } else {
+      if (y < anchor.current) anchor.current = y;
+      else if (y - anchor.current > 56) {
+        next = true;
+        anchor.current = y;
+      }
+    }
+    if (next !== hiddenRef.current) {
+      hiddenRef.current = next;
+      setHidden(next);
+    }
   });
 
   // Lets sticky bars below the header (e.g. the menu's category bar) move up with it.
@@ -89,7 +115,7 @@ export function SiteHeader({ locale, t, instagram }: Props) {
         // out of step with a tone change, while content still passes behind it.
         className="fixed inset-x-0 top-0 z-50 isolate pt-[env(safe-area-inset-top)] text-fg"
         animate={{ y: hidden && !open ? "-100%" : "0%" }}
-        transition={{ duration: 0.5, ease: EASE }}
+        transition={{ duration: 0.4, ease: EASE }}
       >
         <ToneBackdrop inset />
         {/* iOS 26 Safari draws the page behind its floating address bar, above the
@@ -137,10 +163,10 @@ export function SiteHeader({ locale, t, instagram }: Props) {
               aria-expanded={open}
               aria-controls="site-overlay"
               aria-label={t.open}
-              className="-mr-2 inline-flex size-11 flex-col items-end justify-center gap-[7px] p-2 lg:hidden"
+              className="inline-flex size-11 shrink-0 flex-col items-center justify-center gap-[6px] border-[1.5px] border-current transition-transform duration-200 ease-out active:translate-y-px lg:hidden"
             >
-              <span className="block h-[1.5px] w-7 bg-current" />
-              <span className="block h-[1.5px] w-5 -rotate-[7.5deg] bg-accent" />
+              <span aria-hidden className="block h-[2px] w-[18px] bg-current" />
+              <span aria-hidden className="block h-[2px] w-[18px] bg-current" />
             </button>
           </div>
         </div>
@@ -170,11 +196,11 @@ export function SiteHeader({ locale, t, instagram }: Props) {
                 type="button"
                 onClick={close}
                 aria-label={t.close}
-                className="-mr-2 inline-flex size-11 items-center justify-center"
+                className="inline-flex size-11 shrink-0 items-center justify-center border-[1.5px] border-current transition-transform duration-200 ease-out active:translate-y-px"
               >
-                <span aria-hidden className="relative block size-6">
-                  <span className="absolute left-0 top-1/2 h-[1.5px] w-full rotate-45 bg-current" />
-                  <span className="absolute left-0 top-1/2 h-[1.5px] w-full -rotate-45 bg-clay" />
+                <span aria-hidden className="relative block size-[18px]">
+                  <span className="absolute left-0 top-[8px] h-[2px] w-full rotate-45 bg-current" />
+                  <span className="absolute left-0 top-[8px] h-[2px] w-full -rotate-45 bg-current" />
                 </span>
               </button>
             </div>
